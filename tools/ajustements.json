@@ -1,0 +1,439 @@
+{
+ "_lisezmoi": "Ajouts aux exercices des fiches, appliqués par tools/construire_donnees.py. clavier : ce que l'élève tape au clavier (\\u0004 = Ctrl+D entre deux saisies). solution_verif : la solution complète, quand la fiche la donne en plusieurs morceaux. attendu_verif : la sortie à comparer quand le bloc de la fiche montre autre chose (« pour mémoire »). pc : à faire sur le PC (raison). note_app : ce qui diffère dans l'app. revu : différence vérifiée à la main et acceptée (raison).",
+ "flux-1": {
+  "3": {
+   "clavier": "farine\nsucre\noeufs\n"
+  },
+  "8": {
+   "attendu_verif": ""
+  },
+  "14": {
+   "clavier": "sel\nhuile\ncafe\n",
+   "solution_verif": "cat > a_acheter.txt\ncat a_acheter.txt"
+  },
+  "24": {
+   "note_app": "Dans l'app, `methode3.txt` n'est pas abîmé : le bash de l'app écrit la sortie puis les erreurs, l'une après l'autre. Sur Ubuntu, les deux ouvertures du fichier écrivent au même endroit : fie-toi au résultat de la fiche.",
+   "revu": "deux ouvertures du même fichier : non reproductible"
+  },
+  "25": {
+   "clavier": "pain\nlait\n\u0004miel\n",
+   "solution_verif": "cat > liste.txt\ncat >> liste.txt\nwc -l < liste.txt\ncat liste.txt"
+  },
+  "30": {
+   "solution_verif": "cat stock.txt > piege.txt\nwc -l piege.txt\ncat piege.txt > piege.txt\nwc -l piege.txt"
+  }
+ },
+ "flux-1p": {
+  "1": {
+   "clavier": "la fete commence a midi\n"
+  },
+  "13": {
+   "clavier": "savon;iris;6\nglaces;elsa;40\n",
+   "solution_verif": "cat < stands.txt > stands_v2.txt\ncat >> stands_v2.txt\nwc -l stands.txt stands_v2.txt"
+  },
+  "14": {
+   "clavier": "gobelets\nserviettes\n\u0004rallonge\n",
+   "solution_verif": "cat > courses.txt\necho \"sacs poubelle\" >> courses.txt\ncat >> courses.txt\nwc < courses.txt"
+  },
+  "19": {
+   "note_app": "Dans l'app, le message n'est pas coupé : le bash de l'app écrit la sortie puis l'erreur, l'une après l'autre. Sur Ubuntu, les deux ouvertures de `double.txt` écrivent au même endroit : fie-toi au résultat de la fiche.",
+   "revu": "deux ouvertures du même fichier : non reproductible"
+  },
+  "20": {
+   "attendu_verif": ""
+  },
+  "21": {
+   "note_app": "Dans l'app, `copie.txt` garde ses 8 lignes : le bash de l'app lit le fichier avant de le vider. Sur Ubuntu, `> copie.txt` vide le fichier avant que `cat` ne le lise : il reste 0 ligne, comme dans la fiche.",
+   "revu": "lecture anticipée de < par le moteur"
+  }
+ },
+ "flux-2": {
+  "24": {
+   "solution_verif": "tail -n +2 prets.txt | wc -l prets.txt"
+  },
+  "29": {
+   "pc": "Il faut deux terminaux ouverts en même temps, et `tail -f`, qui attend sans fin : l'app n'a qu'un terminal."
+  },
+  "30": {
+   "solution_verif": "ls journal.log fantome.txt | wc -l\nls journal.log fantome.txt 2>&1 | wc -l"
+  }
+ },
+ "flux-2p": {
+  "26": {
+   "revu": "la fiche montre l'écran d'un seul lancement ; la sortie complète (deux lancements puis le journal) est cohérente"
+  },
+  "29": {
+   "pc": "Il faut deux terminaux ouverts en même temps, et `tail -f`, qui attend sans fin : l'app n'a qu'un terminal."
+  }
+ },
+ "flux-3": {
+  "30": {
+   "revu": "dépend de /etc/passwd ; la fiche le dit (« le nombre varie selon la machine »)"
+  }
+ },
+ "flux-4": {
+  "6": {
+   "pc": "`ip` décrit le réseau de ta machine : il n'existe pas dans le bash de l'app."
+  },
+  "17": {
+   "revu": "dépend de /etc/passwd ; la fiche donne une fourchette"
+  },
+  "19": {
+   "pc": "`ip` décrit le réseau de ta machine : il n'existe pas dans le bash de l'app."
+  },
+  "20": {
+   "pc": "`ip` décrit le réseau de ta machine : il n'existe pas dans le bash de l'app."
+  },
+  "21": {
+   "pc": "`ps` liste les programmes qui tournent sur ta machine : il n'existe pas dans le bash de l'app."
+  },
+  "25": {
+   "pc": "`ps` liste les programmes qui tournent sur ta machine : il n'existe pas dans le bash de l'app."
+  },
+  "26": {
+   "pc": "`ip` décrit le réseau de ta machine : il n'existe pas dans le bash de l'app."
+  },
+  "28": {
+   "pc": "`ps` liste les programmes qui tournent sur ta machine : il n'existe pas dans le bash de l'app."
+  }
+ },
+ "mix-1": {
+  "5": {
+   "revu": "deux réponses possibles selon la machine, la fiche le dit"
+  },
+  "31": {
+   "clavier": "y\n",
+   "revu": "la fiche montre aussi le y tapé au clavier"
+  },
+  "49": {
+   "pc": "`find -ok` demande une confirmation pour chaque fichier trouvé : l'app ne le gère pas."
+  },
+  "51": {
+   "pc": "`locate` cherche dans la base des fichiers de ta machine (paquet `plocate`) : l'app ne l'a pas."
+  },
+  "52": {
+   "pc": "`locate` cherche dans la base des fichiers de ta machine (paquet `plocate`) : l'app ne l'a pas."
+  },
+  "53": {
+   "pc": "`locate` cherche dans la base des fichiers de ta machine (paquet `plocate`) : l'app ne l'a pas."
+  },
+  "54": {
+   "pc": "`locate` cherche dans la base des fichiers de ta machine (paquet `plocate`) : l'app ne l'a pas."
+  },
+  "55": {
+   "pc": "`locate` cherche dans la base des fichiers de ta machine (paquet `plocate`) : l'app ne l'a pas."
+  }
+ },
+ "mix-2": {
+  "18": {
+   "revu": "la fiche montre l'écran d'un lancement puis le fichier ; la sortie complète est cohérente"
+  },
+  "42": {
+   "revu": "dépend des dossiers de /etc fermés sur ta machine ; la fiche le dit"
+  },
+  "49": {
+   "pc": "Il faut deux terminaux ouverts en même temps, et `tail -f`, qui attend sans fin : l'app n'a qu'un terminal."
+  },
+  "50": {
+   "pc": "Il faut deux terminaux ouverts en même temps, et `tail -f`, qui attend sans fin : l'app n'a qu'un terminal."
+  },
+  "53": {
+   "revu": "dépend de /etc/passwd"
+  },
+  "54": {
+   "pc": "`ps` liste les programmes qui tournent sur ta machine : il n'existe pas dans le bash de l'app."
+  },
+  "55": {
+   "pc": "`ip` décrit le réseau de ta machine : il n'existe pas dans le bash de l'app."
+  },
+  "56": {
+   "pc": "`ip` décrit le réseau de ta machine : il n'existe pas dans le bash de l'app."
+  }
+ },
+ "mix-3": {
+  "3": {
+   "pc": "`vi` est un éditeur plein écran, au clavier : l'app n'en a pas. Fais cet exercice dans ton terminal Ubuntu."
+  },
+  "4": {
+   "pc": "`vi` est un éditeur plein écran, au clavier : l'app n'en a pas. Fais cet exercice dans ton terminal Ubuntu."
+  },
+  "11": {
+   "pc": "`vi` est un éditeur plein écran, au clavier : l'app n'en a pas. Fais cet exercice dans ton terminal Ubuntu."
+  },
+  "12": {
+   "pc": "`vi` est un éditeur plein écran, au clavier : l'app n'en a pas. Fais cet exercice dans ton terminal Ubuntu."
+  },
+  "18": {
+   "pc": "`vi` est un éditeur plein écran, au clavier : l'app n'en a pas. Fais cet exercice dans ton terminal Ubuntu."
+  },
+  "19": {
+   "pc": "`vi` est un éditeur plein écran, au clavier : l'app n'en a pas. Fais cet exercice dans ton terminal Ubuntu."
+  },
+  "20": {
+   "pc": "`vi` est un éditeur plein écran, au clavier : l'app n'en a pas. Fais cet exercice dans ton terminal Ubuntu."
+  },
+  "21": {
+   "pc": "`vi` est un éditeur plein écran, au clavier : l'app n'en a pas. Fais cet exercice dans ton terminal Ubuntu."
+  },
+  "45": {
+   "pc": "`vi` est un éditeur plein écran, au clavier : l'app n'en a pas. Fais cet exercice dans ton terminal Ubuntu."
+  },
+  "46": {
+   "pc": "`vi` est un éditeur plein écran, au clavier : l'app n'en a pas. Fais cet exercice dans ton terminal Ubuntu."
+  },
+  "47": {
+   "pc": "`vi` est un éditeur plein écran, au clavier : l'app n'en a pas. Fais cet exercice dans ton terminal Ubuntu."
+  },
+  "48": {
+   "pc": "`vi` est un éditeur plein écran, au clavier : l'app n'en a pas. Fais cet exercice dans ton terminal Ubuntu."
+  },
+  "49": {
+   "pc": "`vi` est un éditeur plein écran, au clavier : l'app n'en a pas. Fais cet exercice dans ton terminal Ubuntu."
+  },
+  "50": {
+   "pc": "`vi` est un éditeur plein écran, au clavier : l'app n'en a pas. Fais cet exercice dans ton terminal Ubuntu."
+  },
+  "51": {
+   "pc": "`vi` est un éditeur plein écran, au clavier : l'app n'en a pas. Fais cet exercice dans ton terminal Ubuntu."
+  },
+  "52": {
+   "pc": "`vi` est un éditeur plein écran, au clavier : l'app n'en a pas. Fais cet exercice dans ton terminal Ubuntu."
+  },
+  "53": {
+   "pc": "`vi` est un éditeur plein écran, au clavier : l'app n'en a pas. Fais cet exercice dans ton terminal Ubuntu."
+  },
+  "54": {
+   "pc": "`vi` est un éditeur plein écran, au clavier : l'app n'en a pas. Fais cet exercice dans ton terminal Ubuntu."
+  },
+  "55": {
+   "pc": "`vi` est un éditeur plein écran, au clavier : l'app n'en a pas. Fais cet exercice dans ton terminal Ubuntu."
+  },
+  "57": {
+   "pc": "`vi` est un éditeur plein écran, au clavier : l'app n'en a pas. Fais cet exercice dans ton terminal Ubuntu."
+  },
+  "17": {
+   "pc": "`PS1` règle l'invite du terminal (`maxime@…:~$`) : l'app n'affiche pas d'invite."
+  },
+  "32": {
+   "pc": "Un shell de connexion (`bash -l`) ou interactif (`bash -i`) lit `~/.profile` ou `~/.bashrc` : l'app ne lance pas ces fichiers de démarrage."
+  },
+  "40": {
+   "pc": "Un shell de connexion (`bash -l`) ou interactif (`bash -i`) lit `~/.profile` ou `~/.bashrc` : l'app ne lance pas ces fichiers de démarrage."
+  },
+  "41": {
+   "pc": "Un shell de connexion (`bash -l`) ou interactif (`bash -i`) lit `~/.profile` ou `~/.bashrc` : l'app ne lance pas ces fichiers de démarrage."
+  },
+  "44": {
+   "pc": "Un shell de connexion (`bash -l`) ou interactif (`bash -i`) lit `~/.profile` ou `~/.bashrc` : l'app ne lance pas ces fichiers de démarrage."
+  },
+  "31": {
+   "pc": "Dans l'app, `ls` est une commande intégrée : un faux `ls` placé dans `PATH` ne prend pas sa place. Sur Ubuntu, si."
+  },
+  "58": {
+   "clavier": "n\n",
+   "revu": "la fiche montre la réponse n tapée et le contenu de courses.txt ; l'app affiche la question et garde le fichier intact"
+  },
+  "30": {
+   "revu": "`command -v` ne trouve pas les scripts ajoutés au PATH dans l'app ; le reste est identique"
+  },
+  "36": {
+   "revu": "la fiche montre aussi le $0 d'un sous-shell"
+  },
+  "43": {
+   "revu": "le ~/.bashrc d'Ubuntu 24.04 cite HISTSIZE aussi dans un commentaire (ligne 18)"
+  }
+ },
+ "mix-4": {
+  "5": {
+   "pc": "`cron` et `crontab` planifient des tâches sur ta machine : l'app n'en a pas."
+  },
+  "11": {
+   "pc": "`cron` et `crontab` planifient des tâches sur ta machine : l'app n'en a pas."
+  },
+  "12": {
+   "pc": "`cron` et `crontab` planifient des tâches sur ta machine : l'app n'en a pas."
+  },
+  "13": {
+   "pc": "`cron` et `crontab` planifient des tâches sur ta machine : l'app n'en a pas."
+  },
+  "14": {
+   "pc": "`cron` et `crontab` planifient des tâches sur ta machine : l'app n'en a pas."
+  },
+  "15": {
+   "pc": "`cron` et `crontab` planifient des tâches sur ta machine : l'app n'en a pas."
+  },
+  "16": {
+   "pc": "`cron` et `crontab` planifient des tâches sur ta machine : l'app n'en a pas."
+  },
+  "17": {
+   "pc": "`cron` et `crontab` planifient des tâches sur ta machine : l'app n'en a pas."
+  },
+  "18": {
+   "pc": "`cron` et `crontab` planifient des tâches sur ta machine : l'app n'en a pas."
+  },
+  "19": {
+   "pc": "`cron` et `crontab` planifient des tâches sur ta machine : l'app n'en a pas."
+  },
+  "32": {
+   "pc": "`cron` et `crontab` planifient des tâches sur ta machine : l'app n'en a pas."
+  },
+  "33": {
+   "pc": "`cron` et `crontab` planifient des tâches sur ta machine : l'app n'en a pas."
+  },
+  "34": {
+   "pc": "`cron` et `crontab` planifient des tâches sur ta machine : l'app n'en a pas."
+  },
+  "35": {
+   "pc": "`cron` et `crontab` planifient des tâches sur ta machine : l'app n'en a pas."
+  },
+  "36": {
+   "pc": "`cron` et `crontab` planifient des tâches sur ta machine : l'app n'en a pas."
+  },
+  "37": {
+   "pc": "`cron` et `crontab` planifient des tâches sur ta machine : l'app n'en a pas."
+  },
+  "38": {
+   "pc": "`cron` et `crontab` planifient des tâches sur ta machine : l'app n'en a pas."
+  },
+  "39": {
+   "pc": "`cron` et `crontab` planifient des tâches sur ta machine : l'app n'en a pas."
+  },
+  "40": {
+   "pc": "`cron` et `crontab` planifient des tâches sur ta machine : l'app n'en a pas."
+  },
+  "41": {
+   "pc": "`cron` et `crontab` planifient des tâches sur ta machine : l'app n'en a pas."
+  },
+  "42": {
+   "pc": "`cron` et `crontab` planifient des tâches sur ta machine : l'app n'en a pas."
+  },
+  "47": {
+   "pc": "`cron` et `crontab` planifient des tâches sur ta machine : l'app n'en a pas."
+  },
+  "57": {
+   "pc": "`cron` et `crontab` planifient des tâches sur ta machine : l'app n'en a pas."
+  },
+  "58": {
+   "pc": "`cron` et `crontab` planifient des tâches sur ta machine : l'app n'en a pas."
+  },
+  "60": {
+   "pc": "`cron` et `crontab` planifient des tâches sur ta machine : l'app n'en a pas."
+  },
+  "8": {
+   "pc": "`xz` et `zstd` ne sont pas dans l'app (seuls `gzip` et `bzip2` y marchent)."
+  },
+  "51": {
+   "pc": "`xz` et `zstd` ne sont pas dans l'app (seuls `gzip` et `bzip2` y marchent)."
+  },
+  "52": {
+   "pc": "`xz` et `zstd` ne sont pas dans l'app (seuls `gzip` et `bzip2` y marchent)."
+  },
+  "53": {
+   "pc": "`xz` et `zstd` ne sont pas dans l'app (seuls `gzip` et `bzip2` y marchent)."
+  },
+  "54": {
+   "pc": "`xz` et `zstd` ne sont pas dans l'app (seuls `gzip` et `bzip2` y marchent)."
+  },
+  "21": {
+   "pc": "Le `tar` de l'app ne connaît pas cette option ou n'affiche pas les mêmes messages que GNU tar."
+  },
+  "22": {
+   "pc": "Le `tar` de l'app ne connaît pas cette option ou n'affiche pas les mêmes messages que GNU tar."
+  },
+  "23": {
+   "pc": "Le `tar` de l'app ne connaît pas cette option ou n'affiche pas les mêmes messages que GNU tar."
+  },
+  "24": {
+   "pc": "Le `tar` de l'app ne connaît pas cette option ou n'affiche pas les mêmes messages que GNU tar."
+  },
+  "25": {
+   "pc": "Le `tar` de l'app ne connaît pas cette option ou n'affiche pas les mêmes messages que GNU tar."
+  },
+  "26": {
+   "pc": "Le `tar` de l'app ne connaît pas cette option ou n'affiche pas les mêmes messages que GNU tar."
+  },
+  "46": {
+   "pc": "Le `tar` de l'app ne connaît pas cette option ou n'affiche pas les mêmes messages que GNU tar."
+  },
+  "50": {
+   "pc": "Le `tar` de l'app ne connaît pas cette option ou n'affiche pas les mêmes messages que GNU tar."
+  },
+  "48": {
+   "pc": "`diff -r` (comparer deux dossiers) n'est pas dans l'app."
+  },
+  "27": {
+   "revu": "la date du jour change"
+  }
+ },
+ "mix-5": {
+  "8": {
+   "clavier": "Nas\n"
+  },
+  "21": {
+   "clavier": "o\nnon\npeut-etre\n",
+   "solution_verif": "cat > confirme.sh << 'EOF'\n#!/usr/bin/env bash\necho \"Confirmer la suppression ? (oui/non)\"\nread -r reponse\ncase \"$reponse\" in\n  [oO]|[oO][uU][iI]) echo \"Confirme\" ;;\n  [nN]|[nN][oO][nN]) echo \"Annule\" ;;\n  *)\n    echo \"Reponse non comprise : ${reponse}\"\n    exit 2\n    ;;\nesac\nEOF\nchmod u+x confirme.sh\n./confirme.sh\n./confirme.sh\n./confirme.sh"
+  },
+  "22": {
+   "pc": "Le bash de l'app ne lit pas la ligne `#!` : il lance toujours le script avec bash. Sur Ubuntu, `#!/usr/bin/env bash -u` échoue, comme le montre la fiche."
+  },
+  "32": {
+   "clavier": "photos\n\n",
+   "solution_verif": "cat > question.sh << 'EOF'\n#!/usr/bin/env bash\nread -r -p \"Dossier a sauvegarder [donnees] : \" dossier\ndossier=\"${dossier:-donnees}\"\necho \"Sauvegarde de ${dossier}\"\nEOF\nchmod u+x question.sh\n./question.sh\n./question.sh"
+  },
+  "33": {
+   "clavier": "C:\\Users\\maxym\\Documents\n"
+  },
+  "34": {
+   "clavier": "07/11/2026\n"
+  },
+  "43": {
+   "pc": "`df` mesure le disque de ta machine : il n'existe pas dans l'app."
+  },
+  "47": {
+   "clavier": "vieu\nvieux\n",
+   "solution_verif": "cat > purge.sh << 'EOF'\n#!/usr/bin/env bash\necho \"Pour vider $1, retape son nom :\"\nread -r saisie\nif [[ \"$saisie\" != \"$1\" ]]; then\n  echo \"Confirmation incorrecte, rien n'est fait\" >&2\n  exit 1\nfi\nrm -rf \"${1:?}\"/*\necho \"$1 vide\"\nEOF\nchmod u+x purge.sh\n./purge.sh vieux\n./purge.sh vieux\nls vieux | wc -l"
+  },
+  "54": {
+   "clavier": "fr76 3000 1007 9412 3456 7890 185\nFR76 1234\n",
+   "solution_verif": "cat > iban.sh << 'EOF'\n#!/usr/bin/env bash\necho \"IBAN ?\"\nread -r iban\niban=\"${iban// /}\"\niban=\"${iban^^}\"\nif [[ \"${#iban}\" -ne 27 || \"$iban\" != FR* ]]; then\n  echo \"IBAN invalide : ${#iban} caracteres, 27 attendus, commencant par FR\" >&2\n  exit 80\nfi\ndebut=\"${iban:0:-4}\"\necho \"IBAN valide : ${debut//?/X}${iban: -4}\"\nEOF\nchmod u+x iban.sh\n./iban.sh\n./iban.sh"
+  },
+  "59": {
+   "pc": "Sur Ubuntu, `sh` est `dash`, qui ne connaît pas `[[ ]]`. Dans l'app, `sh` est bash : l'erreur n'apparaît pas."
+  },
+  "27": {
+   "pc": "`shellcheck` (l'analyseur de scripts) n'est pas dans l'app : installe-le sur ton PC (`sudo apt install shellcheck`), puis fais l'exercice dans ton terminal."
+  },
+  "30": {
+   "pc": "`shellcheck` (l'analyseur de scripts) n'est pas dans l'app : installe-le sur ton PC (`sudo apt install shellcheck`), puis fais l'exercice dans ton terminal."
+  },
+  "60": {
+   "pc": "`shellcheck` (l'analyseur de scripts) n'est pas dans l'app : installe-le sur ton PC (`sudo apt install shellcheck`), puis fais l'exercice dans ton terminal."
+  }
+ },
+ "mix-6": {
+  "31": {
+   "note_app": "Le bash de l'app calcule avec les nombres de JavaScript : il ne repasse pas en négatif après 9223372036854775807, et s'arrête au premier « value too great for base ». Fie-toi au résultat de la fiche.",
+   "revu": "dépassement 64 bits non reproduit"
+  },
+  "33": {
+   "note_app": "Dans l'app, `$(printf '%d' \"'$c\")` à l'intérieur de `$(( ))` ne marche pas : range d'abord le code dans une variable (`code=$(printf '%d' \"'$c\")`, puis `$(( code - 55 ))`). Sur ton PC, les deux écritures marchent.",
+   "solution_verif": "cat > controle_iban.sh << 'EOF'\n#!/usr/bin/env bash\niban=\"${1// /}\"\niban=\"${iban^^}\"\nordre=\"${iban:4}${iban:0:4}\"\nreste=0\nfor (( i = 0; i < ${#ordre}; i++ )); do\n  c=\"${ordre:i:1}\"\n  if [[ \"$c\" == [0-9] ]]; then\n    reste=$(( (reste * 10 + c) % 97 ))\n  else\n    code=$(printf '%d' \"'$c\")\n    valeur=$(( code - 55 ))\n    reste=$(( (reste * 100 + valeur) % 97 ))\n  fi\ndone\nif (( reste == 1 )); then\n  echo \"${iban} : cle correcte\"\nelse\n  echo \"${iban} : cle FAUSSE (reste ${reste})\" >&2\n  exit 1\nfi\nEOF\nchmod u+x controle_iban.sh\n./controle_iban.sh FR7630006000011234567890189\n./controle_iban.sh \"FR76 3000 6000 0112 3456 7890 188\"\n./controle_iban.sh FR7630001007941234567890185"
+  },
+  "36": {
+   "revu": "$RANDOM ne tire pas les mêmes nombres que sur Ubuntu",
+   "note_app": "Le hasard de l'app ne tire pas les mêmes nombres que celui d'Ubuntu, même avec `RANDOM=42` : les serveurs choisis peuvent différer de la fiche."
+  },
+  "52": {
+   "revu": "« date is hashed » : un détail de la mémoire des chemins de bash"
+  },
+  "56": {
+   "clavier": "2\n9\n3\n"
+  },
+  "57": {
+   "pc": "Lancer un script en arrière-plan (`&`) pendant qu'un autre attend, et `flock` : l'app exécute une commande à la fois."
+  },
+  "60": {
+   "pc": "`shellcheck` (l'analyseur de scripts) n'est pas dans l'app : installe-le sur ton PC (`sudo apt install shellcheck`), puis fais l'exercice dans ton terminal."
+  }
+ }
+}

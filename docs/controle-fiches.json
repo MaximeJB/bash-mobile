@@ -1,0 +1,2726 @@
+{
+ "flux-1": {
+  "1": {
+   "verdict": "exact",
+   "pc": null,
+   "modifie": false
+  },
+  "2": {
+   "verdict": "exact",
+   "pc": null,
+   "modifie": false
+  },
+  "3": {
+   "verdict": "exact",
+   "pc": null,
+   "modifie": false
+  },
+  "4": {
+   "verdict": "exact",
+   "pc": null,
+   "modifie": false
+  },
+  "5": {
+   "verdict": "exact",
+   "pc": null,
+   "modifie": true
+  },
+  "6": {
+   "verdict": "exact",
+   "pc": null,
+   "modifie": true
+  },
+  "7": {
+   "verdict": "exact",
+   "pc": null,
+   "modifie": true
+  },
+  "8": {
+   "verdict": "exact",
+   "pc": null,
+   "modifie": false
+  },
+  "9": {
+   "verdict": "exact",
+   "pc": null,
+   "modifie": true
+  },
+  "10": {
+   "verdict": "exact",
+   "pc": null,
+   "modifie": true
+  },
+  "11": {
+   "verdict": "fichier",
+   "pc": null,
+   "modifie": true
+  },
+  "12": {
+   "verdict": "fichier",
+   "pc": null,
+   "modifie": true
+  },
+  "13": {
+   "verdict": "fichier",
+   "pc": null,
+   "modifie": true
+  },
+  "14": {
+   "verdict": "exact",
+   "pc": null,
+   "modifie": true
+  },
+  "15": {
+   "verdict": "exact",
+   "pc": null,
+   "modifie": true
+  },
+  "16": {
+   "verdict": "exact",
+   "pc": null,
+   "modifie": true
+  },
+  "17": {
+   "verdict": "exact",
+   "pc": null,
+   "modifie": true
+  },
+  "18": {
+   "verdict": "exact",
+   "pc": null,
+   "modifie": false
+  },
+  "19": {
+   "verdict": "exact",
+   "pc": null,
+   "modifie": true
+  },
+  "20": {
+   "verdict": "exact",
+   "pc": null,
+   "modifie": false
+  },
+  "21": {
+   "verdict": "exact",
+   "pc": null,
+   "modifie": true
+  },
+  "22": {
+   "verdict": "exact",
+   "pc": null,
+   "modifie": true
+  },
+  "23": {
+   "verdict": "exact",
+   "pc": null,
+   "modifie": true
+  },
+  "24": {
+   "verdict": "revu",
+   "pc": null,
+   "modifie": true
+  },
+  "25": {
+   "verdict": "exact",
+   "pc": null,
+   "modifie": true
+  },
+  "26": {
+   "verdict": "exact",
+   "pc": null,
+   "modifie": true
+  },
+  "27": {
+   "verdict": "exact",
+   "pc": null,
+   "modifie": true
+  },
+  "28": {
+   "verdict": "exact",
+   "pc": null,
+   "modifie": true
+  },
+  "29": {
+   "verdict": "fichier",
+   "pc": null,
+   "modifie": true
+  },
+  "30": {
+   "verdict": "exact",
+   "pc": null,
+   "modifie": true
+  }
+ },
+ "mix-5": {
+  "1": {
+   "verdict": "exact",
+   "pc": null,
+   "modifie": true
+  },
+  "2": {
+   "verdict": "exact",
+   "pc": null,
+   "modifie": true
+  },
+  "3": {
+   "verdict": "exact",
+   "pc": null,
+   "modifie": false
+  },
+  "4": {
+   "verdict": "exact",
+   "pc": null,
+   "modifie": false
+  },
+  "5": {
+   "verdict": "exact",
+   "pc": null,
+   "modifie": false
+  },
+  "6": {
+   "verdict": "exact",
+   "pc": null,
+   "modifie": true
+  },
+  "7": {
+   "verdict": "exact",
+   "pc": null,
+   "modifie": true
+  },
+  "8": {
+   "verdict": "exact",
+   "pc": null,
+   "modifie": true
+  },
+  "9": {
+   "verdict": "exact",
+   "pc": null,
+   "modifie": false
+  },
+  "10": {
+   "verdict": "exact",
+   "pc": null,
+   "modifie": true
+  },
+  "11": {
+   "verdict": "exact",
+   "pc": null,
+   "modifie": true
+  },
+  "12": {
+   "verdict": "exact",
+   "pc": null,
+   "modifie": true
+  },
+  "13": {
+   "verdict": "exact",
+   "pc": null,
+   "modifie": true
+  },
+  "14": {
+   "verdict": "ordre",
+   "pc": null,
+   "modifie": false
+  },
+  "15": {
+   "verdict": "exact",
+   "pc": null,
+   "modifie": true
+  },
+  "16": {
+   "verdict": "exact",
+   "pc": null,
+   "modifie": true
+  },
+  "17": {
+   "verdict": "exact",
+   "pc": null,
+   "modifie": true
+  },
+  "18": {
+   "verdict": "exact",
+   "pc": null,
+   "modifie": false
+  },
+  "19": {
+   "verdict": "ordre",
+   "pc": null,
+   "modifie": true
+  },
+  "20": {
+   "verdict": "ordre",
+   "pc": null,
+   "modifie": true
+  },
+  "21": {
+   "verdict": "exact",
+   "pc": null,
+   "modifie": true
+  },
+  "22": {
+   "verdict": "pc",
+   "pc": "Le bash de l'app ne lit pas la ligne `#!` : il lance toujours le script avec bash. Sur Ubuntu, `#!/usr/bin/env bash -u` échoue, comme le montre la fiche.",
+   "modifie": true
+  },
+  "23": {
+   "verdict": "ordre",
+   "pc": null,
+   "modifie": false
+  },
+  "24": {
+   "verdict": "ordre",
+   "pc": null,
+   "modifie": true
+  },
+  "25": {
+   "verdict": "ordre",
+   "pc": null,
+   "modifie": true
+  },
+  "26": {
+   "verdict": "ordre",
+   "pc": null,
+   "modifie": true
+  },
+  "27": {
+   "verdict": "pc",
+   "pc": "`shellcheck` (l'analyseur de scripts) n'est pas dans l'app : installe-le sur ton PC (`sudo apt install shellcheck`), puis fais l'exercice dans ton terminal.",
+   "modifie": true
+  },
+  "28": {
+   "verdict": "ordre",
+   "pc": null,
+   "modifie": true
+  },
+  "29": {
+   "verdict": "exact",
+   "pc": null,
+   "modifie": true
+  },
+  "30": {
+   "verdict": "pc",
+   "pc": "`shellcheck` (l'analyseur de scripts) n'est pas dans l'app : installe-le sur ton PC (`sudo apt install shellcheck`), puis fais l'exercice dans ton terminal.",
+   "modifie": true
+  },
+  "31": {
+   "verdict": "ordre",
+   "pc": null,
+   "modifie": true
+  },
+  "32": {
+   "verdict": "exact",
+   "pc": null,
+   "modifie": true
+  },
+  "33": {
+   "verdict": "exact",
+   "pc": null,
+   "modifie": true
+  },
+  "34": {
+   "verdict": "exact",
+   "pc": null,
+   "modifie": true
+  },
+  "35": {
+   "verdict": "exact",
+   "pc": null,
+   "modifie": true
+  },
+  "36": {
+   "verdict": "ordre",
+   "pc": null,
+   "modifie": true
+  },
+  "37": {
+   "verdict": "exact",
+   "pc": null,
+   "modifie": true
+  },
+  "38": {
+   "verdict": "exact",
+   "pc": null,
+   "modifie": true
+  },
+  "39": {
+   "verdict": "exact",
+   "pc": null,
+   "modifie": true
+  },
+  "40": {
+   "verdict": "exact",
+   "pc": null,
+   "modifie": true
+  },
+  "41": {
+   "verdict": "exact",
+   "pc": null,
+   "modifie": true
+  },
+  "42": {
+   "verdict": "exact",
+   "pc": null,
+   "modifie": true
+  },
+  "43": {
+   "verdict": "pc",
+   "pc": "`df` mesure le disque de ta machine : il n'existe pas dans l'app.",
+   "modifie": true
+  },
+  "44": {
+   "verdict": "exact",
+   "pc": null,
+   "modifie": false
+  },
+  "45": {
+   "verdict": "ordre",
+   "pc": null,
+   "modifie": true
+  },
+  "46": {
+   "verdict": "exact",
+   "pc": null,
+   "modifie": true
+  },
+  "47": {
+   "verdict": "ordre",
+   "pc": null,
+   "modifie": true
+  },
+  "48": {
+   "verdict": "ordre",
+   "pc": null,
+   "modifie": true
+  },
+  "49": {
+   "verdict": "exact",
+   "pc": null,
+   "modifie": true
+  },
+  "50": {
+   "verdict": "exact",
+   "pc": null,
+   "modifie": true
+  },
+  "51": {
+   "verdict": "exact",
+   "pc": null,
+   "modifie": true
+  },
+  "52": {
+   "verdict": "ordre",
+   "pc": null,
+   "modifie": true
+  },
+  "53": {
+   "verdict": "exact",
+   "pc": null,
+   "modifie": true
+  },
+  "54": {
+   "verdict": "ordre",
+   "pc": null,
+   "modifie": true
+  },
+  "55": {
+   "verdict": "ordre",
+   "pc": null,
+   "modifie": true
+  },
+  "56": {
+   "verdict": "ordre",
+   "pc": null,
+   "modifie": true
+  },
+  "57": {
+   "verdict": "ordre",
+   "pc": null,
+   "modifie": true
+  },
+  "58": {
+   "verdict": "exact",
+   "pc": null,
+   "modifie": true
+  },
+  "59": {
+   "verdict": "pc",
+   "pc": "Sur Ubuntu, `sh` est `dash`, qui ne connaît pas `[[ ]]`. Dans l'app, `sh` est bash : l'erreur n'apparaît pas.",
+   "modifie": true
+  },
+  "60": {
+   "verdict": "pc",
+   "pc": "`shellcheck` (l'analyseur de scripts) n'est pas dans l'app : installe-le sur ton PC (`sudo apt install shellcheck`), puis fais l'exercice dans ton terminal.",
+   "modifie": true
+  }
+ },
+ "mix-6": {
+  "1": {
+   "verdict": "exact",
+   "pc": null,
+   "modifie": false
+  },
+  "2": {
+   "verdict": "exact",
+   "pc": null,
+   "modifie": false
+  },
+  "3": {
+   "verdict": "exact",
+   "pc": null,
+   "modifie": false
+  },
+  "4": {
+   "verdict": "exact",
+   "pc": null,
+   "modifie": false
+  },
+  "5": {
+   "verdict": "exact",
+   "pc": null,
+   "modifie": true
+  },
+  "6": {
+   "verdict": "exact",
+   "pc": null,
+   "modifie": false
+  },
+  "7": {
+   "verdict": "exact",
+   "pc": null,
+   "modifie": true
+  },
+  "8": {
+   "verdict": "exact",
+   "pc": null,
+   "modifie": true
+  },
+  "9": {
+   "verdict": "exact",
+   "pc": null,
+   "modifie": false
+  },
+  "10": {
+   "verdict": "exact",
+   "pc": null,
+   "modifie": true
+  },
+  "11": {
+   "verdict": "exact",
+   "pc": null,
+   "modifie": true
+  },
+  "12": {
+   "verdict": "exact",
+   "pc": null,
+   "modifie": true
+  },
+  "13": {
+   "verdict": "exact",
+   "pc": null,
+   "modifie": false
+  },
+  "14": {
+   "verdict": "exact",
+   "pc": null,
+   "modifie": false
+  },
+  "15": {
+   "verdict": "exact",
+   "pc": null,
+   "modifie": true
+  },
+  "16": {
+   "verdict": "exact",
+   "pc": null,
+   "modifie": false
+  },
+  "17": {
+   "verdict": "exact",
+   "pc": null,
+   "modifie": false
+  },
+  "18": {
+   "verdict": "exact",
+   "pc": null,
+   "modifie": true
+  },
+  "19": {
+   "verdict": "exact",
+   "pc": null,
+   "modifie": true
+  },
+  "20": {
+   "verdict": "exact",
+   "pc": null,
+   "modifie": true
+  },
+  "21": {
+   "verdict": "exact",
+   "pc": null,
+   "modifie": false
+  },
+  "22": {
+   "verdict": "exact",
+   "pc": null,
+   "modifie": true
+  },
+  "23": {
+   "verdict": "exact",
+   "pc": null,
+   "modifie": true
+  },
+  "24": {
+   "verdict": "exact",
+   "pc": null,
+   "modifie": true
+  },
+  "25": {
+   "verdict": "exact",
+   "pc": null,
+   "modifie": true
+  },
+  "26": {
+   "verdict": "exact",
+   "pc": null,
+   "modifie": false
+  },
+  "27": {
+   "verdict": "exact",
+   "pc": null,
+   "modifie": false
+  },
+  "28": {
+   "verdict": "exact",
+   "pc": null,
+   "modifie": true
+  },
+  "29": {
+   "verdict": "exact",
+   "pc": null,
+   "modifie": true
+  },
+  "30": {
+   "verdict": "exact",
+   "pc": null,
+   "modifie": true
+  },
+  "31": {
+   "verdict": "revu",
+   "pc": null,
+   "modifie": false
+  },
+  "32": {
+   "verdict": "exact",
+   "pc": null,
+   "modifie": true
+  },
+  "33": {
+   "verdict": "ordre",
+   "pc": null,
+   "modifie": true
+  },
+  "34": {
+   "verdict": "ordre",
+   "pc": null,
+   "modifie": true
+  },
+  "35": {
+   "verdict": "ordre",
+   "pc": null,
+   "modifie": true
+  },
+  "36": {
+   "verdict": "revu",
+   "pc": null,
+   "modifie": true
+  },
+  "37": {
+   "verdict": "exact",
+   "pc": null,
+   "modifie": true
+  },
+  "38": {
+   "verdict": "exact",
+   "pc": null,
+   "modifie": true
+  },
+  "39": {
+   "verdict": "exact",
+   "pc": null,
+   "modifie": true
+  },
+  "40": {
+   "verdict": "exact",
+   "pc": null,
+   "modifie": true
+  },
+  "41": {
+   "verdict": "ordre",
+   "pc": null,
+   "modifie": true
+  },
+  "42": {
+   "verdict": "exact",
+   "pc": null,
+   "modifie": true
+  },
+  "43": {
+   "verdict": "exact",
+   "pc": null,
+   "modifie": true
+  },
+  "44": {
+   "verdict": "exact",
+   "pc": null,
+   "modifie": true
+  },
+  "45": {
+   "verdict": "ordre",
+   "pc": null,
+   "modifie": true
+  },
+  "46": {
+   "verdict": "exact",
+   "pc": null,
+   "modifie": true
+  },
+  "47": {
+   "verdict": "exact",
+   "pc": null,
+   "modifie": false
+  },
+  "48": {
+   "verdict": "exact",
+   "pc": null,
+   "modifie": true
+  },
+  "49": {
+   "verdict": "ordre",
+   "pc": null,
+   "modifie": true
+  },
+  "50": {
+   "verdict": "ordre",
+   "pc": null,
+   "modifie": true
+  },
+  "51": {
+   "verdict": "ordre",
+   "pc": null,
+   "modifie": true
+  },
+  "52": {
+   "verdict": "revu",
+   "pc": null,
+   "modifie": false
+  },
+  "53": {
+   "verdict": "ordre",
+   "pc": null,
+   "modifie": true
+  },
+  "54": {
+   "verdict": "ordre",
+   "pc": null,
+   "modifie": true
+  },
+  "55": {
+   "verdict": "exact",
+   "pc": null,
+   "modifie": true
+  },
+  "56": {
+   "verdict": "exact",
+   "pc": null,
+   "modifie": true
+  },
+  "57": {
+   "verdict": "pc",
+   "pc": "Lancer un script en arrière-plan (`&`) pendant qu'un autre attend, et `flock` : l'app exécute une commande à la fois.",
+   "modifie": true
+  },
+  "58": {
+   "verdict": "ordre",
+   "pc": null,
+   "modifie": true
+  },
+  "59": {
+   "verdict": "exact",
+   "pc": null,
+   "modifie": true
+  },
+  "60": {
+   "verdict": "pc",
+   "pc": "`shellcheck` (l'analyseur de scripts) n'est pas dans l'app : installe-le sur ton PC (`sudo apt install shellcheck`), puis fais l'exercice dans ton terminal.",
+   "modifie": true
+  }
+ },
+ "mix-1": {
+  "1": {
+   "verdict": "exact",
+   "pc": null,
+   "modifie": false
+  },
+  "2": {
+   "verdict": "exact",
+   "pc": null,
+   "modifie": false
+  },
+  "3": {
+   "verdict": "dates",
+   "pc": null,
+   "modifie": false
+  },
+  "4": {
+   "verdict": "exact",
+   "pc": null,
+   "modifie": false
+  },
+  "5": {
+   "verdict": "revu",
+   "pc": null,
+   "modifie": false
+  },
+  "6": {
+   "verdict": "exact",
+   "pc": null,
+   "modifie": true
+  },
+  "7": {
+   "verdict": "exact",
+   "pc": null,
+   "modifie": true
+  },
+  "8": {
+   "verdict": "exact",
+   "pc": null,
+   "modifie": true
+  },
+  "9": {
+   "verdict": "dates",
+   "pc": null,
+   "modifie": false
+  },
+  "10": {
+   "verdict": "ordre",
+   "pc": null,
+   "modifie": true
+  },
+  "11": {
+   "verdict": "exact",
+   "pc": null,
+   "modifie": false
+  },
+  "12": {
+   "verdict": "exact",
+   "pc": null,
+   "modifie": false
+  },
+  "13": {
+   "verdict": "exact",
+   "pc": null,
+   "modifie": false
+  },
+  "14": {
+   "verdict": "dates",
+   "pc": null,
+   "modifie": true
+  },
+  "15": {
+   "verdict": "ordre",
+   "pc": null,
+   "modifie": true
+  },
+  "16": {
+   "verdict": "dates",
+   "pc": null,
+   "modifie": true
+  },
+  "17": {
+   "verdict": "dates",
+   "pc": null,
+   "modifie": true
+  },
+  "18": {
+   "verdict": "dates",
+   "pc": null,
+   "modifie": true
+  },
+  "19": {
+   "verdict": "ordre",
+   "pc": null,
+   "modifie": true
+  },
+  "20": {
+   "verdict": "exact",
+   "pc": null,
+   "modifie": false
+  },
+  "21": {
+   "verdict": "exact",
+   "pc": null,
+   "modifie": false
+  },
+  "22": {
+   "verdict": "exact",
+   "pc": null,
+   "modifie": true
+  },
+  "23": {
+   "verdict": "exact",
+   "pc": null,
+   "modifie": true
+  },
+  "24": {
+   "verdict": "ordre",
+   "pc": null,
+   "modifie": true
+  },
+  "25": {
+   "verdict": "exact",
+   "pc": null,
+   "modifie": false
+  },
+  "26": {
+   "verdict": "dates",
+   "pc": null,
+   "modifie": false
+  },
+  "27": {
+   "verdict": "exact",
+   "pc": null,
+   "modifie": true
+  },
+  "28": {
+   "verdict": "exact",
+   "pc": null,
+   "modifie": true
+  },
+  "29": {
+   "verdict": "dates",
+   "pc": null,
+   "modifie": true
+  },
+  "30": {
+   "verdict": "dates",
+   "pc": null,
+   "modifie": true
+  },
+  "31": {
+   "verdict": "revu",
+   "pc": null,
+   "modifie": false
+  },
+  "32": {
+   "verdict": "ordre",
+   "pc": null,
+   "modifie": true
+  },
+  "33": {
+   "verdict": "dates",
+   "pc": null,
+   "modifie": true
+  },
+  "34": {
+   "verdict": "exact",
+   "pc": null,
+   "modifie": true
+  },
+  "35": {
+   "verdict": "exact",
+   "pc": null,
+   "modifie": false
+  },
+  "36": {
+   "verdict": "dates",
+   "pc": null,
+   "modifie": true
+  },
+  "37": {
+   "verdict": "exact",
+   "pc": null,
+   "modifie": true
+  },
+  "38": {
+   "verdict": "exact",
+   "pc": null,
+   "modifie": false
+  },
+  "39": {
+   "verdict": "exact",
+   "pc": null,
+   "modifie": false
+  },
+  "40": {
+   "verdict": "exact",
+   "pc": null,
+   "modifie": false
+  },
+  "41": {
+   "verdict": "exact",
+   "pc": null,
+   "modifie": true
+  },
+  "42": {
+   "verdict": "exact",
+   "pc": null,
+   "modifie": false
+  },
+  "43": {
+   "verdict": "exact",
+   "pc": null,
+   "modifie": false
+  },
+  "44": {
+   "verdict": "exact",
+   "pc": null,
+   "modifie": false
+  },
+  "45": {
+   "verdict": "exact",
+   "pc": null,
+   "modifie": false
+  },
+  "46": {
+   "verdict": "exact",
+   "pc": null,
+   "modifie": false
+  },
+  "47": {
+   "verdict": "exact",
+   "pc": null,
+   "modifie": false
+  },
+  "48": {
+   "verdict": "exact",
+   "pc": null,
+   "modifie": false
+  },
+  "49": {
+   "verdict": "pc",
+   "pc": "`find -ok` demande une confirmation pour chaque fichier trouvé : l'app ne le gère pas.",
+   "modifie": false
+  },
+  "50": {
+   "verdict": "exact",
+   "pc": null,
+   "modifie": true
+  },
+  "51": {
+   "verdict": "pc",
+   "pc": "`locate` cherche dans la base des fichiers de ta machine (paquet `plocate`) : l'app ne l'a pas.",
+   "modifie": false
+  },
+  "52": {
+   "verdict": "pc",
+   "pc": "`locate` cherche dans la base des fichiers de ta machine (paquet `plocate`) : l'app ne l'a pas.",
+   "modifie": true
+  },
+  "53": {
+   "verdict": "pc",
+   "pc": "`locate` cherche dans la base des fichiers de ta machine (paquet `plocate`) : l'app ne l'a pas.",
+   "modifie": false
+  },
+  "54": {
+   "verdict": "pc",
+   "pc": "`locate` cherche dans la base des fichiers de ta machine (paquet `plocate`) : l'app ne l'a pas.",
+   "modifie": false
+  },
+  "55": {
+   "verdict": "pc",
+   "pc": "`locate` cherche dans la base des fichiers de ta machine (paquet `plocate`) : l'app ne l'a pas.",
+   "modifie": false
+  },
+  "56": {
+   "verdict": "exact",
+   "pc": null,
+   "modifie": false
+  },
+  "57": {
+   "verdict": "exact",
+   "pc": null,
+   "modifie": false
+  },
+  "58": {
+   "verdict": "exact",
+   "pc": null,
+   "modifie": true
+  },
+  "59": {
+   "verdict": "exact",
+   "pc": null,
+   "modifie": false
+  },
+  "60": {
+   "verdict": "fichier",
+   "pc": null,
+   "modifie": true
+  }
+ },
+ "mix-2": {
+  "1": {
+   "verdict": "exact",
+   "pc": null,
+   "modifie": false
+  },
+  "2": {
+   "verdict": "exact",
+   "pc": null,
+   "modifie": false
+  },
+  "3": {
+   "verdict": "exact",
+   "pc": null,
+   "modifie": false
+  },
+  "4": {
+   "verdict": "exact",
+   "pc": null,
+   "modifie": false
+  },
+  "5": {
+   "verdict": "exact",
+   "pc": null,
+   "modifie": false
+  },
+  "6": {
+   "verdict": "exact",
+   "pc": null,
+   "modifie": false
+  },
+  "7": {
+   "verdict": "exact",
+   "pc": null,
+   "modifie": false
+  },
+  "8": {
+   "verdict": "exact",
+   "pc": null,
+   "modifie": false
+  },
+  "9": {
+   "verdict": "exact",
+   "pc": null,
+   "modifie": false
+  },
+  "10": {
+   "verdict": "fichier",
+   "pc": null,
+   "modifie": true
+  },
+  "11": {
+   "verdict": "exact",
+   "pc": null,
+   "modifie": true
+  },
+  "12": {
+   "verdict": "exact",
+   "pc": null,
+   "modifie": false
+  },
+  "13": {
+   "verdict": "exact",
+   "pc": null,
+   "modifie": false
+  },
+  "14": {
+   "verdict": "exact",
+   "pc": null,
+   "modifie": false
+  },
+  "15": {
+   "verdict": "exact",
+   "pc": null,
+   "modifie": true
+  },
+  "16": {
+   "verdict": "exact",
+   "pc": null,
+   "modifie": false
+  },
+  "17": {
+   "verdict": "exact",
+   "pc": null,
+   "modifie": true
+  },
+  "18": {
+   "verdict": "revu",
+   "pc": null,
+   "modifie": true
+  },
+  "19": {
+   "verdict": "exact",
+   "pc": null,
+   "modifie": false
+  },
+  "20": {
+   "verdict": "exact",
+   "pc": null,
+   "modifie": false
+  },
+  "21": {
+   "verdict": "exact",
+   "pc": null,
+   "modifie": false
+  },
+  "22": {
+   "verdict": "exact",
+   "pc": null,
+   "modifie": false
+  },
+  "23": {
+   "verdict": "exact",
+   "pc": null,
+   "modifie": false
+  },
+  "24": {
+   "verdict": "exact",
+   "pc": null,
+   "modifie": false
+  },
+  "25": {
+   "verdict": "exact",
+   "pc": null,
+   "modifie": false
+  },
+  "26": {
+   "verdict": "exact",
+   "pc": null,
+   "modifie": false
+  },
+  "27": {
+   "verdict": "exact",
+   "pc": null,
+   "modifie": false
+  },
+  "28": {
+   "verdict": "exact",
+   "pc": null,
+   "modifie": false
+  },
+  "29": {
+   "verdict": "exact",
+   "pc": null,
+   "modifie": false
+  },
+  "30": {
+   "verdict": "exact",
+   "pc": null,
+   "modifie": true
+  },
+  "31": {
+   "verdict": "exact",
+   "pc": null,
+   "modifie": false
+  },
+  "32": {
+   "verdict": "exact",
+   "pc": null,
+   "modifie": true
+  },
+  "33": {
+   "verdict": "exact",
+   "pc": null,
+   "modifie": false
+  },
+  "34": {
+   "verdict": "exact",
+   "pc": null,
+   "modifie": false
+  },
+  "35": {
+   "verdict": "exact",
+   "pc": null,
+   "modifie": false
+  },
+  "36": {
+   "verdict": "exact",
+   "pc": null,
+   "modifie": false
+  },
+  "37": {
+   "verdict": "exact",
+   "pc": null,
+   "modifie": false
+  },
+  "38": {
+   "verdict": "exact",
+   "pc": null,
+   "modifie": false
+  },
+  "39": {
+   "verdict": "exact",
+   "pc": null,
+   "modifie": false
+  },
+  "40": {
+   "verdict": "exact",
+   "pc": null,
+   "modifie": false
+  },
+  "41": {
+   "verdict": "exact",
+   "pc": null,
+   "modifie": true
+  },
+  "42": {
+   "verdict": "revu",
+   "pc": null,
+   "modifie": false
+  },
+  "43": {
+   "verdict": "exact",
+   "pc": null,
+   "modifie": true
+  },
+  "44": {
+   "verdict": "exact",
+   "pc": null,
+   "modifie": true
+  },
+  "45": {
+   "verdict": "exact",
+   "pc": null,
+   "modifie": true
+  },
+  "46": {
+   "verdict": "fichier",
+   "pc": null,
+   "modifie": true
+  },
+  "47": {
+   "verdict": "exact",
+   "pc": null,
+   "modifie": false
+  },
+  "48": {
+   "verdict": "exact",
+   "pc": null,
+   "modifie": false
+  },
+  "49": {
+   "verdict": "pc",
+   "pc": "Il faut deux terminaux ouverts en même temps, et `tail -f`, qui attend sans fin : l'app n'a qu'un terminal.",
+   "modifie": false
+  },
+  "50": {
+   "verdict": "pc",
+   "pc": "Il faut deux terminaux ouverts en même temps, et `tail -f`, qui attend sans fin : l'app n'a qu'un terminal.",
+   "modifie": false
+  },
+  "51": {
+   "verdict": "exact",
+   "pc": null,
+   "modifie": false
+  },
+  "52": {
+   "verdict": "exact",
+   "pc": null,
+   "modifie": false
+  },
+  "53": {
+   "verdict": "exact",
+   "pc": null,
+   "modifie": false
+  },
+  "54": {
+   "verdict": "pc",
+   "pc": "`ps` liste les programmes qui tournent sur ta machine : il n'existe pas dans le bash de l'app.",
+   "modifie": false
+  },
+  "55": {
+   "verdict": "pc",
+   "pc": "`ip` décrit le réseau de ta machine : il n'existe pas dans le bash de l'app.",
+   "modifie": false
+  },
+  "56": {
+   "verdict": "pc",
+   "pc": "`ip` décrit le réseau de ta machine : il n'existe pas dans le bash de l'app.",
+   "modifie": false
+  },
+  "57": {
+   "verdict": "exact",
+   "pc": null,
+   "modifie": false
+  },
+  "58": {
+   "verdict": "exact",
+   "pc": null,
+   "modifie": false
+  },
+  "59": {
+   "verdict": "exact",
+   "pc": null,
+   "modifie": false
+  },
+  "60": {
+   "verdict": "exact",
+   "pc": null,
+   "modifie": false
+  }
+ },
+ "mix-3": {
+  "1": {
+   "verdict": "exact",
+   "pc": null,
+   "modifie": false
+  },
+  "2": {
+   "verdict": "exact",
+   "pc": null,
+   "modifie": false
+  },
+  "3": {
+   "verdict": "pc",
+   "pc": "`vi` est un éditeur plein écran, au clavier : l'app n'en a pas. Fais cet exercice dans ton terminal Ubuntu.",
+   "modifie": false
+  },
+  "4": {
+   "verdict": "pc",
+   "pc": "`vi` est un éditeur plein écran, au clavier : l'app n'en a pas. Fais cet exercice dans ton terminal Ubuntu.",
+   "modifie": true
+  },
+  "5": {
+   "verdict": "exact",
+   "pc": null,
+   "modifie": false
+  },
+  "6": {
+   "verdict": "exact",
+   "pc": null,
+   "modifie": false
+  },
+  "7": {
+   "verdict": "exact",
+   "pc": null,
+   "modifie": false
+  },
+  "8": {
+   "verdict": "exact",
+   "pc": null,
+   "modifie": false
+  },
+  "9": {
+   "verdict": "exact",
+   "pc": null,
+   "modifie": false
+  },
+  "10": {
+   "verdict": "exact",
+   "pc": null,
+   "modifie": false
+  },
+  "11": {
+   "verdict": "pc",
+   "pc": "`vi` est un éditeur plein écran, au clavier : l'app n'en a pas. Fais cet exercice dans ton terminal Ubuntu.",
+   "modifie": true
+  },
+  "12": {
+   "verdict": "pc",
+   "pc": "`vi` est un éditeur plein écran, au clavier : l'app n'en a pas. Fais cet exercice dans ton terminal Ubuntu.",
+   "modifie": true
+  },
+  "13": {
+   "verdict": "exact",
+   "pc": null,
+   "modifie": false
+  },
+  "14": {
+   "verdict": "exact",
+   "pc": null,
+   "modifie": false
+  },
+  "15": {
+   "verdict": "ordre",
+   "pc": null,
+   "modifie": false
+  },
+  "16": {
+   "verdict": "ordre",
+   "pc": null,
+   "modifie": false
+  },
+  "17": {
+   "verdict": "pc",
+   "pc": "`PS1` règle l'invite du terminal (`maxime@…:~$`) : l'app n'affiche pas d'invite.",
+   "modifie": false
+  },
+  "18": {
+   "verdict": "pc",
+   "pc": "`vi` est un éditeur plein écran, au clavier : l'app n'en a pas. Fais cet exercice dans ton terminal Ubuntu.",
+   "modifie": true
+  },
+  "19": {
+   "verdict": "pc",
+   "pc": "`vi` est un éditeur plein écran, au clavier : l'app n'en a pas. Fais cet exercice dans ton terminal Ubuntu.",
+   "modifie": true
+  },
+  "20": {
+   "verdict": "pc",
+   "pc": "`vi` est un éditeur plein écran, au clavier : l'app n'en a pas. Fais cet exercice dans ton terminal Ubuntu.",
+   "modifie": true
+  },
+  "21": {
+   "verdict": "pc",
+   "pc": "`vi` est un éditeur plein écran, au clavier : l'app n'en a pas. Fais cet exercice dans ton terminal Ubuntu.",
+   "modifie": true
+  },
+  "22": {
+   "verdict": "exact",
+   "pc": null,
+   "modifie": false
+  },
+  "23": {
+   "verdict": "exact",
+   "pc": null,
+   "modifie": false
+  },
+  "24": {
+   "verdict": "exact",
+   "pc": null,
+   "modifie": false
+  },
+  "25": {
+   "verdict": "ordre",
+   "pc": null,
+   "modifie": false
+  },
+  "26": {
+   "verdict": "ordre",
+   "pc": null,
+   "modifie": false
+  },
+  "27": {
+   "verdict": "exact",
+   "pc": null,
+   "modifie": false
+  },
+  "28": {
+   "verdict": "exact",
+   "pc": null,
+   "modifie": false
+  },
+  "29": {
+   "verdict": "exact",
+   "pc": null,
+   "modifie": false
+  },
+  "30": {
+   "verdict": "revu",
+   "pc": null,
+   "modifie": false
+  },
+  "31": {
+   "verdict": "pc",
+   "pc": "Dans l'app, `ls` est une commande intégrée : un faux `ls` placé dans `PATH` ne prend pas sa place. Sur Ubuntu, si.",
+   "modifie": true
+  },
+  "32": {
+   "verdict": "pc",
+   "pc": "Un shell de connexion (`bash -l`) ou interactif (`bash -i`) lit `~/.profile` ou `~/.bashrc` : l'app ne lance pas ces fichiers de démarrage.",
+   "modifie": true
+  },
+  "33": {
+   "verdict": "ordre",
+   "pc": null,
+   "modifie": false
+  },
+  "34": {
+   "verdict": "ordre",
+   "pc": null,
+   "modifie": false
+  },
+  "35": {
+   "verdict": "ordre",
+   "pc": null,
+   "modifie": false
+  },
+  "36": {
+   "verdict": "revu",
+   "pc": null,
+   "modifie": false
+  },
+  "37": {
+   "verdict": "exact",
+   "pc": null,
+   "modifie": true
+  },
+  "38": {
+   "verdict": "exact",
+   "pc": null,
+   "modifie": true
+  },
+  "39": {
+   "verdict": "exact",
+   "pc": null,
+   "modifie": true
+  },
+  "40": {
+   "verdict": "pc",
+   "pc": "Un shell de connexion (`bash -l`) ou interactif (`bash -i`) lit `~/.profile` ou `~/.bashrc` : l'app ne lance pas ces fichiers de démarrage.",
+   "modifie": true
+  },
+  "41": {
+   "verdict": "pc",
+   "pc": "Un shell de connexion (`bash -l`) ou interactif (`bash -i`) lit `~/.profile` ou `~/.bashrc` : l'app ne lance pas ces fichiers de démarrage.",
+   "modifie": false
+  },
+  "42": {
+   "verdict": "exact",
+   "pc": null,
+   "modifie": false
+  },
+  "43": {
+   "verdict": "revu",
+   "pc": null,
+   "modifie": false
+  },
+  "44": {
+   "verdict": "pc",
+   "pc": "Un shell de connexion (`bash -l`) ou interactif (`bash -i`) lit `~/.profile` ou `~/.bashrc` : l'app ne lance pas ces fichiers de démarrage.",
+   "modifie": false
+  },
+  "45": {
+   "verdict": "pc",
+   "pc": "`vi` est un éditeur plein écran, au clavier : l'app n'en a pas. Fais cet exercice dans ton terminal Ubuntu.",
+   "modifie": true
+  },
+  "46": {
+   "verdict": "pc",
+   "pc": "`vi` est un éditeur plein écran, au clavier : l'app n'en a pas. Fais cet exercice dans ton terminal Ubuntu.",
+   "modifie": true
+  },
+  "47": {
+   "verdict": "pc",
+   "pc": "`vi` est un éditeur plein écran, au clavier : l'app n'en a pas. Fais cet exercice dans ton terminal Ubuntu.",
+   "modifie": true
+  },
+  "48": {
+   "verdict": "pc",
+   "pc": "`vi` est un éditeur plein écran, au clavier : l'app n'en a pas. Fais cet exercice dans ton terminal Ubuntu.",
+   "modifie": true
+  },
+  "49": {
+   "verdict": "pc",
+   "pc": "`vi` est un éditeur plein écran, au clavier : l'app n'en a pas. Fais cet exercice dans ton terminal Ubuntu.",
+   "modifie": true
+  },
+  "50": {
+   "verdict": "pc",
+   "pc": "`vi` est un éditeur plein écran, au clavier : l'app n'en a pas. Fais cet exercice dans ton terminal Ubuntu.",
+   "modifie": true
+  },
+  "51": {
+   "verdict": "pc",
+   "pc": "`vi` est un éditeur plein écran, au clavier : l'app n'en a pas. Fais cet exercice dans ton terminal Ubuntu.",
+   "modifie": true
+  },
+  "52": {
+   "verdict": "pc",
+   "pc": "`vi` est un éditeur plein écran, au clavier : l'app n'en a pas. Fais cet exercice dans ton terminal Ubuntu.",
+   "modifie": true
+  },
+  "53": {
+   "verdict": "pc",
+   "pc": "`vi` est un éditeur plein écran, au clavier : l'app n'en a pas. Fais cet exercice dans ton terminal Ubuntu.",
+   "modifie": true
+  },
+  "54": {
+   "verdict": "pc",
+   "pc": "`vi` est un éditeur plein écran, au clavier : l'app n'en a pas. Fais cet exercice dans ton terminal Ubuntu.",
+   "modifie": true
+  },
+  "55": {
+   "verdict": "pc",
+   "pc": "`vi` est un éditeur plein écran, au clavier : l'app n'en a pas. Fais cet exercice dans ton terminal Ubuntu.",
+   "modifie": true
+  },
+  "56": {
+   "verdict": "exact",
+   "pc": null,
+   "modifie": false
+  },
+  "57": {
+   "verdict": "pc",
+   "pc": "`vi` est un éditeur plein écran, au clavier : l'app n'en a pas. Fais cet exercice dans ton terminal Ubuntu.",
+   "modifie": true
+  },
+  "58": {
+   "verdict": "revu",
+   "pc": null,
+   "modifie": true
+  },
+  "59": {
+   "verdict": "ordre",
+   "pc": null,
+   "modifie": true
+  },
+  "60": {
+   "verdict": "exact",
+   "pc": null,
+   "modifie": true
+  }
+ },
+ "mix-4": {
+  "1": {
+   "verdict": "dates",
+   "pc": null,
+   "modifie": true
+  },
+  "2": {
+   "verdict": "exact",
+   "pc": null,
+   "modifie": false
+  },
+  "3": {
+   "verdict": "exact",
+   "pc": null,
+   "modifie": true
+  },
+  "4": {
+   "verdict": "exact",
+   "pc": null,
+   "modifie": true
+  },
+  "5": {
+   "verdict": "pc",
+   "pc": "`cron` et `crontab` planifient des tâches sur ta machine : l'app n'en a pas.",
+   "modifie": false
+  },
+  "6": {
+   "verdict": "exact",
+   "pc": null,
+   "modifie": false
+  },
+  "7": {
+   "verdict": "exact",
+   "pc": null,
+   "modifie": true
+  },
+  "8": {
+   "verdict": "pc",
+   "pc": "`xz` et `zstd` ne sont pas dans l'app (seuls `gzip` et `bzip2` y marchent).",
+   "modifie": true
+  },
+  "9": {
+   "verdict": "exact",
+   "pc": null,
+   "modifie": true
+  },
+  "10": {
+   "verdict": "exact",
+   "pc": null,
+   "modifie": true
+  },
+  "11": {
+   "verdict": "pc",
+   "pc": "`cron` et `crontab` planifient des tâches sur ta machine : l'app n'en a pas.",
+   "modifie": true
+  },
+  "12": {
+   "verdict": "pc",
+   "pc": "`cron` et `crontab` planifient des tâches sur ta machine : l'app n'en a pas.",
+   "modifie": true
+  },
+  "13": {
+   "verdict": "pc",
+   "pc": "`cron` et `crontab` planifient des tâches sur ta machine : l'app n'en a pas.",
+   "modifie": false
+  },
+  "14": {
+   "verdict": "pc",
+   "pc": "`cron` et `crontab` planifient des tâches sur ta machine : l'app n'en a pas.",
+   "modifie": true
+  },
+  "15": {
+   "verdict": "pc",
+   "pc": "`cron` et `crontab` planifient des tâches sur ta machine : l'app n'en a pas.",
+   "modifie": true
+  },
+  "16": {
+   "verdict": "pc",
+   "pc": "`cron` et `crontab` planifient des tâches sur ta machine : l'app n'en a pas.",
+   "modifie": true
+  },
+  "17": {
+   "verdict": "pc",
+   "pc": "`cron` et `crontab` planifient des tâches sur ta machine : l'app n'en a pas.",
+   "modifie": true
+  },
+  "18": {
+   "verdict": "pc",
+   "pc": "`cron` et `crontab` planifient des tâches sur ta machine : l'app n'en a pas.",
+   "modifie": true
+  },
+  "19": {
+   "verdict": "pc",
+   "pc": "`cron` et `crontab` planifient des tâches sur ta machine : l'app n'en a pas.",
+   "modifie": true
+  },
+  "20": {
+   "verdict": "exact",
+   "pc": null,
+   "modifie": true
+  },
+  "21": {
+   "verdict": "pc",
+   "pc": "Le `tar` de l'app ne connaît pas cette option ou n'affiche pas les mêmes messages que GNU tar.",
+   "modifie": true
+  },
+  "22": {
+   "verdict": "pc",
+   "pc": "Le `tar` de l'app ne connaît pas cette option ou n'affiche pas les mêmes messages que GNU tar.",
+   "modifie": true
+  },
+  "23": {
+   "verdict": "pc",
+   "pc": "Le `tar` de l'app ne connaît pas cette option ou n'affiche pas les mêmes messages que GNU tar.",
+   "modifie": true
+  },
+  "24": {
+   "verdict": "pc",
+   "pc": "Le `tar` de l'app ne connaît pas cette option ou n'affiche pas les mêmes messages que GNU tar.",
+   "modifie": false
+  },
+  "25": {
+   "verdict": "pc",
+   "pc": "Le `tar` de l'app ne connaît pas cette option ou n'affiche pas les mêmes messages que GNU tar.",
+   "modifie": true
+  },
+  "26": {
+   "verdict": "pc",
+   "pc": "Le `tar` de l'app ne connaît pas cette option ou n'affiche pas les mêmes messages que GNU tar.",
+   "modifie": true
+  },
+  "27": {
+   "verdict": "revu",
+   "pc": null,
+   "modifie": true
+  },
+  "28": {
+   "verdict": "exact",
+   "pc": null,
+   "modifie": true
+  },
+  "29": {
+   "verdict": "exact",
+   "pc": null,
+   "modifie": true
+  },
+  "30": {
+   "verdict": "exact",
+   "pc": null,
+   "modifie": false
+  },
+  "31": {
+   "verdict": "fichier",
+   "pc": null,
+   "modifie": true
+  },
+  "32": {
+   "verdict": "pc",
+   "pc": "`cron` et `crontab` planifient des tâches sur ta machine : l'app n'en a pas.",
+   "modifie": false
+  },
+  "33": {
+   "verdict": "pc",
+   "pc": "`cron` et `crontab` planifient des tâches sur ta machine : l'app n'en a pas.",
+   "modifie": false
+  },
+  "34": {
+   "verdict": "pc",
+   "pc": "`cron` et `crontab` planifient des tâches sur ta machine : l'app n'en a pas.",
+   "modifie": true
+  },
+  "35": {
+   "verdict": "pc",
+   "pc": "`cron` et `crontab` planifient des tâches sur ta machine : l'app n'en a pas.",
+   "modifie": true
+  },
+  "36": {
+   "verdict": "pc",
+   "pc": "`cron` et `crontab` planifient des tâches sur ta machine : l'app n'en a pas.",
+   "modifie": true
+  },
+  "37": {
+   "verdict": "pc",
+   "pc": "`cron` et `crontab` planifient des tâches sur ta machine : l'app n'en a pas.",
+   "modifie": false
+  },
+  "38": {
+   "verdict": "pc",
+   "pc": "`cron` et `crontab` planifient des tâches sur ta machine : l'app n'en a pas.",
+   "modifie": true
+  },
+  "39": {
+   "verdict": "pc",
+   "pc": "`cron` et `crontab` planifient des tâches sur ta machine : l'app n'en a pas.",
+   "modifie": true
+  },
+  "40": {
+   "verdict": "pc",
+   "pc": "`cron` et `crontab` planifient des tâches sur ta machine : l'app n'en a pas.",
+   "modifie": false
+  },
+  "41": {
+   "verdict": "pc",
+   "pc": "`cron` et `crontab` planifient des tâches sur ta machine : l'app n'en a pas.",
+   "modifie": false
+  },
+  "42": {
+   "verdict": "pc",
+   "pc": "`cron` et `crontab` planifient des tâches sur ta machine : l'app n'en a pas.",
+   "modifie": true
+  },
+  "43": {
+   "verdict": "exact",
+   "pc": null,
+   "modifie": true
+  },
+  "44": {
+   "verdict": "exact",
+   "pc": null,
+   "modifie": true
+  },
+  "45": {
+   "verdict": "dates",
+   "pc": null,
+   "modifie": true
+  },
+  "46": {
+   "verdict": "pc",
+   "pc": "Le `tar` de l'app ne connaît pas cette option ou n'affiche pas les mêmes messages que GNU tar.",
+   "modifie": false
+  },
+  "47": {
+   "verdict": "pc",
+   "pc": "`cron` et `crontab` planifient des tâches sur ta machine : l'app n'en a pas.",
+   "modifie": true
+  },
+  "48": {
+   "verdict": "pc",
+   "pc": "`diff -r` (comparer deux dossiers) n'est pas dans l'app.",
+   "modifie": true
+  },
+  "49": {
+   "verdict": "fichier",
+   "pc": null,
+   "modifie": true
+  },
+  "50": {
+   "verdict": "pc",
+   "pc": "Le `tar` de l'app ne connaît pas cette option ou n'affiche pas les mêmes messages que GNU tar.",
+   "modifie": true
+  },
+  "51": {
+   "verdict": "pc",
+   "pc": "`xz` et `zstd` ne sont pas dans l'app (seuls `gzip` et `bzip2` y marchent).",
+   "modifie": false
+  },
+  "52": {
+   "verdict": "pc",
+   "pc": "`xz` et `zstd` ne sont pas dans l'app (seuls `gzip` et `bzip2` y marchent).",
+   "modifie": false
+  },
+  "53": {
+   "verdict": "pc",
+   "pc": "`xz` et `zstd` ne sont pas dans l'app (seuls `gzip` et `bzip2` y marchent).",
+   "modifie": false
+  },
+  "54": {
+   "verdict": "pc",
+   "pc": "`xz` et `zstd` ne sont pas dans l'app (seuls `gzip` et `bzip2` y marchent).",
+   "modifie": false
+  },
+  "55": {
+   "verdict": "exact",
+   "pc": null,
+   "modifie": true
+  },
+  "56": {
+   "verdict": "exact",
+   "pc": null,
+   "modifie": true
+  },
+  "57": {
+   "verdict": "pc",
+   "pc": "`cron` et `crontab` planifient des tâches sur ta machine : l'app n'en a pas.",
+   "modifie": true
+  },
+  "58": {
+   "verdict": "pc",
+   "pc": "`cron` et `crontab` planifient des tâches sur ta machine : l'app n'en a pas.",
+   "modifie": true
+  },
+  "59": {
+   "verdict": "exact",
+   "pc": null,
+   "modifie": true
+  },
+  "60": {
+   "verdict": "pc",
+   "pc": "`cron` et `crontab` planifient des tâches sur ta machine : l'app n'en a pas.",
+   "modifie": true
+  }
+ },
+ "flux-1p": {
+  "1": {
+   "verdict": "exact",
+   "pc": null,
+   "modifie": false
+  },
+  "2": {
+   "verdict": "exact",
+   "pc": null,
+   "modifie": false
+  },
+  "3": {
+   "verdict": "exact",
+   "pc": null,
+   "modifie": true
+  },
+  "4": {
+   "verdict": "exact",
+   "pc": null,
+   "modifie": true
+  },
+  "5": {
+   "verdict": "exact",
+   "pc": null,
+   "modifie": true
+  },
+  "6": {
+   "verdict": "exact",
+   "pc": null,
+   "modifie": false
+  },
+  "7": {
+   "verdict": "exact",
+   "pc": null,
+   "modifie": true
+  },
+  "8": {
+   "verdict": "exact",
+   "pc": null,
+   "modifie": true
+  },
+  "9": {
+   "verdict": "fichier",
+   "pc": null,
+   "modifie": true
+  },
+  "10": {
+   "verdict": "fichier",
+   "pc": null,
+   "modifie": true
+  },
+  "11": {
+   "verdict": "exact",
+   "pc": null,
+   "modifie": true
+  },
+  "12": {
+   "verdict": "fichier",
+   "pc": null,
+   "modifie": true
+  },
+  "13": {
+   "verdict": "exact",
+   "pc": null,
+   "modifie": true
+  },
+  "14": {
+   "verdict": "fichier",
+   "pc": null,
+   "modifie": true
+  },
+  "15": {
+   "verdict": "ordre",
+   "pc": null,
+   "modifie": true
+  },
+  "16": {
+   "verdict": "exact",
+   "pc": null,
+   "modifie": true
+  },
+  "17": {
+   "verdict": "exact",
+   "pc": null,
+   "modifie": true
+  },
+  "18": {
+   "verdict": "fichier",
+   "pc": null,
+   "modifie": true
+  },
+  "19": {
+   "verdict": "revu",
+   "pc": null,
+   "modifie": true
+  },
+  "20": {
+   "verdict": "exact",
+   "pc": null,
+   "modifie": false
+  },
+  "21": {
+   "verdict": "revu",
+   "pc": null,
+   "modifie": true
+  },
+  "22": {
+   "verdict": "exact",
+   "pc": null,
+   "modifie": true
+  },
+  "23": {
+   "verdict": "exact",
+   "pc": null,
+   "modifie": false
+  },
+  "24": {
+   "verdict": "exact",
+   "pc": null,
+   "modifie": true
+  },
+  "25": {
+   "verdict": "ordre",
+   "pc": null,
+   "modifie": false
+  },
+  "26": {
+   "verdict": "exact",
+   "pc": null,
+   "modifie": false
+  },
+  "27": {
+   "verdict": "exact",
+   "pc": null,
+   "modifie": true
+  },
+  "28": {
+   "verdict": "exact",
+   "pc": null,
+   "modifie": true
+  },
+  "29": {
+   "verdict": "exact",
+   "pc": null,
+   "modifie": false
+  },
+  "30": {
+   "verdict": "ordre",
+   "pc": null,
+   "modifie": true
+  }
+ },
+ "flux-2": {
+  "1": {
+   "verdict": "exact",
+   "pc": null,
+   "modifie": false
+  },
+  "2": {
+   "verdict": "exact",
+   "pc": null,
+   "modifie": false
+  },
+  "3": {
+   "verdict": "exact",
+   "pc": null,
+   "modifie": false
+  },
+  "4": {
+   "verdict": "exact",
+   "pc": null,
+   "modifie": false
+  },
+  "5": {
+   "verdict": "exact",
+   "pc": null,
+   "modifie": false
+  },
+  "6": {
+   "verdict": "ordre",
+   "pc": null,
+   "modifie": false
+  },
+  "7": {
+   "verdict": "exact",
+   "pc": null,
+   "modifie": false
+  },
+  "8": {
+   "verdict": "exact",
+   "pc": null,
+   "modifie": false
+  },
+  "9": {
+   "verdict": "fichier",
+   "pc": null,
+   "modifie": true
+  },
+  "10": {
+   "verdict": "exact",
+   "pc": null,
+   "modifie": true
+  },
+  "11": {
+   "verdict": "exact",
+   "pc": null,
+   "modifie": false
+  },
+  "12": {
+   "verdict": "exact",
+   "pc": null,
+   "modifie": false
+  },
+  "13": {
+   "verdict": "exact",
+   "pc": null,
+   "modifie": true
+  },
+  "14": {
+   "verdict": "exact",
+   "pc": null,
+   "modifie": true
+  },
+  "15": {
+   "verdict": "exact",
+   "pc": null,
+   "modifie": false
+  },
+  "16": {
+   "verdict": "exact",
+   "pc": null,
+   "modifie": false
+  },
+  "17": {
+   "verdict": "exact",
+   "pc": null,
+   "modifie": false
+  },
+  "18": {
+   "verdict": "exact",
+   "pc": null,
+   "modifie": false
+  },
+  "19": {
+   "verdict": "exact",
+   "pc": null,
+   "modifie": false
+  },
+  "20": {
+   "verdict": "fichier",
+   "pc": null,
+   "modifie": true
+  },
+  "21": {
+   "verdict": "exact",
+   "pc": null,
+   "modifie": true
+  },
+  "22": {
+   "verdict": "exact",
+   "pc": null,
+   "modifie": true
+  },
+  "23": {
+   "verdict": "exact",
+   "pc": null,
+   "modifie": true
+  },
+  "24": {
+   "verdict": "exact",
+   "pc": null,
+   "modifie": false
+  },
+  "25": {
+   "verdict": "exact",
+   "pc": null,
+   "modifie": true
+  },
+  "26": {
+   "verdict": "exact",
+   "pc": null,
+   "modifie": true
+  },
+  "27": {
+   "verdict": "exact",
+   "pc": null,
+   "modifie": false
+  },
+  "28": {
+   "verdict": "exact",
+   "pc": null,
+   "modifie": true
+  },
+  "29": {
+   "verdict": "pc",
+   "pc": "Il faut deux terminaux ouverts en même temps, et `tail -f`, qui attend sans fin : l'app n'a qu'un terminal.",
+   "modifie": true
+  },
+  "30": {
+   "verdict": "ordre",
+   "pc": null,
+   "modifie": false
+  }
+ },
+ "flux-2p": {
+  "1": {
+   "verdict": "exact",
+   "pc": null,
+   "modifie": false
+  },
+  "2": {
+   "verdict": "exact",
+   "pc": null,
+   "modifie": false
+  },
+  "3": {
+   "verdict": "exact",
+   "pc": null,
+   "modifie": false
+  },
+  "4": {
+   "verdict": "exact",
+   "pc": null,
+   "modifie": false
+  },
+  "5": {
+   "verdict": "exact",
+   "pc": null,
+   "modifie": false
+  },
+  "6": {
+   "verdict": "exact",
+   "pc": null,
+   "modifie": false
+  },
+  "7": {
+   "verdict": "fichier",
+   "pc": null,
+   "modifie": true
+  },
+  "8": {
+   "verdict": "exact",
+   "pc": null,
+   "modifie": true
+  },
+  "9": {
+   "verdict": "exact",
+   "pc": null,
+   "modifie": true
+  },
+  "10": {
+   "verdict": "exact",
+   "pc": null,
+   "modifie": true
+  },
+  "11": {
+   "verdict": "exact",
+   "pc": null,
+   "modifie": false
+  },
+  "12": {
+   "verdict": "exact",
+   "pc": null,
+   "modifie": true
+  },
+  "13": {
+   "verdict": "exact",
+   "pc": null,
+   "modifie": true
+  },
+  "14": {
+   "verdict": "fichier",
+   "pc": null,
+   "modifie": true
+  },
+  "15": {
+   "verdict": "exact",
+   "pc": null,
+   "modifie": false
+  },
+  "16": {
+   "verdict": "exact",
+   "pc": null,
+   "modifie": true
+  },
+  "17": {
+   "verdict": "fichier",
+   "pc": null,
+   "modifie": true
+  },
+  "18": {
+   "verdict": "ordre",
+   "pc": null,
+   "modifie": false
+  },
+  "19": {
+   "verdict": "ordre",
+   "pc": null,
+   "modifie": false
+  },
+  "20": {
+   "verdict": "exact",
+   "pc": null,
+   "modifie": false
+  },
+  "21": {
+   "verdict": "exact",
+   "pc": null,
+   "modifie": false
+  },
+  "22": {
+   "verdict": "exact",
+   "pc": null,
+   "modifie": true
+  },
+  "23": {
+   "verdict": "exact",
+   "pc": null,
+   "modifie": false
+  },
+  "24": {
+   "verdict": "exact",
+   "pc": null,
+   "modifie": false
+  },
+  "25": {
+   "verdict": "exact",
+   "pc": null,
+   "modifie": true
+  },
+  "26": {
+   "verdict": "revu",
+   "pc": null,
+   "modifie": true
+  },
+  "27": {
+   "verdict": "exact",
+   "pc": null,
+   "modifie": false
+  },
+  "28": {
+   "verdict": "exact",
+   "pc": null,
+   "modifie": false
+  },
+  "29": {
+   "verdict": "pc",
+   "pc": "Il faut deux terminaux ouverts en même temps, et `tail -f`, qui attend sans fin : l'app n'a qu'un terminal.",
+   "modifie": true
+  },
+  "30": {
+   "verdict": "exact",
+   "pc": null,
+   "modifie": false
+  }
+ },
+ "flux-3": {
+  "1": {
+   "verdict": "exact",
+   "pc": null,
+   "modifie": false
+  },
+  "2": {
+   "verdict": "exact",
+   "pc": null,
+   "modifie": false
+  },
+  "3": {
+   "verdict": "exact",
+   "pc": null,
+   "modifie": false
+  },
+  "4": {
+   "verdict": "exact",
+   "pc": null,
+   "modifie": false
+  },
+  "5": {
+   "verdict": "exact",
+   "pc": null,
+   "modifie": false
+  },
+  "6": {
+   "verdict": "exact",
+   "pc": null,
+   "modifie": false
+  },
+  "7": {
+   "verdict": "exact",
+   "pc": null,
+   "modifie": false
+  },
+  "8": {
+   "verdict": "exact",
+   "pc": null,
+   "modifie": false
+  },
+  "9": {
+   "verdict": "exact",
+   "pc": null,
+   "modifie": true
+  },
+  "10": {
+   "verdict": "exact",
+   "pc": null,
+   "modifie": false
+  },
+  "11": {
+   "verdict": "exact",
+   "pc": null,
+   "modifie": false
+  },
+  "12": {
+   "verdict": "exact",
+   "pc": null,
+   "modifie": false
+  },
+  "13": {
+   "verdict": "exact",
+   "pc": null,
+   "modifie": false
+  },
+  "14": {
+   "verdict": "exact",
+   "pc": null,
+   "modifie": true
+  },
+  "15": {
+   "verdict": "exact",
+   "pc": null,
+   "modifie": false
+  },
+  "16": {
+   "verdict": "exact",
+   "pc": null,
+   "modifie": false
+  },
+  "17": {
+   "verdict": "exact",
+   "pc": null,
+   "modifie": true
+  },
+  "18": {
+   "verdict": "exact",
+   "pc": null,
+   "modifie": false
+  },
+  "19": {
+   "verdict": "exact",
+   "pc": null,
+   "modifie": true
+  },
+  "20": {
+   "verdict": "exact",
+   "pc": null,
+   "modifie": false
+  },
+  "21": {
+   "verdict": "ordre",
+   "pc": null,
+   "modifie": false
+  },
+  "22": {
+   "verdict": "exact",
+   "pc": null,
+   "modifie": false
+  },
+  "23": {
+   "verdict": "exact",
+   "pc": null,
+   "modifie": false
+  },
+  "24": {
+   "verdict": "exact",
+   "pc": null,
+   "modifie": false
+  },
+  "25": {
+   "verdict": "exact",
+   "pc": null,
+   "modifie": false
+  },
+  "26": {
+   "verdict": "exact",
+   "pc": null,
+   "modifie": false
+  },
+  "27": {
+   "verdict": "exact",
+   "pc": null,
+   "modifie": false
+  },
+  "28": {
+   "verdict": "exact",
+   "pc": null,
+   "modifie": true
+  },
+  "29": {
+   "verdict": "exact",
+   "pc": null,
+   "modifie": true
+  },
+  "30": {
+   "verdict": "revu",
+   "pc": null,
+   "modifie": false
+  }
+ },
+ "flux-4": {
+  "1": {
+   "verdict": "exact",
+   "pc": null,
+   "modifie": false
+  },
+  "2": {
+   "verdict": "exact",
+   "pc": null,
+   "modifie": false
+  },
+  "3": {
+   "verdict": "exact",
+   "pc": null,
+   "modifie": false
+  },
+  "4": {
+   "verdict": "exact",
+   "pc": null,
+   "modifie": false
+  },
+  "5": {
+   "verdict": "exact",
+   "pc": null,
+   "modifie": false
+  },
+  "6": {
+   "verdict": "pc",
+   "pc": "`ip` décrit le réseau de ta machine : il n'existe pas dans le bash de l'app.",
+   "modifie": false
+  },
+  "7": {
+   "verdict": "exact",
+   "pc": null,
+   "modifie": false
+  },
+  "8": {
+   "verdict": "exact",
+   "pc": null,
+   "modifie": false
+  },
+  "9": {
+   "verdict": "exact",
+   "pc": null,
+   "modifie": false
+  },
+  "10": {
+   "verdict": "exact",
+   "pc": null,
+   "modifie": false
+  },
+  "11": {
+   "verdict": "exact",
+   "pc": null,
+   "modifie": false
+  },
+  "12": {
+   "verdict": "exact",
+   "pc": null,
+   "modifie": false
+  },
+  "13": {
+   "verdict": "exact",
+   "pc": null,
+   "modifie": true
+  },
+  "14": {
+   "verdict": "fichier",
+   "pc": null,
+   "modifie": true
+  },
+  "15": {
+   "verdict": "exact",
+   "pc": null,
+   "modifie": false
+  },
+  "16": {
+   "verdict": "exact",
+   "pc": null,
+   "modifie": false
+  },
+  "17": {
+   "verdict": "revu",
+   "pc": null,
+   "modifie": false
+  },
+  "18": {
+   "verdict": "exact",
+   "pc": null,
+   "modifie": false
+  },
+  "19": {
+   "verdict": "pc",
+   "pc": "`ip` décrit le réseau de ta machine : il n'existe pas dans le bash de l'app.",
+   "modifie": false
+  },
+  "20": {
+   "verdict": "pc",
+   "pc": "`ip` décrit le réseau de ta machine : il n'existe pas dans le bash de l'app.",
+   "modifie": false
+  },
+  "21": {
+   "verdict": "pc",
+   "pc": "`ps` liste les programmes qui tournent sur ta machine : il n'existe pas dans le bash de l'app.",
+   "modifie": false
+  },
+  "22": {
+   "verdict": "exact",
+   "pc": null,
+   "modifie": false
+  },
+  "23": {
+   "verdict": "exact",
+   "pc": null,
+   "modifie": false
+  },
+  "24": {
+   "verdict": "exact",
+   "pc": null,
+   "modifie": false
+  },
+  "25": {
+   "verdict": "pc",
+   "pc": "`ps` liste les programmes qui tournent sur ta machine : il n'existe pas dans le bash de l'app.",
+   "modifie": false
+  },
+  "26": {
+   "verdict": "pc",
+   "pc": "`ip` décrit le réseau de ta machine : il n'existe pas dans le bash de l'app.",
+   "modifie": false
+  },
+  "27": {
+   "verdict": "exact",
+   "pc": null,
+   "modifie": false
+  },
+  "28": {
+   "verdict": "pc",
+   "pc": "`ps` liste les programmes qui tournent sur ta machine : il n'existe pas dans le bash de l'app.",
+   "modifie": true
+  },
+  "29": {
+   "verdict": "exact",
+   "pc": null,
+   "modifie": false
+  },
+  "30": {
+   "verdict": "exact",
+   "pc": null,
+   "modifie": false
+  }
+ }
+}
