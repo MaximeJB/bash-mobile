@@ -129,6 +129,27 @@ def tests_du_verifier(verif):
     return res
 
 
+def titre_kit(enonce, titre_fichier):
+    """Le titre d'un script de kit : le début de l'énoncé (« Créer des dossiers dans une base »), en français accentué,
+    plutôt que le nom du fichier sans accents (« creer dossiers »)."""
+    propres = {   # quand le début de l'énoncé ne fait pas un bon titre
+        'quel_type': 'Quel type de chemin ?', 'attendus': 'Vérifier une liste de fichiers attendus',
+        'version': 'Numéroter les versions d\'un fichier', 'doublons': 'Regrouper les fichiers identiques',
+        'rotation': 'Faire tourner un journal', 'plus_recent': 'Le fichier modifié le plus récemment',
+        'utilisateurs': 'Le tableau des comptes humains', 'chercher': 'Chercher des fichiers selon des options',
+        'config': 'Lire et modifier un fichier cle=valeur', 'verifier_liste': 'Vérifier une liste de fichiers attendus',
+        'chemin': 'Découper un chemin', 'carnet': 'Un carnet de notes à sous-commandes',
+    }
+    if titre_fichier in propres:
+        return propres[titre_fichier]
+    t = (enonce or '').strip().split('\n')[0]
+    t = re.split(r'\s*[:,.;]\s|\s\(|\s+—\s', t + ' ')[0].strip().rstrip('.')
+    t = re.sub(r'`', '', t)
+    if not t or len(t) > 60:
+        return titre_fichier.replace('_', ' ')
+    return t[0].upper() + t[1:]
+
+
 def construire_kit(cid, dossier, court, titre, desc):
     base = os.path.join(SRC, 'kits', dossier)
     verif = lire(os.path.join(base, 'verifier.sh'))
@@ -149,7 +170,7 @@ def construire_kit(cid, dossier, court, titre, desc):
         if info.get('solution') and info['solution'].strip() != solution.strip():
             print('  attention : solution du .md différente du fichier pour', cid, nom, file=sys.stderr)
         items.append({
-            'id': 'ex%02d' % num, 'kind': 'script', 'num': num, 'titre': titre_ex.replace('_', ' '),
+            'id': 'ex%02d' % num, 'kind': 'script', 'num': num, 'titre': titre_kit(enonce, titre_ex),
             'palier': 'p', 'fichier': nom, 'consigne': consigne, 'notion': notion,
             'competences': ('**Compétences :** ' + competences) if competences else None,
             'tests_noms': tests[num], 'squelette': squelette, 'solution': solution,
@@ -327,6 +348,9 @@ def lire_exercice(ex, palier, dossier_serie):
     }
     if '@@OUT@@' in att_md or '@@CAT' in att_md:
         it['attendu_absent'] = True
+        # les trous laissés par la fiche (@@OUT@@ = la sortie, @@CAT:f@@ = le contenu de f) : calculer.mjs les remplit
+        # avec le résultat du moteur quand l'exercice se fait dans l'app
+        it['attendu_trous'] = re.findall(r'```text\n@@([A-Z]+(?::[^\n@]*)?)@@\n```', att_md)
         it['attendu_md'] = re.sub(r'```text\n@@[A-Z:]+[^\n]*@@\n```', '```text\n(résultat non disponible : il dépend d\'un outil que l\'app n\'a pas)\n```', att_md)
         it['attendu'] = ''
     # « Prépare … » : les commandes de la consigne (hors prédiction) sont la mise en place de l'exercice ;

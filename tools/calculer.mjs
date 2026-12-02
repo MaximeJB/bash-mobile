@@ -13,6 +13,7 @@ import { etatDepart, absolu, normaliser, signature, oublier, lancer } from '../j
 const RACINE = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 const lireJSON = (p) => JSON.parse(fs.readFileSync(path.join(RACINE, p), 'utf8'));
 const cours = lireJSON('data/cours.json');
+fs.mkdirSync('/tmp/bm', { recursive: true });
 const demandes = process.argv.slice(2);
 const bilanFichier = path.join(RACINE, 'docs/controle-fiches.json');
 const bilan = fs.existsSync(bilanFichier) ? JSON.parse(fs.readFileSync(bilanFichier, 'utf8')) : {};
@@ -80,14 +81,32 @@ for (const c of cours) {
     delete it.rejeu;
     if (!cmd) { bilan[c.id][it.num] = { verdict: 'sans-commande' }; continue; }
     const fichiers = Object.assign({}, avant.fichiers, serie.systeme || {});
-    const { r } = await lancer(serie, it, cmd, { entree: it.clavier || '', sansAttente: !/\bsleep\b/.test(cmd + (it.prepa || '')) });
+    const { r } = await lancer(serie, it, cmd, { entree: it.clavier || '', sansAttente: true });
     let sig = signature(avant, r);
     const rj = rejeuDe(it);
     if (rj && rj !== cmd) {
-      const r2 = await executer({ ...avant, fichiers, commande: rj, cwd: absolu(it.dossier), entree: it.clavier || '', sansAttente: !/\bsleep\b/.test(rj) });
+      const r2 = await executer({ ...avant, fichiers, commande: rj, cwd: absolu(it.dossier), entree: it.clavier || '', sansAttente: true });
       sig = signature(avant, r2);
     }
     if (sig.length) it.rejeu = rj;
+    // la fiche ne donnait pas le résultat (outil absent quand elle a été générée) : celui du moteur le remplace
+    delete it.attendu_calcule;
+    if (it.attendu_absent && !it.pc && (it.attendu_trous || []).length) {
+      const TROU = "(résultat non disponible : il dépend d'un outil que l'app n'a pas)";
+      const textes = it.attendu_trous.map((t) => {
+        if (t.startsWith('CAT:')) {
+          const f = t.slice(4).trim();
+          const p = f.startsWith('/') ? f : absolu(it.dossier) + '/' + f;
+          return (r.fichiers[p] != null ? r.fichiers[p] : '').replace(/\n$/, '');
+        }
+        return (r.sortie + r.erreurs).replace(/\n$/, '');
+      });
+      let md = it.attendu_md;
+      for (const t of textes) md = md.replace(TROU, () => t === '' ? '(rien ne s\'affiche)' : t);
+      it.attendu_md = md;
+      it.attendu = textes.join('\n');
+      it.attendu_calcule = true;
+    }
     let verdict = it.attendu_absent ? 'sans-attendu' : comparer(it.attendu_verif != null ? it.attendu_verif : (it.attendu || ''), r);
     if (verdict === 'different') {
       // le résultat attendu montre peut-être le contenu d'un fichier créé ou modifié
@@ -97,6 +116,7 @@ for (const c of cours) {
       if (att && crees.some((t) => t === att || normaliser(so + '\n' + t) === att || normaliser(t + '\n' + so) === att)) verdict = 'fichier';
       else if (!att && sig.length) verdict = 'fichier';
     }
+    if (it.attendu_calcule) verdict = 'calcule';
     if (it.pc) verdict = 'pc';
     if (it.revu && verdict === 'different') verdict = 'revu';
     compte[verdict] = (compte[verdict] || 0) + 1;

@@ -7,6 +7,12 @@ function rwx(m) {
   return t(0o400, 'r') + t(0o200, 'w') + t(0o100, 'x') + t(0o40, 'r') + t(0o20, 'w') + t(0o10, 'x') + t(0o4, 'r') + t(0o2, 'w') + t(0o1, 'x');
 }
 // ls -l : le type et les droits réels du fichier (just-bash affiche toujours rw-r--r--)
+// l'heure de l'app : l'heure réelle, plus le temps des sleep qu'on n'a pas attendus (voir executer, sansAttente)
+globalThis.__bmDecalage = globalThis.__bmDecalage || 0;
+// pendant une vérification, l'horloge est figée puis avance d'1 ms à chaque lecture : ta commande et la solution,
+// lancées l'une après l'autre, voient les mêmes heures (les archives et les dates sont comparables)
+globalThis.__bmHorloge = null;
+globalThis.__bmMaintenant = () => new Date((globalThis.__bmHorloge != null ? globalThis.__bmHorloge++ : Date.now()) + (globalThis.__bmDecalage || 0));
 globalThis.__bmMode = function (st) {
   if (st.isSymbolicLink) return 'lrwxrwxrwx';
   const type = st.isDirectory ? 'd' : (st.isSymbolicLink ? 'l' : '-');
@@ -16,7 +22,7 @@ globalThis.__bmMode = function (st) {
 // touch -d : les dates relatives de GNU date (« 20 days ago », « 2 hours ago », « yesterday », « @secondes »)
 globalThis.__bmDate = function (texte) {
   const t = String(texte).trim().toLowerCase();
-  const maintenant = Date.now();
+  const maintenant = globalThis.__bmMaintenant().getTime();
   if (t === 'now' || t === 'today') return new Date(maintenant);
   if (t === 'yesterday') return new Date(maintenant - 86400000);
   if (t === 'tomorrow') return new Date(maintenant + 86400000);
@@ -72,7 +78,13 @@ globalThis.__bmPrefixe = (etat, texte, ligne) => {
   if (!texte || texte.indexOf('bash: ') === -1) return texte;
   const zero = (etat.env && etat.env.get && etat.env.get('0')) || 'bash';
   const n = ligne || etat.currentLine || 1;
-  const pre = zero === '-bash' ? '-bash: ' : zero === 'bash' || zero === 'sh' ? `${zero}: line ${n}: ` : `${zero}: line ${n}: `;
+  if (zero === 'sh' || /\/sh$/.test(zero)) {   // dash : « sh: 1: x: not found »
+    return texte.replace(/^bash: (?:line \d+: )?(.*): command not found$/gm, (m, c) => `${zero}: ${n}: ${c}: not found`)
+      .replace(/^bash: (?:line \d+: )?/gm, `${zero}: ${n}: `);
+  }
+  const pre = zero === '-bash' ? '-bash: ' : `${zero}: line ${n}: `;
+  // getopts : « ./script.sh: illegal option -- x », sans numéro de ligne
+  texte = texte.replace(/^bash: ((?:illegal option|option requires an argument) -- .*)$/gm, (m, x) => `${zero}: ${x}`);
   return texte.replace(/^bash: (?!line \d+: )/gm, pre);
 };
 // cut : la liste des champs ou caractères, triée et sans doublon (cut -f3,1 = cut -f1,3)
@@ -216,4 +228,60 @@ globalThis.__bmOctets = (t) => {
     t[i] = (globalThis.__bmGraineTmp >>> 16) & 255;
   }
   return t;
+};
+// erreur de syntaxe : le message de bash (« ./s.sh: line 4: syntax error near unexpected token `fi' ») à partir
+// de l'erreur de l'analyseur de just-bash (« Parse error at 4:1: Expected THEN, got FI »)
+globalThis.__bmJeton = (ligne, col) => {
+  const m = String(ligne || '').slice(Math.max(0, col - 1)).match(/^(;;|&&|\|\||[;&|()<>]|[^\s;&|()<>]+)/);
+  return m ? m[1] : '';
+};
+globalThis.__bmErreurSyntaxe = (src, err, nom) => {
+  const msg = String((err && err.message) || err);
+  const lignes = String(src).split('\n');
+  const interactif = !nom || nom === '-bash';
+  const pre = (n) => (interactif ? `${nom || '-bash'}: ` : `${nom}: line ${n}: `);
+  let m = msg.match(/unexpected EOF while looking for matching (`.')/);
+  if (m) {
+    const L = Number((msg.match(/line (\d+)/) || [])[1] || 1);
+    return { ligne: L, texte: pre(L) + `unexpected EOF while looking for matching ${m[1]}\n` };
+  }
+  m = msg.match(/^Parse error at (\d+):(\d+): ([\s\S]*)$/);
+  if (!m) return { ligne: 0, texte: pre(1) + 'syntax error: ' + msg + '\n' };
+  const L = Number(m[1]), C = Number(m[2]), quoi = m[3];
+  if (/got EOF|unexpected end of file|token `eof'/i.test(quoi)) {
+    const fin = lignes.length;
+    return { ligne: fin, texte: pre(fin) + 'syntax error: unexpected end of file\n' };
+  }
+  const texte = (lignes[L - 1] || '').replace(/\r$/, '');
+  const citation = interactif ? '' : pre(L) + '`' + texte + "'\n";
+  if (/Expected DBRACK_END/.test(quoi)) {
+    return { ligne: L, texte: pre(L) + 'syntax error in conditional expression\n' + pre(L) + 'syntax error near `' + (globalThis.__bmJeton(texte, C) || ']') + "'\n" + citation };
+  }
+  let jeton = (quoi.match(/unexpected token `([\s\S]*)'$/) || [])[1];
+  if (!jeton) jeton = globalThis.__bmJeton(texte, C) || ((quoi.match(/got (\w+)/) || [])[1] || 'newline').toLowerCase();
+  return { ligne: L, texte: pre(L) + 'syntax error near unexpected token `' + jeton + "'\n" + citation };
+};
+// les commandes complètes avant la ligne de l'erreur : bash les a déjà lancées quand il tombe sur l'erreur
+globalThis.__bmAvant = (src, ligne, analyser) => {
+  if (globalThis.__bmDansAvant) return '';
+  const lignes = String(src).split('\n');
+  for (let k = Math.min(ligne - 1, lignes.length, 400); k > 0; k--) {
+    const morceau = lignes.slice(0, k).join('\n') + '\n';
+    if (!morceau.trim()) return '';
+    try { analyser(morceau); return morceau; } catch (e) { /* plus court */ }
+  }
+  return '';
+};
+// xargs : -n1 → -n 1, -L1 → -n 1, -I{} → -I {} (avant le nom de la commande seulement)
+globalThis.__bmXargs = (args) => {
+  const r = [];
+  let fin = false;
+  for (const a of args) {
+    let m;
+    if (fin) r.push(a);
+    else if ((m = a.match(/^-([nLIP])(.+)$/))) r.push(m[1] === 'L' ? '-n' : '-' + m[1], m[2]);
+    else if (a === '-L') r.push('-n');
+    else { if (!a.startsWith('-')) fin = true; r.push(a); }
+  }
+  return r;
 };

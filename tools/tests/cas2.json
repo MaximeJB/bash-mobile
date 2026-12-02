@@ -1,0 +1,288 @@
+[
+ {
+  "nom": "50 set -x trace",
+  "script": "#!/bin/bash\nset -x\nx=3\necho \"val $x\"\nfor i in 1 2; do echo $i; done\nif [ $x -gt 1 ]; then echo ok; fi\n",
+  "args": "",
+  "entree": ""
+ },
+ {
+  "nom": "51 bash -x script",
+  "script": "#!/bin/bash\nn=2\necho $((n*2))\n",
+  "args": "",
+  "entree": "",
+  "commande": "bash -x script.sh"
+ },
+ {
+  "nom": "52 LINENO FUNCNAME",
+  "script": "#!/bin/bash\nf() { echo \"$FUNCNAME ligne $LINENO\"; }\nf\necho \"ligne $LINENO\"\necho \"$BASH_SOURCE\"\n",
+  "args": "",
+  "entree": ""
+ },
+ {
+  "nom": "53 mapfile",
+  "script": "#!/bin/bash\nmapfile -t L < f.txt\necho \"${#L[@]} ${L[1]}\"\nreadarray -t M < <(printf \"x\\ny\\n\")\necho \"${M[@]}\"\n",
+  "args": "",
+  "entree": "",
+  "fichiers": {
+   "f.txt": "a\nb\nc\n"
+  }
+ },
+ {
+  "nom": "54 process substitution",
+  "script": "#!/bin/bash\nwhile read -r l; do echo \"<$l>\"; done < <(echo un; echo deux)\ndiff <(echo a) <(echo b)\necho \"code $?\"\n",
+  "args": "",
+  "entree": ""
+ },
+ {
+  "nom": "55 $(< fichier)",
+  "script": "#!/bin/bash\nc=$(< f.txt)\necho \"$c\"\n",
+  "args": "",
+  "entree": "",
+  "fichiers": {
+   "f.txt": "contenu\n"
+  }
+ },
+ {
+  "nom": "56 command -v type which",
+  "script": "#!/bin/bash\ncommand -v ls\ntype echo\ntype -t f 2>/dev/null; f(){ :; }; type -t f\nwhich bash\ncommand -v nexistepas || echo absent\n",
+  "args": "",
+  "entree": ""
+ },
+ {
+  "nom": "57 basename dirname realpath",
+  "script": "#!/bin/bash\nbasename /a/b/c.txt .txt\ndirname /a/b/c.txt\nmkdir -p d/e; cd d/e; pwd; realpath ../..\n",
+  "args": "",
+  "entree": ""
+ },
+ {
+  "nom": "58 find exec xargs",
+  "script": "#!/bin/bash\nmkdir -p r/s; touch r/a.txt r/s/b.txt r/c.log\nfind r -name \"*.txt\" | sort\nfind r -type f -name \"*.txt\" -exec basename {} \\; | sort\nfind r -name \"*.txt\" -print0 | xargs -0 -n1 basename | sort\n",
+  "args": "",
+  "entree": ""
+ },
+ {
+  "nom": "59 let expr",
+  "script": "#!/bin/bash\nlet \"a = 5 * 3\"\necho $a\nexpr 7 + 3\nexpr 10 / 3\nexpr length \"bonjour\"\necho $((2**10)) $((7%3)) $((-7/2))\n",
+  "args": "",
+  "entree": ""
+ },
+ {
+  "nom": "60 float",
+  "script": "#!/bin/bash\necho $((10/3))\necho $((3.5+1))\necho fin\n",
+  "args": "",
+  "entree": ""
+ },
+ {
+  "nom": "61 pipefail",
+  "script": "#!/bin/bash\nset -o pipefail\nfalse | true\necho $?\nls fantome | wc -l\necho $?\n",
+  "args": "",
+  "entree": ""
+ },
+ {
+  "nom": "62 exit 300",
+  "script": "#!/bin/bash\nexit 300\n",
+  "args": "",
+  "entree": ""
+ },
+ {
+  "nom": "63 ! et $?",
+  "script": "#!/bin/bash\n! true; echo $?\n! false; echo $?\n",
+  "args": "",
+  "entree": ""
+ },
+ {
+  "nom": "64 RANDOM",
+  "script": "#!/bin/bash\necho $RANDOM $RANDOM\n",
+  "args": "",
+  "entree": ""
+ },
+ {
+  "nom": "65 couleurs ANSI",
+  "script": "#!/bin/bash\necho -e \"\\e[31mrouge\\e[0m normal\"\nprintf \"\\033[1mgras\\033[0m\\n\"\n",
+  "args": "",
+  "entree": ""
+ },
+ {
+  "nom": "66 read -n -t -s",
+  "script": "#!/bin/bash\nread -n 1 c\necho \"c=[$c]\"\nread -t 1 x\necho \"t code $?\"\nread -s mdp\necho \"mdp=$mdp\"\n",
+  "args": "",
+  "entree": "oui\nsecret\n"
+ },
+ {
+  "nom": "67 select",
+  "script": "#!/bin/bash\nselect c in un deux quitter; do echo \"choix $c ($REPLY)\"; [ \"$c\" = quitter ] && break; done\n",
+  "args": "",
+  "entree": "1\n3\n"
+ },
+ {
+  "nom": "68 local -n et declare -p",
+  "script": "#!/bin/bash\nf() { local -n r=$1; r=modifie; }\nv=init; f v; echo $v\ndeclare -p v\ndeclare -a t=(1 2); declare -p t\n",
+  "args": "",
+  "entree": ""
+ },
+ {
+  "nom": "69 [[ -v ]] et ${!var}",
+  "script": "#!/bin/bash\nx=1\n[[ -v x ]] && echo defini\n[[ -v y ]] || echo indefini\nnom=x; echo ${!nom}\n",
+  "args": "",
+  "entree": ""
+ },
+ {
+  "nom": "70 tee diff",
+  "script": "#!/bin/bash\necho bonjour | tee a.txt b.txt\nprintf \"1\\n2\\n3\\n\" > x; printf \"1\\n3\\n4\\n\" > y\ndiff x y\necho \"code $?\"\n",
+  "args": "",
+  "entree": ""
+ },
+ {
+  "nom": "71 sort options",
+  "script": "#!/bin/bash\nprintf \"b,2\\na,10\\nc,1\\n\" | sort -t, -k2 -n\nprintf \"B\\na\\nC\\n\" | sort\nprintf \"B\\na\\nC\\n\" | sort -f\n",
+  "args": "",
+  "entree": ""
+ },
+ {
+  "nom": "72 IFS boucle for",
+  "script": "#!/bin/bash\nliste=\"a b  c\"\nfor x in $liste; do echo \"[$x]\"; done\nIFS=:\nfor x in $PATH; do echo \"$x\"; done | head -2\n",
+  "args": "",
+  "entree": ""
+ },
+ {
+  "nom": "73 globbing",
+  "script": "#!/bin/bash\ntouch a.txt b.txt c.log\nfor f in *.txt; do echo \"$f\"; done\nfor f in *.pdf; do echo \"[$f]\"; done\nshopt -s nullglob\nfor f in *.pdf; do echo \"jamais\"; done\necho ?.log\n",
+  "args": "",
+  "entree": ""
+ },
+ {
+  "nom": "74 chemins avec espaces",
+  "script": "#!/bin/bash\ntouch \"mon fichier.txt\"\nfor f in *; do echo \"[$f]\"; done\nls\nls -1\nrm mon fichier.txt\necho \"code $?\"\n",
+  "args": "",
+  "entree": ""
+ },
+ {
+  "nom": "75 test fichiers",
+  "script": "#!/bin/bash\ntouch f; mkdir d\n[ -f f ] && echo fichier\n[ -d d ] && echo dossier\n[ -e nope ] || echo absent\n[ -s f ] || echo vide\n[ -r f ] && echo lisible\n[ -x f ] || echo pas_exec\n[ f -nt d ] ; echo nt=$?\n",
+  "args": "",
+  "entree": ""
+ },
+ {
+  "nom": "76 wc formats",
+  "script": "#!/bin/bash\nprintf \"a b\\nc\\n\" > f\nwc f\nwc -l f\nwc -l < f\ncat f | wc -w\nwc -c f f\n",
+  "args": "",
+  "entree": ""
+ },
+ {
+  "nom": "77 head tail",
+  "script": "#!/bin/bash\nseq 1 20 > n\nhead -3 n | tr \"\\n\" \" \"; echo\ntail -n 2 n | tr \"\\n\" \" \"; echo\ntail -n +18 n | tr \"\\n\" \" \"; echo\nhead -c 5 n | od -c | head -1\n",
+  "args": "",
+  "entree": ""
+ },
+ {
+  "nom": "78 echo options",
+  "script": "#!/bin/bash\necho -n \"sans retour\"; echo\necho -e \"a\\tb\\nc\"\necho \"a\\tb\"\necho -- -n\n",
+  "args": "",
+  "entree": ""
+ },
+ {
+  "nom": "79 return valeur",
+  "script": "#!/bin/bash\nf() { return 300; }\nf; echo $?\ng() { echo \"sortie\"; return 3; }\nr=$(g); echo \"$r $?\"\n",
+  "args": "",
+  "entree": ""
+ },
+ {
+  "nom": "80 erreur dans boucle continue",
+  "script": "#!/bin/bash\nfor f in a b; do cat \"$f.txt\"; done\necho \"code $?\"\n",
+  "args": "",
+  "entree": ""
+ },
+ {
+  "nom": "81 unset et vide",
+  "script": "#!/bin/bash\nx=\"\"\n[ -n \"$x\" ] || echo vide\nunset x\necho \"${x-nondef} ${x:-videOuNondef}\"\nx=\necho \"${x-nondef} ${x:-videOuNondef}\"\n",
+  "args": "",
+  "entree": ""
+ },
+ {
+  "nom": "82 heredoc vers fichier + cat -n",
+  "script": "#!/bin/bash\ncat > conf.txt <<EOF\nnom=test\nport=80\nEOF\ncat -n conf.txt\ngrep -c = conf.txt\n",
+  "args": "",
+  "entree": ""
+ },
+ {
+  "nom": "83 source fichier inexistant",
+  "script": "#!/bin/bash\nsource ./nope.sh\necho \"code $?\"\n. nope2.sh\necho fin\n",
+  "args": "",
+  "entree": ""
+ },
+ {
+  "nom": "84 cd et OLDPWD",
+  "script": "#!/bin/bash\nmkdir -p a/b; cd a/b; cd -; cd ~; pwd; cd ..; pwd\n",
+  "args": "",
+  "entree": ""
+ },
+ {
+  "nom": "85 integer [ ] vide",
+  "script": "#!/bin/bash\nx=\nif [ $x -eq 0 ]; then echo zero; fi\necho fin\n",
+  "args": "",
+  "entree": ""
+ },
+ {
+  "nom": "86 [ ] trop d arguments",
+  "script": "#!/bin/bash\nx=\"a b\"\nif [ $x = \"a b\" ]; then echo egal; fi\necho fin\n",
+  "args": "",
+  "entree": ""
+ },
+ {
+  "nom": "87 == dans [ ]",
+  "script": "#!/bin/bash\n[ \"a\" == \"a\" ] && echo ok\n[ 2 > 1 ] && echo cree_fichier_1\nls\n",
+  "args": "",
+  "entree": ""
+ },
+ {
+  "nom": "88 date format",
+  "script": "#!/bin/bash\ndate -d \"2024-03-15\" +\"%A %d %B %Y\"\ndate -d \"2024-03-15 + 1 day\" +%F\ndate +%s >/dev/null && echo ok\n",
+  "args": "",
+  "entree": ""
+ },
+ {
+  "nom": "89 printf tableau",
+  "script": "#!/bin/bash\nt=(a b c)\nprintf \"%s-\" \"${t[@]}\"; echo\nprintf \"%s\\n\" \"${t[*]}\"\nIFS=,; echo \"${t[*]}\"\n",
+  "args": "",
+  "entree": ""
+ },
+ {
+  "nom": "90 lecture csv",
+  "script": "#!/bin/bash\nwhile IFS=, read -r nom age; do\n  echo \"$nom a $age ans\"\ndone < data.csv\n",
+  "args": "",
+  "entree": "",
+  "fichiers": {
+   "data.csv": "alice,30\nbob,25\n"
+  }
+ },
+ {
+  "nom": "91 commande introuvable 127",
+  "script": "#!/bin/bash\npython5 --version\necho $?\n./absent.sh\necho $?\n",
+  "args": "",
+  "entree": ""
+ },
+ {
+  "nom": "92 permission script",
+  "script": "#!/bin/bash\necho \"echo hi\" > p.sh\nbash p.sh\n./p.sh\necho $?\n",
+  "args": "",
+  "entree": ""
+ },
+ {
+  "nom": "93 redirection dossier inexistant",
+  "script": "#!/bin/bash\necho x > nope/f.txt\necho $?\ncat < nope.txt\necho $?\n",
+  "args": "",
+  "entree": ""
+ },
+ {
+  "nom": "94 heredoc non terminé",
+  "script": "#!/bin/bash\ncat <<EOF\nligne\n",
+  "args": "",
+  "entree": ""
+ },
+ {
+  "nom": "95 caractères unicode tr",
+  "script": "#!/bin/bash\necho \"Éléphant\" | tr \"[:lower:]\" \"[:upper:]\"\necho \"abc\" | tr \"a-c\" \"A-C\"\necho \"été\" | cut -c1-2\necho \"été\" | awk '{print length($0)}'\n",
+  "args": "",
+  "entree": ""
+ }
+]

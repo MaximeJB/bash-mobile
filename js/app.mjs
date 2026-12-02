@@ -1,16 +1,22 @@
 /* bash-mobile : interface (cours, exercices de scripts, exercices de commandes, script libre, mémo). */
-import { charger, executer, syntaxe, court, MAISON } from './moteur.mjs?v=3';
-import { expliquerTout, ABSENTES } from './erreurs.mjs?v=3';
-import { etatDepart, lancer as lancerFiche, normaliser, changements, signature, absolu } from './fiches.mjs?v=3';
+import { charger, executer, syntaxe, court, MAISON } from './moteur.mjs?v=56ba211377';
+import { expliquerTout, ABSENTES } from './erreurs.mjs?v=56ba211377';
+import { etatDepart, lancer as lancerFiche, normaliser, changements, signature, absolu } from './fiches.mjs?v=56ba211377';
 
 const { Editeur, BarreSymboles } = window;
+
+// hors connexion : un service worker garde l'app et les cours (voir sw.js)
+if ('serviceWorker' in navigator && location.protocol === 'https:') {
+  navigator.serviceWorker.register('sw.js').catch(() => { /* sans service worker, l'app marche en ligne */ });
+}
 
 const PREFIXE = 'bm1:';
 const S = {
   lire(cle, defaut) {
     try { const v = localStorage.getItem(PREFIXE + cle); return v === null ? defaut : JSON.parse(v); } catch (e) { return defaut; }
   },
-  ecrire(cle, val) { try { localStorage.setItem(PREFIXE + cle, JSON.stringify(val)); } catch (e) { /* stockage plein ou interdit */ } },
+  // renvoie false si le téléphone refuse (stockage plein, navigation privée) : l'appelant prévient
+  ecrire(cle, val) { try { localStorage.setItem(PREFIXE + cle, JSON.stringify(val)); return true; } catch (e) { return false; } },
   effacer(cle) { try { localStorage.removeItem(PREFIXE + cle); } catch (e) { /* rien */ } },
 };
 
@@ -66,6 +72,19 @@ function md(texte) {
 
 function el(html) { const d = document.createElement('div'); d.innerHTML = html.trim(); return d.firstElementChild; }
 function sauverEtat() { C.ecrire('etat', etat); }
+/* note un exercice (réussi / essayé) dans SON cours, même si on a changé de cours pendant la vérification */
+function noter(cid, id, v) {
+  if (cours && cours.id === cid) {
+    if (v === 'essaye' && etat[id]) return;
+    etat[id] = v;
+    sauverEtat();
+    return;
+  }
+  const e = S.lire(cid + '/etat', {});
+  if (v === 'essaye' && e[id]) return;
+  e[id] = v;
+  S.ecrire(cid + '/etat', e);
+}
 
 function dialogue(message, oui, non) {
   return new Promise((resoudre) => {
@@ -108,15 +127,25 @@ function lignesNumerotees(n) { return n ? ` <button type="button" class="btn lie
 function blocExecution(r, code, surLigne, opts) {
   const o = opts || {};
   const box = el('<div class="resultats"></div>');
-  const ok = r.code === 0 && !r.erreurs.trim();
-  const titre = r.arrete ? '✗ Arrêté : le script tournait trop longtemps'
-    : r.code === 0 ? (r.erreurs.trim() ? '⚠ Terminé (code 0), avec des messages d\'erreur' : '✓ Terminé (code de retour 0)')
+  // set -x / bash -x : les lignes « + commande » sont une trace, pas des erreurs
+  const lignesErr = (r.erreurs || '').split('\n');
+  const trace = lignesErr.filter((l) => /^\++ /.test(l));
+  const erreurs = lignesErr.filter((l) => !/^\++ /.test(l)).join('\n');
+  const ok = r.code === 0 && !erreurs.trim();
+  const titre = r.arrete ? (/execution deadline/.test(r.erreurs) ? '✗ Arrêté au bout de 10 secondes : le script ne s\'arrêtait pas' : '✗ Arrêté : le script tournait trop longtemps')
+    : r.code === 0 ? (erreurs.trim() ? '⚠ Terminé (code 0), avec des messages d\'erreur' : '✓ Terminé (code de retour 0)')
       : `✗ Terminé avec le code de retour ${r.code}`;
   if (o.titre) box.appendChild(el(`<h4 class="sous-titre-res">${esc(o.titre)}</h4>`));
   box.appendChild(el(`<h3 class="titre-res ${ok ? 'ok' : 'ko'}">${titre}<span class="ms">${r.ms} ms</span></h3>`));
   box.appendChild(el(`<div class="flux"><div class="flux-nom">Sortie</div><pre class="sortie">${r.sortie ? esc(r.sortie) : '<span class="vide">(rien)</span>'}</pre></div>`));
-  if (r.erreurs.trim()) {
-    const errs = expliquerTout(r.erreurs, code);
+  if (o.entreeVide && /(^|[\s;|&(])read\b/m.test(code || '') && !r.arrete) {
+    box.appendChild(el('<p class="note">Ton script lit le clavier (<code>read</code>), mais le champ « Entrée » est vide : <code>read</code> n\'a rien reçu et ses variables sont vides. Écris tes réponses dans « Entrée », une par ligne.</p>'));
+  }
+  if (trace.length) {
+    box.appendChild(el(`<div class="flux trace"><div class="flux-nom">Trace (set -x) : chaque commande, telle que bash la lance</div><pre class="sortie">${esc(trace.join('\n'))}</pre></div>`));
+  }
+  if (erreurs.trim()) {
+    const errs = expliquerTout(erreurs, code);
     const b = el(`<div class="flux erreurs"><div class="flux-nom">Erreurs (sortie d'erreur)</div><ul class="liste-erreurs">${errs.map((e, i) => `<li data-i="${i}"><code class="brut">${esc(e.texte)}</code>${lignesNumerotees(e.ligne)}${e.explication ? `<p>${enLigne(e.explication)}</p>` : ''}</li>`).join('')}</ul></div>`);
     b.addEventListener('click', (e) => {
       const x = e.target.closest('[data-ligne]');
@@ -130,7 +159,7 @@ function blocExecution(r, code, surLigne, opts) {
   if (o.avant) {
     const ch = changements(o.avant, r);
     if (ch.length) {
-      const b = el(`<details class="flux fichiers-changes"><summary>Fichiers créés ou modifiés (${ch.length})</summary><ul>${ch.map((c) => `<li><code>${esc(court(c.chemin))}</code> ${c.quoi}${c.texte != null ? `<pre class="sortie">${esc(c.texte.length > 3000 ? c.texte.slice(0, 3000) + '\n…' : c.texte)}</pre>` : ''}</li>`).join('')}</ul></details>`);
+      const b = el(`<details class="flux fichiers-changes"><summary>Fichiers créés ou modifiés (${ch.length})</summary><ul>${ch.map((c) => `<li><code>${esc(court(c.chemin))}</code> ${esc(c.quoi)}${c.texte != null ? `<pre class="sortie">${esc(c.texte.length > 3000 ? c.texte.slice(0, 3000) + '\n…' : c.texte)}</pre>` : ''}</li>`).join('')}</ul></details>`);
       box.appendChild(b);
     }
   }
@@ -156,7 +185,8 @@ let rendus = 0;
 async function rendre() {
   if (!serie) return;
   const jeton = ++rendus;
-  let h = decodeURIComponent(location.hash.replace(/^#/, '')) || 'liste';
+  let h = 'liste';
+  try { h = decodeURIComponent(location.hash.replace(/^#/, '')) || 'liste'; } catch (e) { h = 'liste'; }
   const m = h.match(/^([\w-]+):(.+)$/);
   if (vueCourante === 'liste') { try { sessionStorage.setItem('bm-liste-y:' + cours.id, String(window.scrollY)); } catch (e) { /* rien */ } }
   if (m && COURS.some((c) => c.id === m[1])) {
@@ -315,7 +345,35 @@ function navBas(it) {
   return el(`<div class="nav-bas">${suiv ? `<a class="btn secondaire" href="#${lien(suiv.id)}">Exercice suivant ›</a>` : '<a class="btn secondaire" href="#liste">Retour à la liste</a>'}</div>`);
 }
 
-function blocPC(it) {
+/* Les commandes qui recréent sur ton PC le dossier de l'exercice tel qu'il est au début (dans l'app) :
+   à copier-coller dans ton terminal Ubuntu avant de faire l'exercice. null si le dossier est trop gros. */
+function scriptPreparationPC(dossier, d) {
+  const racine = absolu(dossier);
+  const q = (t) => "'" + String(t).replace(/'/g, "'\\''") + "'";
+  const rel = (p) => p.slice(racine.length + 1);
+  const dedans = (p) => p.startsWith(racine + '/');
+  const affiche = racine === MAISON ? '~' : racine.startsWith(MAISON + '/') ? '~' + racine.slice(MAISON.length) : racine;
+  const l = [`mkdir -p ${affiche.replace(/^~/, '"$HOME"')} && cd ${affiche.replace(/^~/, '"$HOME"')} || exit 1`];
+  const dossiers = (d.dossiers || []).filter(dedans).sort();
+  if (dossiers.length) l.push('mkdir -p ' + dossiers.map((x) => q(rel(x))).join(' '));
+  let taille = 0;
+  for (const p of Object.keys(d.fichiers || {}).filter(dedans).sort()) {
+    const t = d.fichiers[p];
+    taille += t.length;
+    if (t.endsWith('\n') && !/^FIN_BM$/m.test(t)) l.push(`cat > ${q(rel(p))} << 'FIN_BM'\n${t}FIN_BM`);
+    else l.push(`printf '%s' ${q(t)} > ${q(rel(p))}`);
+  }
+  for (const p of Object.keys(d.binaires || {}).filter(dedans).sort()) {
+    taille += d.binaires[p].length;
+    l.push(`base64 -d > ${q(rel(p))} << 'FIN_BM'\n${d.binaires[p].replace(/(.{76})/g, '$1\n').replace(/\n$/, '')}\nFIN_BM`);
+  }
+  for (const p of Object.keys(d.liens || {}).filter(dedans).sort()) l.push(`ln -sfn ${q(d.liens[p])} ${q(rel(p))}`);
+  for (const [p, m] of Object.entries(d.modes || {})) if (dedans(p) && !(p in (d.liens || {}))) l.push(`chmod ${m} ${q(rel(p))}`);
+  if (taille > 60000) return null;
+  return l.join('\n') + '\n';
+}
+
+function blocPC(it, idx) {
   const b = el(`<div class="bloc note-pc"><p><b>À faire sur ton PC.</b> ${enLigne(it.pc)}</p>
     <p class="note">Tu peux quand même écrire ta commande ici et la lancer, mais le résultat ne sera pas celui de ton terminal Ubuntu. Une fois l'exercice fait sur ton PC, coche-le :</p>
     <button type="button" class="btn secondaire" data-pc>${etat[it.id] === 'reussi' ? '✓ Fait sur mon PC' : 'Je l\'ai fait sur mon PC'}</button></div>`);
@@ -325,6 +383,29 @@ function blocPC(it) {
     marquerFait(it, fait);
     bouton.textContent = fait ? '✓ Fait sur mon PC' : 'Je l\'ai fait sur mon PC';
   });
+  if (it.kind === 'commande' && idx >= 0) {
+    const pr = el(`<details class="prepa-pc"><summary>Préparer ton PC : recréer le dossier de l'exercice</summary>
+      <p class="note">Copie ces commandes dans ton terminal Ubuntu : elles créent le dossier <code>${esc(it.dossier_affiche || it.dossier)}</code> avec les fichiers du début de l'exercice (les mêmes que dans l'app). Elles remplacent les fichiers du même nom.</p>
+      <div class="prepa-pc-corps"><p class="note">Préparation…</p></div></details>`);
+    pr.addEventListener('toggle', async () => {
+      if (!pr.open || pr.dataset.vu) return;
+      pr.dataset.vu = '1';
+      const z = pr.querySelector('.prepa-pc-corps');
+      const d = await etatDepart(serie, idx);
+      const txt = scriptPreparationPC(it.dossier, d);
+      if (!txt) { z.innerHTML = '<p class="note">Le dossier est trop gros pour un copier-coller : sur ton PC, refais la préparation de la fiche (le bloc « Prépare » du début), puis les exercices précédents.</p>'; return; }
+      z.innerHTML = '';
+      const bc = el('<button type="button" class="btn secondaire">Copier les commandes</button>');
+      const pre = el(`<pre class="code">${esc(txt)}</pre>`);
+      bc.addEventListener('click', async () => {
+        try { await navigator.clipboard.writeText(txt); bc.textContent = '✓ Copié'; }
+        catch (e) { const r = document.createRange(); r.selectNodeContents(pre); const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r); bc.textContent = 'Sélectionné : copie-le'; }
+      });
+      z.appendChild(bc);
+      z.appendChild(pre);
+    });
+    b.appendChild(pr);
+  }
   return b;
 }
 
@@ -369,9 +450,9 @@ function brancherAide(bouton, zone, cle, aides) {
 function rendreScript(it) {
   const page = el('<section class="page exercice-page"></section>');
   page.appendChild(enTete(it));
+  if (it.pc) page.appendChild(blocPC(it, -1));
   page.appendChild(el(`<div class="bloc consigne">${md(it.consigne)}</div>`));
   if (it.notion) page.appendChild(el(`<details class="bloc notion-bloc"><summary>Notion nouvelle (hors cours)</summary>${md(it.notion)}</details>`));
-  if (it.pc) page.appendChild(blocPC(it));
   page.appendChild(el(`<details class="bloc tests-prevus"><summary>Ce que vérifient les tests (${it.tests_noms.length})</summary><ul>${it.tests_noms.map((n) => `<li>${esc(n)}</li>`).join('')}</ul></details>`));
   page.appendChild(el(`<div class="fichiers" role="tablist"><button type="button" class="actif" role="tab">${esc(it.fichier)}</button></div>`));
   page.appendChild(barreEditeur());
@@ -441,7 +522,9 @@ function rendreScript(it) {
   const aides = [];
   if (it.competences) aides.push({ titre: 'Ce qu\'il faut savoir', html: md(it.competences) });
   if (it.indice) aides.push({ titre: 'Indice', html: md(it.indice) });
-  aides.push({ titre: 'Solution', html: `<pre class="code">${esc(it.solution)}</pre>${it.explication ? md(it.explication) : ''}<button type="button" class="btn secondaire" data-copier>Copier la solution dans l'éditeur</button>`,
+  // les points clés de la correction, avant la solution complète : une aide de plus, sans tout donner
+  if (it.explication) aides.push({ titre: 'Points clés', html: md(it.explication.replace(/^\*\*Points clés\*\*\n/, '')) });
+  aides.push({ titre: 'Solution', html: `<pre class="code">${esc(it.solution)}</pre><button type="button" class="btn secondaire" data-copier>Copier la solution dans l'éditeur</button>`,
     apres: (b) => b.querySelector('[data-copier]').addEventListener('click', async () => {
       if (!(await dialogue('Remplacer ton script par la solution ?', 'Remplacer', 'Annuler'))) return;
       ed.valeur = it.solution;
@@ -452,10 +535,11 @@ function rendreScript(it) {
 
 /* Lance le verifier.sh d'origine (celui des kits) sur le script de l'élève. */
 async function verifierScript(it, code) {
+  const cid = cours.id;
   const fichiers = { ['verif/' + it.fichier]: code, 'verif/verifier.sh': serie.verifier };
   const syn = await syntaxe(code);
-  const r = await executer({ commande: 'bash verif/verifier.sh ' + it.num, fichiers, executables: Object.keys(fichiers) });
-  return { r, tests: lireTests(r.sortie), syntaxe: syn };
+  const r = await executer({ commande: 'bash verif/verifier.sh ' + it.num, fichiers, executables: Object.keys(fichiers), delai: 20000 });
+  return { r, tests: lireTests(r.sortie), syntaxe: syn, cid };
 }
 
 /* « OK     nom » / « ECHEC  nom » suivis de leurs détails (lignes en retrait). */
@@ -471,6 +555,7 @@ export function lireTests(sortie) {
 
 function afficherTests(it, res, zone, code, surLigne) {
   const { r, tests, syntaxe } = res;
+  const cid = res.cid || cours.id;
   const box = el('<div class="resultats"></div>');
   const nOk = tests.filter((t) => t.ok).length;
   const syntaxeKo = syntaxe && !syntaxe.ok;
@@ -483,6 +568,11 @@ function afficherTests(it, res, zone, code, surLigne) {
     const l = errs.find((e) => e.ligne);
     if (l) surLigne(l.ligne, true);
   }
+  if (!tests.length && r.arrete) {
+    box.appendChild(el('<h3 class="titre-res ko">✗ Ton script ne rend pas la main</h3><p>La vérification a été arrêtée : une boucle qui ne s\'arrête jamais, ou un <code>read</code> qui attend une réponse ? Lance-le avec <b>Essayer</b> pour voir où il bloque.</p>'));
+    zone.appendChild(box);
+    return;
+  }
   if (!tests.length) {
     box.appendChild(el(`<p class="ko">Les tests n'ont pas pu se lancer.</p><pre class="sortie">${esc((r.sortie + r.erreurs).slice(0, 3000))}</pre>`));
     zone.appendChild(box);
@@ -490,11 +580,10 @@ function afficherTests(it, res, zone, code, surLigne) {
   }
   if (nOk === tests.length) {
     box.appendChild(el(`<h3 class="titre-res ok">✓ Bravo, exercice réussi : ${nOk}/${tests.length} tests</h3>`));
-    etat[it.id] = 'reussi';
-    sauverEtat();
+    noter(cid, it.id, 'reussi');
   } else if (!syntaxeKo) {
     box.appendChild(el(`<h3 class="titre-res ko">${nOk}/${tests.length} tests réussis</h3>`));
-    if (etat[it.id] !== 'reussi') { etat[it.id] = 'essaye'; sauverEtat(); }
+    noter(cid, it.id, 'essaye');
   }
   const ul = el('<ul class="tests"></ul>');
   for (const t of tests) {
@@ -549,10 +638,10 @@ function panneauEssai(it, lireCode, surLigne) {
       if (e.prep.trim()) {
         const pr = await executer({ commande: e.prep, fichiers: base.fichiers });
         if (pr.code !== 0 || pr.erreurs.trim()) zone.appendChild(el(`<p class="note ko">La préparation a donné une erreur : <code>${esc(pr.erreurs.trim() || 'code ' + pr.code)}</code></p>`));
-        base = { fichiers: pr.fichiers, dossiers: pr.dossiers, modes: pr.modes };
+        base = { fichiers: pr.fichiers, dossiers: pr.dossiers, modes: pr.modes, binaires: pr.binaires, liens: pr.liens, dates: pr.dates };
       }
-      const r = await executer({ commande: `./${it.fichier} ${e.args}`, fichiers: base.fichiers, dossiers: base.dossiers.map(court), modes: base.modes, executables: [it.fichier], entree: e.entree ? e.entree.replace(/\n?$/, '\n') : '' });
-      zone.appendChild(blocExecution(r, code, surLigne, { avant: base }));
+      const r = await executer({ commande: `./${it.fichier} ${e.args}`, fichiers: base.fichiers, dossiers: base.dossiers.map(court), modes: base.modes, binaires: base.binaires, liens: base.liens, dates: base.dates, executables: [it.fichier], entree: e.entree ? e.entree.replace(/\n?$/, '\n') : '', hasard: true });
+      zone.appendChild(blocExecution(r, code, surLigne, { avant: base, entreeVide: !(e.entree || '').trim() }));
     } finally {
       occuper(b, false);
     }
@@ -604,11 +693,12 @@ function rendreCommande(it) {
   const scripts = scriptsDe(it);
   const page = el('<section class="page exercice-page commande-page"></section>');
   page.appendChild(enTete(it));
+  if (it.pc) page.appendChild(blocPC(it, idx));
   const att = it.attendu_md ? md(it.attendu_md) : '';
   const cons = el(`<div class="bloc consigne">
     <p class="dossier">Dossier : <code>${esc(it.dossier_affiche || it.dossier)}</code></p>
     ${md(it.consigne)}
-    ${it.prediction ? `<h3>Résultat attendu</h3><p class="note">${it.attendu_note ? enLigne(it.attendu_note) : 'Écris ta prédiction ci-dessous : le résultat s\'affiche quand tu vérifies.'}</p>` : `<h3>Résultat attendu</h3><div class="attendu">${att || '<p class="note">(rien ne s\'affiche)</p>'}</div>`}
+    ${it.prediction ? `<h3>Résultat attendu</h3><p class="note">${it.attendu_note ? enLigne(it.attendu_note) : 'Écris ta prédiction ci-dessous : le résultat s\'affiche quand tu vérifies.'}</p>` : `<h3>Résultat attendu</h3><div class="attendu">${att || '<p class="note">(rien ne s\'affiche)</p>'}</div>${it.attendu_calcule ? '<p class="note">La fiche d\'origine ne donnait pas ce résultat : c\'est celui de l\'app, obtenu en lançant la solution.</p>' : ''}`}
   </div>`);
   page.appendChild(cons);
   if (it.prepa) {
@@ -624,7 +714,6 @@ function rendreCommande(it) {
     page.appendChild(pr);
   }
   if (it.note_app) page.appendChild(el(`<div class="bloc note-app"><p><b>Dans l'app.</b> ${enLigne(it.note_app)}</p></div>`));
-  if (it.pc) page.appendChild(blocPC(it));
 
   // les onglets : les scripts à écrire, puis le terminal (les commandes)
   const onglets = scripts.length ? [...scripts.map((x) => ({ nom: x.nom, cle: 'code:' + it.id + ':' + x.nom, defaut: '#!/usr/bin/env bash\n' })), { nom: 'Terminal', cle: 'code:' + it.id, defaut: '' }]
@@ -756,7 +845,7 @@ function rendreCommande(it) {
 /* Un message « ./mot2.sh: line 3: … » renvoie à la ligne 3 de l'onglet mot2.sh ; sinon au terminal. */
 function surLigneErreur(surLigne, scripts) {
   return (n, sansDefiler, texte) => {
-    const m = texte && /^(?:\.\/)?([\w.-]+\.sh): line \d+/.exec(texte);
+    const m = texte && /^(?:[\w.~/-]*\/)?([\w.-]+\.sh): line \d+/.exec(texte);
     const s = m && scripts.find((x) => x.nom === m[1]);
     surLigne(n, sansDefiler, s ? s.nom : (scripts.length ? 'Terminal' : null));
   };
@@ -764,8 +853,11 @@ function surLigneErreur(surLigne, scripts) {
 
 /* Compare le résultat de l'élève avec celui de la solution, lancés au même point de départ. */
 async function verifierCommande(it, w, zone, surLigne, entree) {
-  const eleve = await lancerFiche(serie, it, w.commande, { entree, fichiers: w.fichiers });
-  const sol = await lancerFiche(serie, it, it.solution_verif || it.solution, { entree });
+  const cid = cours.id, se = serie;
+  // la même horloge pour les deux : les dates et les archives créées se comparent
+  const horloge = { t: Date.now(), d: globalThis.__bmDecalage || 0 };
+  const eleve = await lancerFiche(se, it, w.commande, { entree, fichiers: w.fichiers, sansAttente: true, horloge });
+  const sol = await lancerFiche(se, it, it.solution_verif || it.solution, { entree, sansAttente: true, horloge });
   const r = eleve.r, s = sol.r;
   const memeSortie = normaliser(r.sortie) === normaliser(s.sortie);
   const sauf = scriptsDe(it).map((x) => absolu(it.dossier) + '/' + x.nom);
@@ -777,8 +869,7 @@ async function verifierCommande(it, w, zone, surLigne, entree) {
   const memesErreurs = normaliser(r.erreurs) === normaliser(s.erreurs);
   if (memeSortie && memesFichiers && !erreursEleve && (memesErreurs || !s.erreurs.trim() || r.erreurs.trim())) {
     box.appendChild(el('<h3 class="titre-res ok">✓ Bravo : même résultat que la solution</h3>'));
-    etat[it.id] = 'reussi';
-    sauverEtat();
+    noter(cid, it.id, 'reussi');
     box.appendChild(blocExecution(r, w.commande, surLigne, { avant: eleve.avant }));
     if (!scriptsDe(it).length && normaliser(w.commande) !== normaliser(it.solution)) box.appendChild(el(`<details class="flux"><summary>La solution de la fiche, pour comparer</summary><pre class="code">${esc(it.solution)}</pre></details>`));
     const suiv = items[items.indexOf(it) + 1];
@@ -799,7 +890,7 @@ async function verifierCommande(it, w, zone, surLigne, entree) {
       box.appendChild(el(`<div class="comparaison"><div><div class="flux-nom">Fichiers, avec la solution</div><ul>${lister(chS)}</ul></div><div><div class="flux-nom">Avec ta commande</div><ul>${lister(chE)}</ul></div></div>`));
     }
     box.appendChild(blocExecution(r, w.commande, surLigne, { avant: eleve.avant, titre: 'Ce que donne ta commande' }));
-    if (etat[it.id] !== 'reussi') { etat[it.id] = 'essaye'; sauverEtat(); }
+    noter(cid, it.id, 'essaye');
   }
   zone.appendChild(box);
 }
@@ -843,7 +934,20 @@ const MODELES = [
 function lireLibre() {
   return S.lire('libre', { script: MODELES[0].code, args: '', entree: '', fichiers: { 'notes.txt': 'lundi\nmardi\nmercredi\n' }, dossiers: [], modes: {} });
 }
-function ecrireLibre(o) { S.ecrire('libre', o); }
+/* Enregistre le script libre et ses fichiers. Si le téléphone refuse (stockage plein), on garde le script et les
+   petits fichiers, on laisse les gros (> 100 Ko) et on le dit. */
+function ecrireLibre(o) {
+  if (S.ecrire('libre', o)) return true;
+  const gros = [];
+  for (const k of ['fichiers', 'binaires']) {
+    for (const [n, t] of Object.entries(o[k] || {})) if (String(t).length > 100000) { gros.push(n); delete o[k][n]; }
+  }
+  const ok = S.ecrire('libre', o);
+  dialogue(ok && gros.length
+    ? `Ton téléphone manque de place : ${gros.join(', ')} ${gros.length > 1 ? 'sont trop gros pour être gardés' : 'est trop gros pour être gardé'} jusqu'au prochain lancement. Le reste est enregistré.`
+    : 'Ton téléphone refuse d\'enregistrer (stockage plein ou navigation privée) : ton script et tes fichiers ne seront pas gardés si tu fermes la page.', 'OK');
+  return ok;
+}
 
 function rendreLibre() {
   const L = lireLibre();
@@ -876,7 +980,8 @@ function rendreLibre() {
   }
   const actions = el(`<div class="actions barre-actions">
     <button type="button" class="btn principal grand" data-a="lancer">Lancer ./script.sh</button>
-    <button type="button" class="btn secondaire" data-a="syntaxe">Vérifier la syntaxe</button></div>`);
+    <button type="button" class="btn secondaire" data-a="syntaxe">Vérifier la syntaxe</button>
+    <button type="button" class="btn secondaire" data-a="copier">Copier le script</button></div>`);
   page.appendChild(actions);
   const zoneRes = el('<div class="zone-resultats" aria-live="polite"></div>');
   page.appendChild(zoneRes);
@@ -899,27 +1004,44 @@ function rendreLibre() {
     const o = lireLibre(); o.script = ed.valeur; ecrireLibre(o);
   });
 
-  async function lancer(commande, entree) {
+  // garde tout ce qui est dans ton dossier ~ : fichiers, fichiers binaires (.gz, .tar), liens, droits, dates
+  const dansMaison = (m) => { const r = {}; for (const [p, v] of Object.entries(m || {})) if (p.startsWith(MAISON + '/')) r[p.slice(MAISON.length + 1)] = v; return r; };
+  const versMaison = (m) => { const r = {}; for (const [p, v] of Object.entries(m || {})) r[MAISON + '/' + p] = v; return r; };
+  const citer = (t) => "'" + String(t).replace(/'/g, "'\\''") + "'";
+  async function lancer(commande, entree, terminal) {
     const o = lireLibre();
     o.script = ed.valeur;
     const fichiers = Object.assign({}, o.fichiers, { 'script.sh': o.script });
-    const avant = { fichiers: {}, dossiers: (o.dossiers || []).map((d) => MAISON + '/' + d), modes: {} };
-    for (const [p, t] of Object.entries(fichiers)) avant.fichiers[MAISON + '/' + p] = t;
-    const r = await executer({ commande, fichiers, dossiers: o.dossiers || [], modes: o.modes || {}, executables: ['script.sh'], entree });
-    // les fichiers restent pour la suite (sauf script.sh, qui est l'éditeur)
-    const nouv = {};
-    for (const [p, t] of Object.entries(r.fichiers)) {
-      if (!p.startsWith(MAISON + '/')) continue;
-      const k = p.slice(MAISON.length + 1);
-      if (k !== 'script.sh') nouv[k] = t;
+    const avant = {
+      fichiers: versMaison(fichiers), dossiers: ['/home', MAISON, ...(o.dossiers || []).map((d) => MAISON + '/' + d)],
+      modes: versMaison(o.modes), binaires: versMaison(o.binaires), liens: versMaison(o.liens), dates: versMaison(o.dates),
+    };
+    const opts = { commande, fichiers, dossiers: o.dossiers || [], modes: o.modes || {}, binaires: o.binaires || {}, liens: o.liens || {}, dates: o.dates || {}, executables: ['script.sh'], entree, hasard: true };
+    if (terminal) {
+      // un vrai terminal : on reprend le dossier courant et les variables de la commande d'avant
+      opts.commande = `cd -- ${citer(o.cwd || MAISON)} 2>/dev/null\n${o.vars ? 'source /tmp/.bm_vars 2>/dev/null\n' : ''}${commande}\n`
+        + `__bm_c=$?; declare -p 2>/dev/null | grep -v -E '^declare -[a-zA-Z]*r' > /tmp/.bm_vars; printf '%s' "$PWD" > /tmp/.bm_pwd; exit $__bm_c`;
+      opts.fichiers = Object.assign({}, fichiers, { '/tmp/.bm_vars': o.vars || '' });
+      opts.lire = ['/tmp/.bm_vars', '/tmp/.bm_pwd'];
     }
-    o.fichiers = nouv;
+    const r = await executer(opts);
+    // les fichiers restent pour la suite (sauf script.sh, qui est l'éditeur)
+    o.fichiers = dansMaison(r.fichiers);
+    delete o.fichiers['script.sh'];
+    o.binaires = dansMaison(r.binaires);
+    o.liens = dansMaison(r.liens);
+    o.dates = dansMaison(r.dates);
+    delete o.dates['script.sh'];
     o.dossiers = r.dossiers.filter((d) => d.startsWith(MAISON + '/')).map((d) => d.slice(MAISON.length + 1));
-    o.modes = {};
-    for (const [p, m] of Object.entries(r.modes)) if (p.startsWith(MAISON + '/')) o.modes[p.slice(MAISON.length + 1)] = m;
+    o.modes = dansMaison(r.modes);
     delete o.modes['script.sh'];
+    if (terminal && r.lus) {
+      if (r.lus['/tmp/.bm_pwd']) o.cwd = r.lus['/tmp/.bm_pwd'];
+      if (r.lus['/tmp/.bm_vars'] != null) o.vars = r.lus['/tmp/.bm_vars'];
+    }
     ecrireLibre(o);
     majFichiers();
+    majInvite();
     return { r, avant };
   }
 
@@ -930,11 +1052,18 @@ function rendreLibre() {
     try {
       const o = lireLibre();
       const { r, avant } = await lancer('./script.sh ' + (o.args || ''), o.entree ? o.entree.replace(/\n?$/, '\n') : '');
-      zoneRes.appendChild(blocExecution(r, ed.valeur, surLigne, { avant }));
+      zoneRes.appendChild(blocExecution(r, ed.valeur, surLigne, { avant, entreeVide: !(o.entree || '').trim() }));
     } finally {
       occuper(bLancer, false);
       zoneRes.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
+  });
+  // copier le script (pour le coller dans ton terminal Ubuntu ou l'envoyer)
+  actions.querySelector('[data-a="copier"]').addEventListener('click', async (e) => {
+    const b = e.currentTarget;
+    try { await navigator.clipboard.writeText(ed.valeur); b.textContent = '✓ Copié'; }
+    catch (err) { b.textContent = 'Copie impossible ici'; }
+    setTimeout(() => { b.textContent = 'Copier le script'; }, 2000);
   });
   actions.querySelector('[data-a="syntaxe"]').addEventListener('click', async () => {
     zoneRes.innerHTML = '';
@@ -951,22 +1080,37 @@ function rendreLibre() {
   champ.addEventListener('keydown', async (e) => {
     if (e.key !== 'Enter' || !champ.value.trim()) return;
     e.preventDefault();
+    if (champ.disabled) return;
     const cmd = champ.value;
+    const invite = inviteTexte();
     champ.value = '';
-    const { r } = await lancer(cmd, '');
-    const bloc = el(`<div class="echange"><div class="cmd">$ ${esc(cmd)}</div>${r.sortie ? `<pre class="sortie">${esc(r.sortie)}</pre>` : ''}${r.erreurs ? `<pre class="sortie err">${esc(r.erreurs)}</pre>` : ''}</div>`);
+    champ.disabled = true;
+    let r;
+    try { ({ r } = await lancer(cmd, '', true)); } finally { champ.disabled = false; champ.focus(); }
+    const bloc = el(`<div class="echange"><div class="cmd">${esc(invite)} ${esc(cmd)}</div>${r.sortie ? `<pre class="sortie">${esc(r.sortie)}</pre>` : ''}${r.erreurs ? `<pre class="sortie err">${esc(r.erreurs)}</pre>` : ''}</div>`);
     for (const x of expliquerTout(r.erreurs, cmd)) if (x.explication) bloc.appendChild(el(`<p class="note">${enLigne(x.explication)}</p>`));
     sortieT.prepend(bloc);
   });
 
+  // l'invite du terminal : maxime@ubuntu:~/dossier$
+  function inviteTexte() {
+    const d = lireLibre().cwd || MAISON;
+    return 'maxime@ubuntu:' + (d === MAISON ? '~' : d.startsWith(MAISON + '/') ? '~' + d.slice(MAISON.length) : d) + '$';
+  }
+  function majInvite() { const i = term.querySelector('.invite'); if (i) i.textContent = inviteTexte(); }
+  majInvite();
+
   function majFichiers() {
     const o = lireLibre();
     const noms = Object.keys(o.fichiers).sort();
-    zoneFichiers.innerHTML = `<h3>Tes fichiers (${noms.length})</h3>
+    const nb = noms.length + Object.keys(o.binaires || {}).length + Object.keys(o.liens || {}).length;
+    zoneFichiers.innerHTML = `<h3>Tes fichiers (${nb})</h3>
       <p class="note">Ton script les lit et les écrit. Touche un fichier pour le voir ou le modifier.</p>
       <ul class="arbre-liste">${noms.map((n) => `<li><details data-f="${esc(n)}"><summary><code>${esc(n)}</code> <span class="taille">${o.fichiers[n].length} o${o.modes[n] ? ' · ' + o.modes[n] : ''}</span></summary>
         <textarea class="petit-code contenu" rows="5">${esc(o.fichiers[n])}</textarea>
-        <div class="actions"><button type="button" class="btn secondaire mini" data-enr>Enregistrer</button><button type="button" class="btn danger mini" data-sup>Supprimer</button></div></details></li>`).join('')}</ul>
+        <div class="actions"><button type="button" class="btn secondaire mini" data-enr>Enregistrer</button><button type="button" class="btn danger mini" data-sup>Supprimer</button></div></details></li>`).join('')}
+      ${Object.keys(o.binaires || {}).sort().map((n) => `<li><code>${esc(n)}</code> <span class="taille">fichier binaire, ${Math.round(o.binaires[n].length * 3 / 4)} o</span></li>`).join('')}
+      ${Object.keys(o.liens || {}).sort().map((n) => `<li><code>${esc(n)}</code> <span class="taille">lien → ${esc(o.liens[n])}</span></li>`).join('')}</ul>
       <div class="actions"><button type="button" class="btn secondaire" data-nouveau>+ Fichier</button><button type="button" class="btn secondaire" data-vider>Tout remettre à zéro</button></div>`;
     zoneFichiers.querySelectorAll('textarea').forEach((t) => { t.setAttribute('autocapitalize', 'off'); t.setAttribute('autocorrect', 'off'); t.setAttribute('spellcheck', 'false'); });
   }
@@ -993,7 +1137,8 @@ function rendreLibre() {
       if (nd) nd.open = true;
     } else if (e.target.closest('[data-vider]')) {
       if (!(await dialogue('Supprimer tous tes fichiers (pas le script) et repartir d\'un dossier vide ?', 'Tout remettre à zéro', 'Annuler'))) return;
-      o.fichiers = {}; o.dossiers = []; o.modes = {};
+      o.fichiers = {}; o.dossiers = []; o.modes = {}; o.binaires = {}; o.liens = {}; o.dates = {}; delete o.cwd; delete o.vars;
+      majInvite();
       ecrireLibre(o);
       majFichiers();
     }

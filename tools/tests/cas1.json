@@ -1,0 +1,293 @@
+[
+ {
+  "nom": "01 boucle for liste",
+  "script": "#!/bin/bash\nfor f in pomme poire \"fruit rouge\"; do\n  echo \"- $f\"\ndone\n",
+  "args": "",
+  "entree": ""
+ },
+ {
+  "nom": "02 for C-style + arith",
+  "script": "#!/bin/bash\nfor ((i=0;i<5;i++)); do printf \"%d \" $((i*i)); done; echo\n",
+  "args": "",
+  "entree": ""
+ },
+ {
+  "nom": "03 while read fichier",
+  "script": "#!/bin/bash\nn=0\nwhile IFS= read -r l; do n=$((n+1)); echo \"$n:$l\"; done < notes.txt\necho \"total $n\"\n",
+  "args": "",
+  "entree": "",
+  "fichiers": {
+   "notes.txt": "a b\n  c\nlast"
+  }
+ },
+ {
+  "nom": "04 fonction + local + return",
+  "script": "#!/bin/bash\nf() { local x=$1; [ \"$x\" -gt 3 ] && return 0; return 1; }\nf 5 && echo grand\nf 2 || echo petit\necho \"x=[$x]\"\n",
+  "args": "",
+  "entree": ""
+ },
+ {
+  "nom": "05 tableaux",
+  "script": "#!/bin/bash\nt=(un \"deux trois\" quatre)\necho \"${#t[@]}\"\necho \"${t[1]}\"\nt+=(cinq)\nfor e in \"${t[@]}\"; do echo \"[$e]\"; done\necho \"${!t[@]}\"\nunset \"t[0]\"\necho \"${t[@]}\"\n",
+  "args": "",
+  "entree": ""
+ },
+ {
+  "nom": "06 tableau associatif",
+  "script": "#!/bin/bash\ndeclare -A age\nage[alice]=30\nage[bob]=25\nfor k in \"${!age[@]}\"; do echo \"$k ${age[$k]}\"; done | sort\necho ${#age[@]}\n",
+  "args": "",
+  "entree": ""
+ },
+ {
+  "nom": "07 read avec entree",
+  "script": "#!/bin/bash\nread -r -p \"Nom ? \" nom\necho \"Bonjour $nom\"\nread a b\necho \"a=$a b=$b\"\n",
+  "args": "",
+  "entree": "Nas\nx y z\n"
+ },
+ {
+  "nom": "08 read sans entree",
+  "script": "#!/bin/bash\nread -r -p \"Nom ? \" nom\necho \"code=$? nom=[$nom]\"\n",
+  "args": "",
+  "entree": ""
+ },
+ {
+  "nom": "09 case",
+  "script": "#!/bin/bash\nfor x in start STOP foo.txt 42 \"\"; do\ncase \"$x\" in\n  start|begin) echo \"demarre\";;\n  [Ss][Tt][Oo][Pp]) echo stop;;\n  *.txt) echo texte;;\n  [0-9]*) echo nombre;;\n  \"\") echo vide;;\n  *) echo autre;;\nesac\ndone\n",
+  "args": "",
+  "entree": ""
+ },
+ {
+  "nom": "10 getopts",
+  "script": "#!/bin/bash\nv=0\nwhile getopts \":vf:\" opt; do\n  case $opt in\n    v) v=1;;\n    f) f=$OPTARG;;\n    \\?) echo \"option invalide: -$OPTARG\" >&2; exit 2;;\n    :) echo \"-$OPTARG demande un argument\" >&2; exit 2;;\n  esac\ndone\nshift $((OPTIND-1))\necho \"v=$v f=$f reste=$*\"\n",
+  "args": "-v -f fic.txt a b",
+  "entree": ""
+ },
+ {
+  "nom": "11 getopts invalide",
+  "script": "#!/bin/bash\nwhile getopts \"ab:\" o; do echo \"o=$o\"; done\n",
+  "args": "-a -x -b",
+  "entree": ""
+ },
+ {
+  "nom": "12 arith division zero",
+  "script": "#!/bin/bash\necho debut\nx=0\necho $((10/x))\necho fin\n",
+  "args": "",
+  "entree": ""
+ },
+ {
+  "nom": "13 substitutions param",
+  "script": "#!/bin/bash\nf=\"/home/u/doc.tar.gz\"\necho \"${f##*/} ${f%%.*} ${f%.*} ${f#*.} ${#f}\"\necho \"${f/doc/DOC} ${f//o/0}\"\ns=\"Bonjour\"\necho \"${s^^} ${s,,} ${s:1:3} ${s: -2}\"\necho \"${vide:-defaut} ${vide:=pose} $vide\"\n",
+  "args": "",
+  "entree": ""
+ },
+ {
+  "nom": "14 here-doc",
+  "script": "#!/bin/bash\nnom=Nas\ncat <<EOF\nSalut $nom\n  $(echo sub)\nEOF\ncat <<'EOF'\nlitteral $nom\nEOF\ncat <<-FIN\n\tindente\n\tFIN\n",
+  "args": "",
+  "entree": ""
+ },
+ {
+  "nom": "15 redirections",
+  "script": "#!/bin/bash\necho out > o.txt\necho err >&2 2>/dev/null\nls fantome 2> e.txt\necho \"code $?\"\ncat o.txt e.txt\n{ echo a; echo b >&2; } > tout.txt 2>&1\ncat tout.txt\necho ajout >> o.txt; wc -l < o.txt\n",
+  "args": "",
+  "entree": ""
+ },
+ {
+  "nom": "16 pipes et filtres",
+  "script": "#!/bin/bash\nprintf \"b\\na\\nc\\na\\n\" | sort | uniq -c | sort -rn\necho \"un deux trois\" | tr \" \" \"\\n\" | wc -l\necho \"a:b:c\" | cut -d: -f2\n",
+  "args": "",
+  "entree": ""
+ },
+ {
+  "nom": "17 trap EXIT",
+  "script": "#!/bin/bash\ntrap 'echo \"nettoyage\"' EXIT\necho travail\nexit 3\n",
+  "args": "",
+  "entree": ""
+ },
+ {
+  "nom": "18 set -e",
+  "script": "#!/bin/bash\nset -e\necho avant\nfalse\necho apres\n",
+  "args": "",
+  "entree": ""
+ },
+ {
+  "nom": "19 set -u",
+  "script": "#!/bin/bash\nset -u\necho \"debut\"\necho \"$inconnue\"\necho fin\n",
+  "args": "",
+  "entree": ""
+ },
+ {
+  "nom": "20 commande inexistante",
+  "script": "#!/bin/bash\necho a\ncommandeinconnue arg\necho \"code $?\"\n",
+  "args": "",
+  "entree": ""
+ },
+ {
+  "nom": "21 erreur syntaxe if",
+  "script": "#!/bin/bash\nif [ 1 -eq 1 ]\n  echo oui\nfi\n",
+  "args": "",
+  "entree": ""
+ },
+ {
+  "nom": "22 erreur syntaxe fi manquant",
+  "script": "#!/bin/bash\nfor i in 1 2; do\n  if [ $i -eq 1 ]; then\n    echo un\ndone\n",
+  "args": "",
+  "entree": ""
+ },
+ {
+  "nom": "23 guillemet non ferme",
+  "script": "#!/bin/bash\necho \"debut\necho fin\n",
+  "args": "",
+  "entree": ""
+ },
+ {
+  "nom": "24 espace autour du egal",
+  "script": "#!/bin/bash\nx = 5\necho $x\n",
+  "args": "",
+  "entree": ""
+ },
+ {
+  "nom": "25 crochets sans espace",
+  "script": "#!/bin/bash\nx=5\nif [$x -eq 5]; then echo oui; fi\n",
+  "args": "",
+  "entree": ""
+ },
+ {
+  "nom": "26 test comparaisons",
+  "script": "#!/bin/bash\n[ \"abc\" \\< \"abd\" ] && echo lt\n[[ 10 -gt 9 ]] && echo gt\n[[ \"fichier.txt\" == *.txt ]] && echo glob\n[[ \"abc123\" =~ ^[a-z]+([0-9]+)$ ]] && echo \"re ${BASH_REMATCH[1]}\"\n[ -z \"\" ] && echo vide\n[ 1 -eq a ]\necho \"code $?\"\n",
+  "args": "",
+  "entree": ""
+ },
+ {
+  "nom": "27 integer expression expected",
+  "script": "#!/bin/bash\nx=abc\nif [ $x -gt 3 ]; then echo grand; fi\necho fin\n",
+  "args": "",
+  "entree": ""
+ },
+ {
+  "nom": "28 printf formats",
+  "script": "#!/bin/bash\nprintf \"%5s|%-5s|%05d|%.2f|%x|%o|%e\\n\" ab cd 42 3.14159 255 8 1234.5\nprintf \"%s\\n\" un deux\nprintf \"%d\\n\" abc\n",
+  "args": "",
+  "entree": ""
+ },
+ {
+  "nom": "29 accents",
+  "script": "#!/bin/bash\nmot=\"été à Noël\"\necho \"${#mot}\"\necho \"$mot\" | tr a-z A-Z\necho \"${mot^^}\"\necho \"$mot\" | wc -c\necho \"$mot\" | rev\n",
+  "args": "",
+  "entree": ""
+ },
+ {
+  "nom": "30 subshell vs groupe",
+  "script": "#!/bin/bash\nx=1\n(x=2; echo \"dans ( ) $x\")\necho \"apres $x\"\n{ x=3; }\necho \"apres { } $x\"\necho dedans | read y\necho \"y=[$y]\"\n",
+  "args": "",
+  "entree": ""
+ },
+ {
+  "nom": "31 arguments speciaux",
+  "script": "#!/bin/bash\necho \"$0 $# $1\"\necho \"$*\"\nfor a in \"$@\"; do echo \"<$a>\"; done\nshift\necho \"apres shift: $@\"\nshift 5\necho \"code shift $?\"\n",
+  "args": "un \"deux trois\" quatre",
+  "entree": ""
+ },
+ {
+  "nom": "32 code retour et $?",
+  "script": "#!/bin/bash\nls / > /dev/null; echo $?\ngrep -q zzz /etc/passwd; echo $?\nfalse | true; echo $? ${PIPESTATUS[@]}\nexit 7\n",
+  "args": "",
+  "entree": ""
+ },
+ {
+  "nom": "33 fonction recursive",
+  "script": "#!/bin/bash\nfact() { if (( $1 <= 1 )); then echo 1; else echo $(( $1 * $(fact $(( $1 - 1 ))) )); fi; }\nfact 10\n",
+  "args": "",
+  "entree": ""
+ },
+ {
+  "nom": "34 seq et brace",
+  "script": "#!/bin/bash\necho {1..5}\necho {a..e..2}\necho file{1,2}.txt\nseq -s, 1 5\nseq 10 -3 1 | tr \"\\n\" \" \"; echo\n",
+  "args": "",
+  "entree": ""
+ },
+ {
+  "nom": "35 mktemp et rm",
+  "script": "#!/bin/bash\nt=$(mktemp)\necho data > \"$t\"\ncat \"$t\"\nrm \"$t\"\n[ -e \"$t\" ] || echo supprime\n",
+  "args": "",
+  "entree": ""
+ },
+ {
+  "nom": "36 chmod et execution",
+  "script": "#!/bin/bash\necho 'echo hello' > h.sh\n./h.sh\necho \"code $?\"\nchmod +x h.sh\n./h.sh\n",
+  "args": "",
+  "entree": ""
+ },
+ {
+  "nom": "37 cd inexistant",
+  "script": "#!/bin/bash\ncd /nulle/part\necho \"code $?\"\npwd\n",
+  "args": "",
+  "entree": ""
+ },
+ {
+  "nom": "38 local hors fonction",
+  "script": "#!/bin/bash\nlocal x=1\nreturn 0\necho fin\n",
+  "args": "",
+  "entree": ""
+ },
+ {
+  "nom": "39 sed awk",
+  "script": "#!/bin/bash\nprintf \"alice 30\\nbob 25\\n\" > d.txt\nawk '{s+=$2} END {print \"moy\", s/NR}' d.txt\nsed -n '2p' d.txt\nsed 's/[0-9]\\+/N/g' d.txt\nawk -F\" \" '$2>26{print $1}' d.txt\n",
+  "args": "",
+  "entree": ""
+ },
+ {
+  "nom": "40 while compteur until",
+  "script": "#!/bin/bash\ni=0\nuntil [ $i -ge 3 ]; do echo $i; ((i++)); done\nwhile :; do ((i--)); [ $i -eq 0 ] && break; done\necho fin $i\n",
+  "args": "",
+  "entree": ""
+ },
+ {
+  "nom": "41 octal 08",
+  "script": "#!/bin/bash\nm=08\necho $((m + 1))\necho fin\n",
+  "args": "",
+  "entree": ""
+ },
+ {
+  "nom": "42 exit dans sous-shell",
+  "script": "#!/bin/bash\n( exit 4 )\necho \"code $?\"\nr=$(echo x; exit 5)\necho \"code $? r=$r\"\n",
+  "args": "",
+  "entree": ""
+ },
+ {
+  "nom": "43 select-like read loop",
+  "script": "#!/bin/bash\nwhile read -r -p \"> \" cmd; do\n  [ \"$cmd\" = q ] && break\n  echo \"tu as dit $cmd\"\ndone\necho bye\n",
+  "args": "",
+  "entree": "a\nb\nq\nc\n"
+ },
+ {
+  "nom": "44 bad substitution",
+  "script": "#!/bin/bash\nx=1\necho ${x.y}\necho fin\n",
+  "args": "",
+  "entree": ""
+ },
+ {
+  "nom": "45 unexpected done",
+  "script": "#!/bin/bash\necho a\ndone\n",
+  "args": "",
+  "entree": ""
+ },
+ {
+  "nom": "46 printf -v et declare",
+  "script": "#!/bin/bash\nprintf -v r \"%03d\" 7\necho $r\ndeclare -i n=5\nn+=3\necho $n\ndeclare -r c=1\nc=2\necho \"c=$c\"\n",
+  "args": "",
+  "entree": ""
+ },
+ {
+  "nom": "47 IFS et split",
+  "script": "#!/bin/bash\nIFS=, read -r a b c <<< \"x,y z,w\"\necho \"[$a][$b][$c]\"\nIFS=: read -ra parts <<< \"a:b:c\"\necho \"${#parts[@]} ${parts[2]}\"\n",
+  "args": "",
+  "entree": ""
+ },
+ {
+  "nom": "48 commande inconnue dans fonction",
+  "script": "#!/bin/bash\nf() {\n  echo dans f\n  nexistepas\n}\nf\n",
+  "args": "",
+  "entree": ""
+ }
+]

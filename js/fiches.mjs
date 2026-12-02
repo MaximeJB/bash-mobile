@@ -1,6 +1,6 @@
 /* Les exercices des fiches (flux, mix) : le dossier au début de chaque exercice, et la comparaison avec la solution.
    Partagé par l'app (js/app.mjs) et par les contrôles (tools/calculer.mjs), pour que les deux fassent exactement pareil. */
-import { executer, MAISON } from './moteur.mjs?v=3';
+import { executer, MAISON } from './moteur.mjs?v=56ba211377';
 
 export function absolu(d) {
   if (!d || d === '~') return MAISON;
@@ -35,7 +35,7 @@ export async function etatAvant(serie, idx) {
   for (; k < idx; k++) {
     const it = serie.items[k];
     if (!it.rejeu && !it.prepa) { c.etats[k + 1] = c.etats[k]; continue; }
-    const r = await executer({ ...c.etats[k], fichiers: Object.assign({}, c.etats[k].fichiers, serie.systeme || {}), commande: rejeu(it), sansAttente: !/\bsleep\b/.test(rejeu(it)) });
+    const r = await executer({ ...c.etats[k], fichiers: Object.assign({}, c.etats[k].fichiers, serie.systeme || {}), commande: rejeu(it), sansAttente: true });
     c.etats[k + 1] = garder(r);
   }
   return c.etats[idx];
@@ -53,7 +53,7 @@ export async function etatDepart(serie, idx) {
   const avant = await etatAvant(serie, idx);
   const it = serie.items[idx];
   if (!it.prepa) { d.etats[idx] = { ...avant, prepa: null }; return d.etats[idx]; }
-  const r = await executer({ ...avant, fichiers: Object.assign({}, avant.fichiers, serie.systeme || {}), commande: it.prepa, cwd: absolu(it.dossier), sansAttente: !/\bsleep\b/.test(it.prepa) });
+  const r = await executer({ ...avant, fichiers: Object.assign({}, avant.fichiers, serie.systeme || {}), commande: it.prepa, cwd: absolu(it.dossier), sansAttente: true });
   d.etats[idx] = { ...garder(r), prepa: { sortie: r.sortie, erreurs: r.erreurs, code: r.code } };
   return d.etats[idx];
 }
@@ -76,7 +76,7 @@ export async function lancer(serie, it, commande, opts) {
     cmd = `{ ${it.prepa}\n} >/dev/null 2>&1 </dev/null\n` + cmd;
   }
   const fichiers = Object.assign({}, base.fichiers, serie.systeme || {});
-  const r = await executer({ ...base, fichiers, commande: cmd, cwd: absolu(it.dossier), entree: o.entree || '', executables: o.executables, sansAttente: o.sansAttente });
+  const r = await executer({ ...base, fichiers, commande: cmd, cwd: absolu(it.dossier), entree: o.entree || '', executables: o.executables, sansAttente: o.sansAttente, horloge: o.horloge });
   return { r, avant };
 }
 

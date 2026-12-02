@@ -2,12 +2,13 @@
    Chaque exécution part d'un bac à sable neuf : les fichiers donnés, et rien d'autre.
    Ce module sert dans la page (import) et dans les outils de vérification (node). */
 
-const URL_MOTEUR = new URL('../vendor/just-bash.mjs?v=3', import.meta.url).href;
+const URL_MOTEUR = new URL('../vendor/just-bash.mjs?v=56ba211377', import.meta.url).href;
 let module_ = null;
 let ZEROS = null;
 let TAR = null;
 
-import { commandeLs, commandeUmask, proprietaire } from './commandes.mjs?v=3';
+import { commandeLs, commandeUmask, commandeCrontab, proprietaire } from './commandes.mjs?v=56ba211377';
+globalThis.__bmProprio = proprietaire;   // tar : le propriétaire écrit dans l'archive
 
 export const MAISON = '/home/maxime';
 /* le PATH d'un Ubuntu 24.04 */
@@ -19,12 +20,15 @@ export async function charger() {
 }
 
 /* Les limites : une boucle infinie s'arrête en moins d'une seconde, avec un message. */
+/* au-delà de ce temps (sleep compris), le script est arrêté : sinon une boucle avec sleep ne finirait jamais */
+export const DELAI = 10000;
 export const LIMITES = {
   maxCommandCount: 200000,
   maxLoopIterations: 100000,
   maxCallDepth: 200,
   maxAwkIterations: 200000,
   maxSedIterations: 200000,
+  maxBraceExpansionResults: 100000,   // {1..20000} : comme bash, pas tronqué à 10 000
 };
 
 function chemin(p) {
@@ -36,6 +40,7 @@ function chemin(p) {
 
 /* Les chemins à ne pas montrer : ce que le moteur crée de lui-même. */
 function systeme(p) {
+  if (p.startsWith('/var/spool/cron/crontabs/')) return false;   // la crontab de maxime fait partie de l'état
   return p === '/' || /^\/(bin|usr|dev|proc|etc|tmp|sys|var|root)(\/|$)/.test(p);
 }
 
@@ -126,6 +131,132 @@ function commandesEnPlus(defineCommand) {
     // ls et umask : réécrits comme GNU (colonnes à l'écran, guillemets, ls -l), voir js/commandes.mjs
     defineCommand('ls', commandeLs()),
     defineCommand('umask', commandeUmask()),
+    // crontab : la table des tâches planifiées (pas de démon cron : rien ne se lance tout seul)
+    defineCommand('crontab', commandeCrontab()),
+    // diff -r : comparer deux dossiers (le diff de just-bash ne compare que deux fichiers)
+    defineCommand('diff', async (args, ctx) => {
+      const orig = globalThis.__bmOrig && globalThis.__bmOrig.diff;
+      const rec = args.some((a) => a === '--recursive' || /^-[a-zA-Z]*r/.test(a) && !a.startsWith('--'));
+      if (!rec || !orig) return orig ? orig.execute(args, ctx) : ok('', 'diff: indisponible\n', 2);
+      const options = [], noms = [];
+      let fin = false;
+      for (const a of args) {
+        if (!fin && a === '--') { fin = true; continue; }
+        if (!fin && a.startsWith('-') && a !== '-') options.push(a); else noms.push(a);
+      }
+      const autres = options.map((o) => (o === '--recursive' ? '' : o.startsWith('--') ? o : o.replace(/r/g, ''))).filter((o) => o && o !== '-');
+      const bref = autres.some((o) => o === '--brief' || /^-[a-zA-Z]*q/.test(o) && !o.startsWith('--'));
+      const vide = autres.some((o) => o === '--new-file' || /^-[a-zA-Z]*N/.test(o) && !o.startsWith('--'));
+      if (noms.length !== 2) return ok('', noms.length < 2 ? `diff: missing operand after '${noms[noms.length - 1] || 'diff'}'\ndiff: Try 'diff --help' for more information.\n` : `diff: extra operand '${noms[2]}'\ndiff: Try 'diff --help' for more information.\n`, 2);
+      const fs = ctx.fs;
+      const st = async (p) => { try { return await fs.stat(fs.resolvePath(ctx.cwd, p)); } catch (e) { return null; } };
+      let sortie = '', erreurs = '', code = 0;
+      const comparer = async (a, b) => {
+        const sa = await st(a), sb = await st(b);
+        if (!sa || !sb) {
+          if (vide && (sa || sb)) { /* -N : l'absent compte comme un fichier vide */ }
+          else { erreurs += `diff: ${!sa ? a : b}: No such file or directory\n`; code = 2; return; }
+        }
+        if ((sa && sa.isDirectory) && (sb && sb.isDirectory)) {
+          const la = await fs.readdir(fs.resolvePath(ctx.cwd, a)), lb = await fs.readdir(fs.resolvePath(ctx.cwd, b));
+          const tous = [...new Set([...la, ...lb])].sort((x, y) => (x < y ? -1 : x > y ? 1 : 0));
+          for (const n of tous) {
+            const ia = la.includes(n), ib = lb.includes(n);
+            if (ia && ib) await comparer(a + '/' + n, b + '/' + n);
+            else if (vide) await comparer(a + '/' + n, b + '/' + n);
+            else { sortie += `Only in ${ia ? a : b}: ${n}\n`; code = Math.max(code, 1); }
+          }
+          return;
+        }
+        if (sa && sb && sa.isDirectory !== sb.isDirectory) {
+          sortie += `File ${a} is a ${sa.isDirectory ? 'directory' : 'regular file'} while file ${b} is a ${sb.isDirectory ? 'directory' : 'regular file'}\n`;
+          code = Math.max(code, 1);
+          return;
+        }
+        const r = await orig.execute([...autres, ...(vide ? ['-N'] : []), '--', a, b], ctx);
+        if (r.exitCode === 1) {
+          if (!bref) sortie += `diff ${options.join(' ')} ${a} ${b}\n`;
+          sortie += r.stdout;
+          code = Math.max(code, 1);
+        } else if (r.exitCode > 1) { erreurs += r.stderr; code = 2; }
+      };
+      await comparer(noms[0].replace(/\/+$/, '') || '/', noms[1].replace(/\/+$/, '') || '/');
+      return ok(sortie, erreurs, code);
+    }),
+    // qui suis-je : maxime (uid 1000), groupes adm et sudo, machine « ubuntu » (comme /etc/passwd, /etc/group, /etc/hostname)
+    defineCommand('whoami', async () => ok('maxime\n')),
+    defineCommand('groups', async (args) => ok(args.length && args[0] !== 'maxime' ? '' : (args.length ? 'maxime : ' : '') + 'maxime adm sudo\n', args.length && args[0] !== 'maxime' ? `groups: '${args[0]}': no such user\n` : '', args.length && args[0] !== 'maxime' ? 1 : 0)),
+    defineCommand('id', async (args) => {
+      const o = args.join(' ');
+      const nom = /-\w*n/.test(o);
+      if (/-\w*u/.test(o)) return ok((nom ? 'maxime' : '1000') + '\n');
+      if (/-\w*G/.test(o)) return ok((nom ? 'maxime adm sudo' : '1000 4 27') + '\n');
+      if (/-\w*g/.test(o)) return ok((nom ? 'maxime' : '1000') + '\n');
+      return ok('uid=1000(maxime) gid=1000(maxime) groups=1000(maxime),4(adm),27(sudo)\n');
+    }),
+    defineCommand('hostname', async () => ok('ubuntu\n')),
+    defineCommand('uname', async (args) => {
+      const t = { s: 'Linux', n: 'ubuntu', r: '6.8.0-49-generic', v: '#49-Ubuntu SMP PREEMPT_DYNAMIC Mon Nov  4 02:06:24 UTC 2024', m: 'x86_64', p: 'x86_64', i: 'x86_64', o: 'GNU/Linux' };
+      let lettres = args.join('').replace(/-/g, '');
+      if (!lettres) lettres = 's';
+      if (lettres.includes('a')) lettres = 'snrvmpio';
+      return ok('snrvmpio'.split('').filter((c) => lettres.includes(c)).map((c) => t[c]).join(' ') + '\n');
+    }),
+    // realpath : le chemin absolu, liens suivis
+    defineCommand('realpath', async (args, ctx) => {
+      const noms = args.filter((a) => !a.startsWith('-') || a === '-');
+      const exiger = args.includes('-e');
+      if (!noms.length) return ok('', "realpath: missing operand\nTry 'realpath --help' for more information.\n", 1);
+      let sortie = '', erreurs = '', code = 0;
+      for (const n of noms) {
+        const p = ctx.fs.resolvePath(ctx.cwd, n);
+        try { sortie += (await ctx.fs.realpath(p)) + '\n'; continue; } catch (e) { /* absent */ }
+        const par = p.replace(/\/[^/]*$/, '') || '/';
+        let ok2 = false;
+        if (!exiger) { try { const r = await ctx.fs.realpath(par); sortie += (r === '/' ? '' : r) + '/' + p.split('/').pop() + '\n'; ok2 = true; } catch (e) { /* parent absent */ } }
+        if (!ok2) { erreurs += `realpath: ${n}: No such file or directory\n`; code = 1; }
+      }
+      return ok(sortie, erreurs, code);
+    }),
+    // file : les noms alignés comme le vrai file, et le détail des archives (tar GNU, gzip, bzip2, xz)
+    defineCommand('file', async (args, ctx) => {
+      const orig = globalThis.__bmOrig && globalThis.__bmOrig.file;
+      if (!orig) return ok('', 'file: indisponible\n', 1);
+      const r = await orig.execute(args, ctx);
+      if (args.some((a) => a.startsWith('-'))) return r;
+      const lignes = r.stdout.split('\n');
+      if (lignes[lignes.length - 1] === '') lignes.pop();
+      if (lignes.length !== args.length) return r;
+      const fs = ctx.fs;
+      const desc = [];
+      for (let i = 0; i < args.length; i++) {
+        let d = lignes[i].startsWith(args[i] + ': ') ? lignes[i].slice(args[i].length + 2) : null;
+        if (d === null) return r;
+        let o = null;
+        try { o = await fs.readFileBuffer(fs.resolvePath(ctx.cwd, args[i])); } catch (e) { o = null; }
+        if (o && /^POSIX tar archive$/.test(d)) d = 'POSIX tar archive (GNU)';
+        else if (o && o.length >= 18 && o[0] === 31 && o[1] === 139) {
+          const drap = o[3], mt = o[4] | (o[5] << 8) | (o[6] << 16) | (o[7] * 16777216);
+          const parts = ['gzip compressed data'];
+          if (drap & 8) { let j = 10; if (drap & 4) j += 2 + (o[10] | (o[11] << 8)); let n = ''; while (j < o.length && o[j]) n += String.fromCharCode(o[j++]); parts.push(`was "${n}"`); }
+          if (mt) {
+            const dt = new Date(mt * 1000);
+            const J = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'][dt.getDay()], M = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][dt.getMonth()];
+            const p2 = (x) => String(x).padStart(2, '0');
+            parts.push(`last modified: ${J} ${M} ${String(dt.getDate()).padStart(2, ' ')} ${p2(dt.getHours())}:${p2(dt.getMinutes())}:${p2(dt.getSeconds())} ${dt.getFullYear()}`);
+          }
+          if (o[8] === 2) parts.push('max compression'); else if (o[8] === 4) parts.push('max speed');
+          if (o[9] === 3) parts.push('from Unix');
+          const n = o.length;
+          parts.push(`original size modulo 2^32 ${(o[n - 4] | (o[n - 3] << 8) | (o[n - 2] << 16)) + o[n - 1] * 16777216}`);
+          d = parts.join(', ');
+        } else if (o && o.length >= 4 && o[0] === 66 && o[1] === 90 && o[2] === 104) d = `bzip2 compressed data, block size = ${o[3] - 48}00k`;
+        else if (o && o.length >= 6 && o[0] === 253 && o[1] === 55 && o[2] === 122) d = 'XZ compressed data, checksum CRC64';
+        desc.push(d);
+      }
+      const larg = args.length > 1 ? Math.max(...args.map((a) => a.length + 1)) : 0;
+      return { ...r, stdout: args.map((a, i) => (a + ':').padEnd(larg) + ' ' + desc[i] + '\n').join('') };
+    }),
     // zgrep : grep dans un fichier compressé par gzip
     defineCommand('zgrep', async (args, ctx) => {
       const q = (x) => "'" + String(x).replace(/'/g, "'\\''") + "'";
@@ -149,7 +280,7 @@ function commandesEnPlus(defineCommand) {
     }),
     // tar : chargé seulement quand on s'en sert (vendor/tar.mjs, 300 Ko)
     defineCommand('tar', async (args, ctx) => {
-      if (!TAR) TAR = (await import(new URL('../vendor/tar.mjs?v=3', import.meta.url).href)).tarCommand;
+      if (!TAR) TAR = (await import(new URL('../vendor/tar.mjs?v=56ba211377', import.meta.url).href)).tarCommand;
       return TAR.execute(args, ctx);
     }),
     // trap 'commandes' EXIT : lancées à la fin du script (fin normale ou exit), comme dans bash.
@@ -229,16 +360,25 @@ const ETC = {
   '/etc/environment': 'PATH="/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin"\n',
   '/etc/hosts': '127.0.0.1\tlocalhost\n127.0.1.1\tubuntu\n\n::1\tip6-localhost ip6-loopback\n',
   '/etc/host.conf': 'multi on\n',
+  // la mémoire d'une petite machine Ubuntu (grep MemFree /proc/meminfo)
+  '/proc/meminfo': 'MemTotal:        8029244 kB\nMemFree:         3417716 kB\nMemAvailable:    5873128 kB\nBuffers:          120844 kB\nCached:          2378436 kB\nSwapCached:            0 kB\nActive:          2671480 kB\nInactive:        1468608 kB\nSwapTotal:       2097148 kB\nSwapFree:        2097148 kB\n',
   '/etc/shells': '# /etc/shells: valid login shells\n/bin/sh\n/bin/bash\n/usr/bin/bash\n/bin/dash\n',
 };
 
 /* Lance une commande (ou un script) dans un bac à sable neuf.
-   opts : { commande, entree, cwd, env, executables: [chemins], sansAttente,
+   opts : { commande, entree, cwd, env, executables: [chemins], sansAttente, hasard, delai,
             fichiers: {chemin: texte}, dossiers: [chemins], modes: {chemin: '644'},
             dates: {chemin: ms}, liens: {chemin: cible}, binaires: {chemin: base64} }
    (un « état » renvoyé par executer ou instantane peut être donné tel quel : executer({ ...etat, commande }))
    Renvoie { sortie, erreurs, code, ms, arrete } et le nouvel état : fichiers, dossiers, modes, dates, liens, binaires */
-export async function executer(opts) {
+/* une exécution à la fois : l'umask, $RANDOM et le terminal courant sont partagés (globalThis) */
+let FILE = Promise.resolve();
+export function executer(opts) {
+  const p = FILE.then(() => executerSeul(opts));
+  FILE = p.catch(() => {});
+  return p;
+}
+async function executerSeul(opts) {
   const { Bash, defineCommand } = await charger();
   const fichiers = Object.assign({}, ETC);
   for (const [p, t] of Object.entries(opts.fichiers || {})) fichiers[chemin(p)] = t;
@@ -246,7 +386,9 @@ export async function executer(opts) {
   const zeros = (opts.commande || '').includes('/dev/zero') || Object.values(opts.fichiers || {}).some((t) => typeof t === 'string' && t.includes('/dev/zero'));
   const { InMemoryFs } = await charger();
   globalThis.__bmUmask = 0o022;
-  globalThis.__bmGraine = 20261202;   // $RANDOM : la même suite à chaque lancement (voir injecter.js)
+  // $RANDOM : la même suite à chaque lancement pour les fiches (la solution et toi tirez les mêmes nombres),
+  // du vrai hasard pour le script libre (opts.hasard)
+  globalThis.__bmGraine = opts.hasard ? (Date.now() % 2147483646) + 1 : 20261202;
   globalThis.__bmDernier = 0;
   globalThis.__bmGraineTmp = 1;      // mktemp : les mêmes noms à chaque lancement
   const Fs = classeFs(InMemoryFs);
@@ -254,12 +396,17 @@ export async function executer(opts) {
   const bash = new Bash({
     fs: fsU,
     cwd: opts.cwd ? chemin(opts.cwd) : MAISON,
-    env: Object.assign({ HOME: MAISON, USER: 'maxime', LOGNAME: 'maxime', LANG: 'C.UTF-8', SHELL: '/bin/bash', PATH: PATH_UBUNTU, 0: '-bash' }, opts.env || {}),
-    executionLimits: LIMITES,
-    sleep: opts.sansAttente ? () => Promise.resolve() : (ms) => new Promise((ok) => setTimeout(ok, Math.min(ms, 1500))),
+    env: Object.assign({ HOME: MAISON, USER: 'maxime', LOGNAME: 'maxime', HOSTNAME: 'ubuntu', LANG: 'C.UTF-8', SHELL: '/bin/bash', PATH: PATH_UBUNTU, 0: '-bash' }, opts.env || {}),
+    executionLimits: Object.assign({}, LIMITES, { maxExecutionTimeMs: opts.delai || DELAI }),
+    // sansAttente : le sleep ne fait pas attendre, il avance l'horloge de l'app (les dates restent dans l'ordre) ;
+    // sinon, une vraie attente, écourtée à 1,5 s
+    sleep: opts.sansAttente ? (ms) => { globalThis.__bmDecalage = (globalThis.__bmDecalage || 0) + Math.max(0, +ms || 0); return Promise.resolve(); }
+      : (ms) => new Promise((ok) => setTimeout(ok, Math.min(ms, 1500))),
     customCommands: commandesEnPlus(defineCommand),
   });
-  try { bash.state.exportedVars.delete('0'); } catch (e) { /* rien */ }
+  try { bash.state.exportedVars.delete('0'); bash.state.exportedVars.delete('HOSTNAME'); } catch (e) { /* rien */ }
+  // les vraies commandes de just-bash, pour les commandes réécrites qui s'en servent (diff -r, file)
+  try { globalThis.__bmOrig = { diff: bash.commands.get('diff').internalOriginalCommand, file: bash.commands.get('file').internalOriginalCommand }; } catch (e) { globalThis.__bmOrig = null; }
   // un terminal interactif : les alias marchent (un script lancé par bash, non)
   if (opts.alias !== false) { try { bash.state.shoptOptions.expand_aliases = true; } catch (e) { /* rien */ } }
   const fs = bash.fs;
@@ -289,6 +436,7 @@ export async function executer(opts) {
   }
   fsU.__bmPret = true;
   globalThis.__bmUmask = 0o022;
+  if (opts.horloge) { globalThis.__bmHorloge = opts.horloge.t; globalThis.__bmDecalage = opts.horloge.d; }
   const t0 = Date.now();
   let r;
   try {
@@ -297,10 +445,15 @@ export async function executer(opts) {
     r = { stdout: '', stderr: 'bash: ' + (e && e.message ? e.message : String(e)) + '\n', exitCode: 1 };
   }
   const ms = Date.now() - t0;
+  globalThis.__bmHorloge = null;
   fsU.__bmPret = false;   // l'instantané lit tout, même ce que maxime n'a pas le droit de lire
   const etat = await instantane(bash);
-  const arrete = /too many (commands|iterations)|maximum call depth|executionLimits/i.test(r.stderr || '');
-  return Object.assign({ sortie: r.stdout || '', erreurs: r.stderr || '', code: r.exitCode, ms, arrete }, etat);
+  // des fichiers hors de l'état (dans /tmp), lus pour l'appelant : le terminal du script libre y range $PWD et les variables
+  const lus = {};
+  for (const p of opts.lire || []) { try { lus[p] = await bash.fs.readFile(p); } catch (e) { lus[p] = null; } }
+  const arrete = /too many (commands|iterations)|maximum call depth|executionLimits|execution deadline/i.test(r.stderr || '');
+  r.stderr = (r.stderr || '').replace(/, increase executionLimits\.\w+/g, '');
+  return Object.assign({ sortie: r.stdout || '', erreurs: r.stderr || '', code: r.exitCode, ms, arrete, lus }, etat);
 }
 
 function parent(p) { const i = p.lastIndexOf('/'); return i > 0 ? p.slice(0, i) : '/'; }
@@ -351,21 +504,17 @@ export function court(p) {
   return p.startsWith(MAISON + '/') ? p.slice(MAISON.length + 1) : p;
 }
 
-const MOT_LEXEME = { FI: 'fi', DONE: 'done', ESAC: 'esac', THEN: 'then', DO: 'do', ELSE: 'else', ELIF: 'elif', RPAREN: ')', SEMI_SEMI: ';;' };
 
 /* Vérifie la syntaxe d'un script sans le lancer : il est placé dans une fonction jamais appelée,
    que bash lit en entier. Renvoie { ok, erreurs } avec les numéros de ligne du script. */
-export async function syntaxe(code) {
+export async function syntaxe(code, nom = './script.sh') {
   const { Bash } = await charger();
-  const bash = new Bash({ cwd: MAISON, executionLimits: LIMITES });
-  const r = await bash.exec('__bm_syntaxe() {\n' + code + '\n}', { rawScript: true });
-  const err = r.stderr || '';
-  if (r.exitCode === 0 || !/syntax|unexpected EOF/i.test(err)) return { ok: true, erreurs: '' };
-  const corrige = err
-    .replace(/Parse error at (\d+):(\d+)/g, (_, l, c) => `Parse error at ${Math.max(1, +l - 1)}:${c}`)
-    .replace(/line (\d+):/g, (_, l) => `line ${Math.max(1, +l - 1)}:`)
-    // ce que la fonction ajoutée change aux messages : son « } » final, c'est la fin du script
-    .replace(/Expected (\w+), got RBRACE/g, (m, x) => (x === 'RBRACE' ? m : `Expected ${x}, got EOF`))
-    .replace(/Expected RBRACE, got (\w+)/g, (_, x) => `syntax error near unexpected token \`${MOT_LEXEME[x] || x.toLowerCase()}'`);
-  return { ok: false, erreurs: corrige };
+  if (!globalThis.__bmAnalyser) await new Bash({ cwd: MAISON, executionLimits: LIMITES }).exec('true', { rawScript: true });
+  try {
+    globalThis.__bmAnalyser(String(code));
+    return { ok: true, erreurs: '' };
+  } catch (e) {
+    if (!e || !(e.name === 'ParseException' || /unexpected EOF while looking for matching/.test(e.message || ''))) return { ok: true, erreurs: '' };
+    return { ok: false, erreurs: globalThis.__bmErreurSyntaxe(String(code), e, nom).texte };
+  }
 }

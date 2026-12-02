@@ -1576,8 +1576,8 @@
    "modifie": false
   },
   "44": {
-   "verdict": "pc",
-   "pc": "Un shell de connexion (`bash -l`) ou interactif (`bash -i`) lit `~/.profile` ou `~/.bashrc` : l'app ne lance pas ces fichiers de démarrage.",
+   "verdict": "revu",
+   "pc": null,
    "modifie": false
   },
   "45": {
@@ -1683,8 +1683,8 @@
    "modifie": true
   },
   "5": {
-   "verdict": "pc",
-   "pc": "`cron` et `crontab` planifient des tâches sur ta machine : l'app n'en a pas.",
+   "verdict": "exact",
+   "pc": null,
    "modifie": false
   },
   "6": {
@@ -1713,48 +1713,48 @@
    "modifie": true
   },
   "11": {
-   "verdict": "pc",
-   "pc": "`cron` et `crontab` planifient des tâches sur ta machine : l'app n'en a pas.",
+   "verdict": "calcule",
+   "pc": null,
    "modifie": true
   },
   "12": {
-   "verdict": "pc",
-   "pc": "`cron` et `crontab` planifient des tâches sur ta machine : l'app n'en a pas.",
+   "verdict": "calcule",
+   "pc": null,
    "modifie": true
   },
   "13": {
-   "verdict": "pc",
-   "pc": "`cron` et `crontab` planifient des tâches sur ta machine : l'app n'en a pas.",
+   "verdict": "calcule",
+   "pc": null,
    "modifie": false
   },
   "14": {
-   "verdict": "pc",
-   "pc": "`cron` et `crontab` planifient des tâches sur ta machine : l'app n'en a pas.",
+   "verdict": "calcule",
+   "pc": null,
    "modifie": true
   },
   "15": {
-   "verdict": "pc",
-   "pc": "`cron` et `crontab` planifient des tâches sur ta machine : l'app n'en a pas.",
+   "verdict": "calcule",
+   "pc": null,
    "modifie": true
   },
   "16": {
-   "verdict": "pc",
-   "pc": "`cron` et `crontab` planifient des tâches sur ta machine : l'app n'en a pas.",
+   "verdict": "revu",
+   "pc": null,
    "modifie": true
   },
   "17": {
-   "verdict": "pc",
-   "pc": "`cron` et `crontab` planifient des tâches sur ta machine : l'app n'en a pas.",
+   "verdict": "calcule",
+   "pc": null,
    "modifie": true
   },
   "18": {
-   "verdict": "pc",
-   "pc": "`cron` et `crontab` planifient des tâches sur ta machine : l'app n'en a pas.",
+   "verdict": "calcule",
+   "pc": null,
    "modifie": true
   },
   "19": {
-   "verdict": "pc",
-   "pc": "`cron` et `crontab` planifient des tâches sur ta machine : l'app n'en a pas.",
+   "verdict": "calcule",
+   "pc": null,
    "modifie": true
   },
   "20": {
@@ -1763,33 +1763,33 @@
    "modifie": true
   },
   "21": {
-   "verdict": "pc",
-   "pc": "Le `tar` de l'app ne connaît pas cette option ou n'affiche pas les mêmes messages que GNU tar.",
+   "verdict": "exact",
+   "pc": null,
    "modifie": true
   },
   "22": {
-   "verdict": "pc",
-   "pc": "Le `tar` de l'app ne connaît pas cette option ou n'affiche pas les mêmes messages que GNU tar.",
+   "verdict": "ordre",
+   "pc": null,
    "modifie": true
   },
   "23": {
-   "verdict": "pc",
-   "pc": "Le `tar` de l'app ne connaît pas cette option ou n'affiche pas les mêmes messages que GNU tar.",
+   "verdict": "ordre",
+   "pc": null,
    "modifie": true
   },
   "24": {
-   "verdict": "pc",
-   "pc": "Le `tar` de l'app ne connaît pas cette option ou n'affiche pas les mêmes messages que GNU tar.",
+   "verdict": "ordre",
+   "pc": null,
    "modifie": false
   },
   "25": {
-   "verdict": "pc",
-   "pc": "Le `tar` de l'app ne connaît pas cette option ou n'affiche pas les mêmes messages que GNU tar.",
+   "verdict": "ordre",
+   "pc": null,
    "modifie": true
   },
   "26": {
-   "verdict": "pc",
-   "pc": "Le `tar` de l'app ne connaît pas cette option ou n'affiche pas les mêmes messages que GNU tar.",
+   "verdict": "exact",
+   "pc": null,
    "modifie": true
   },
   "27": {
@@ -1818,38 +1818,38 @@
    "modifie": true
   },
   "32": {
-   "verdict": "pc",
-   "pc": "`cron` et `crontab` planifient des tâches sur ta machine : l'app n'en a pas.",
+   "verdict": "calcule",
+   "pc": null,
    "modifie": false
   },
   "33": {
-   "verdict": "pc",
-   "pc": "`cron` et `crontab` planifient des tâches sur ta machine : l'app n'en a pas.",
+   "verdict": "calcule",
+   "pc": null,
    "modifie": false
   },
   "34": {
-   "verdict": "pc",
-   "pc": "`cron` et `crontab` planifient des tâches sur ta machine : l'app n'en a pas.",
+   "verdict": "calcule",
+   "pc": null,
    "modifie": true
   },
   "35": {
-   "verdict": "pc",
-   "pc": "`cron` et `crontab` planifient des tâches sur ta machine : l'app n'en a pas.",
+   "verdict": "calcule",
+   "pc": null,
    "modifie": true
   },
   "36": {
-   "verdict": "pc",
-   "pc": "`cron` et `crontab` planifient des tâches sur ta machine : l'app n'en a pas.",
+   "verdict": "calcule",
+   "pc": null,
    "modifie": true
   },
   "37": {
-   "verdict": "pc",
-   "pc": "`cron` et `crontab` planifient des tâches sur ta machine : l'app n'en a pas.",
+   "verdict": "ordre",
+   "pc": null,
    "modifie": false
   },
   "38": {
-   "verdict": "pc",
-   "pc": "`cron` et `crontab` planifient des tâches sur ta machine : l'app n'en a pas.",
+   "verdict": "calcule",
+   "pc": null,
    "modifie": true
   },
   "39": {
@@ -1868,8 +1868,8 @@
    "modifie": false
   },
   "42": {
-   "verdict": "pc",
-   "pc": "`cron` et `crontab` planifient des tâches sur ta machine : l'app n'en a pas.",
+   "verdict": "calcule",
+   "pc": null,
    "modifie": true
   },
   "43": {
@@ -1888,18 +1888,18 @@
    "modifie": true
   },
   "46": {
-   "verdict": "pc",
-   "pc": "Le `tar` de l'app ne connaît pas cette option ou n'affiche pas les mêmes messages que GNU tar.",
+   "verdict": "exact",
+   "pc": null,
    "modifie": false
   },
   "47": {
-   "verdict": "pc",
-   "pc": "`cron` et `crontab` planifient des tâches sur ta machine : l'app n'en a pas.",
+   "verdict": "calcule",
+   "pc": null,
    "modifie": true
   },
   "48": {
-   "verdict": "pc",
-   "pc": "`diff -r` (comparer deux dossiers) n'est pas dans l'app.",
+   "verdict": "exact",
+   "pc": null,
    "modifie": true
   },
   "49": {
@@ -1908,14 +1908,14 @@
    "modifie": true
   },
   "50": {
-   "verdict": "pc",
-   "pc": "Le `tar` de l'app ne connaît pas cette option ou n'affiche pas les mêmes messages que GNU tar.",
+   "verdict": "exact",
+   "pc": null,
    "modifie": true
   },
   "51": {
    "verdict": "pc",
    "pc": "`xz` et `zstd` ne sont pas dans l'app (seuls `gzip` et `bzip2` y marchent).",
-   "modifie": false
+   "modifie": true
   },
   "52": {
    "verdict": "pc",
@@ -1925,7 +1925,7 @@
   "53": {
    "verdict": "pc",
    "pc": "`xz` et `zstd` ne sont pas dans l'app (seuls `gzip` et `bzip2` y marchent).",
-   "modifie": false
+   "modifie": true
   },
   "54": {
    "verdict": "pc",
@@ -1943,13 +1943,13 @@
    "modifie": true
   },
   "57": {
-   "verdict": "pc",
-   "pc": "`cron` et `crontab` planifient des tâches sur ta machine : l'app n'en a pas.",
+   "verdict": "calcule",
+   "pc": null,
    "modifie": true
   },
   "58": {
-   "verdict": "pc",
-   "pc": "`cron` et `crontab` planifient des tâches sur ta machine : l'app n'en a pas.",
+   "verdict": "calcule",
+   "pc": null,
    "modifie": true
   },
   "59": {
@@ -1958,8 +1958,8 @@
    "modifie": true
   },
   "60": {
-   "verdict": "pc",
-   "pc": "`cron` et `crontab` planifient des tâches sur ta machine : l'app n'en a pas.",
+   "verdict": "calcule",
+   "pc": null,
    "modifie": true
   }
  },

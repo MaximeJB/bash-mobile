@@ -244,7 +244,7 @@ s = s[:m29.start()] + ('%(QA)s={name:"bash",async execute(e,t){if(%(Z)s(e))retur
 une('else if(a==="-mtime"){', 'else if(a==="-mtime"||a==="-mmin"){', 'find -mmin')
 une('n.push({type:"expr",expr:{type:"mtime",days:f,comparison:c}})', 'n.push({type:"expr",expr:{type:"mtime",days:f,comparison:c,min:a==="-mmin"}})', 'find -mmin expr')
 une('case"mtime":{let r=(Date.now()-t.mtime)/(1e3*60*60*24),s;return e.comparison==="more"?s=r>e.days:e.comparison==="less"?s=r<e.days:s=Math.floor(r)===e.days',
-    'case"mtime":{let r=Math.floor((Date.now()-t.mtime)/(e.min?6e4:864e5)),s;return e.comparison==="more"?s=r>e.days:e.comparison==="less"?s=r<e.days:s=r===e.days', 'find mtime arrondi')
+    'case"mtime":{let r=Math.floor((globalThis.__bmMaintenant().getTime()-t.mtime)/(e.min?6e4:864e5)),s;return e.comparison==="more"?s=r>e.days:e.comparison==="less"?s=r<e.days:s=r===e.days', 'find mtime arrondi')
 motif(r'(c="any",u=l\.slice\(1\)\),)!/\^\[0-7\]\{1,4\}\$/\.test\(u\)\)return i\(a,l\);let f=Number\.parseInt\(u,8\);', r'\1!/^[0-7]{1,4}$/.test(u)&&globalThis.__bmPermSymb(u)===null)return i(a,l);let f=/^[0-7]{1,4}$/.test(u)?Number.parseInt(u,8):globalThis.__bmPermSymb(u);', 'find -perm symbolique')
 une('let r;return e.comparison==="more"?r=t.size>n:e.comparison==="less"?r=t.size<n:e.unit==="b"?r=Math.ceil(t.size/512)===e.value:r=t.size===n,{matches:r,pruned:!1,printed:!1}',
     'let r,q=e.unit==="c"?t.size:Math.ceil(t.size/(n/e.value||1));return e.comparison==="more"?r=q>e.value:e.comparison==="less"?r=q<e.value:r=q===e.value,{matches:r,pruned:!1,printed:!1}', 'find -size')
@@ -366,6 +366,90 @@ une('case"RANDOM":return String(Math.floor(Math.random()*32768));', 'case"RANDOM
 
 # 50. mktemp : des noms tirés d'une suite fixe à chaque lancement (ta commande et la solution créent les mêmes noms)
 motif(r'for\(;n\.length<e;\)\{crypto\.getRandomValues\(t\);for\(let r of t\)if\(!\(r>=Hb\)', r'for(;n.length<e;){globalThis.__bmOctets(t);for(let r of t)if(!(r>=Hb)', 'mktemp noms')
+
+# 51. sh (dash sur Ubuntu) : $0 vaut /bin/sh si on l'a tapé ainsi, et les messages ont la forme de dash
+#     (« sh: 1: x: not found »), voir __bmPrefixe dans injecter.js
+une('let{cmd:d,path:p}=f;t.includes("/")', 'let{cmd:d,path:p}=f;globalThis.__bmNomCmd=t;t.includes("/")', 'nom tapé')
+une('let s=e[1],i=e[2]||"sh",o=e.slice(3);return Ni(s,i,o,t)',
+    'let s=e[1],i=e[2]||(/^\\/(usr\\/)?bin\\/sh$/.test(globalThis.__bmNomCmd||"")?globalThis.__bmNomCmd:"sh"),o=e.slice(3);return Ni(s,i,o,t)', 'sh -c $0')
+
+# 52. délai dépassé (une boucle avec sleep) : comme la limite de commandes, on garde ce qui s'est déjà affiché
+motif(r'this\.fail\(new Me\("",`bash: \$\{t\} exceeded execution deadline \(\$\{this\.limits\.maxExecutionTimeMs\}ms\)\n`\)\)',
+      'this.fail(new C(`${t} exceeded execution deadline (${this.limits.maxExecutionTimeMs}ms)`,"commands"))', 'délai')
+
+# 53. erreurs de [ ] / test comme bash : « ./s.sh: line 3: [: abc: integer expression expected »,
+#     « unary operator expected », « binary operator expected » (le préfixe vient de __bmPrefixe)
+motif(r'if\(t==="\["\|\|t==="test"\)\{let p=n;if\(t==="\["\)\{if\(n\[n\.length-1\]!=="\]"\)return K\("\[: missing `\]\'(\\n|\n)",2\);p=n\.slice\(0,-1\)\}return Yo\(f,p\)\}',
+      lambda m: 'if(t==="["||t==="test"){let p=n;if(t==="["){if(n[n.length-1]!=="]")return K("bash: [: missing `]\'\\n",2);p=n.slice(0,-1)}'
+                'let bmT=await Yo(f,p);return bmT&&bmT.stderr?{...bmT,stderr:bmT.stderr.replace(/^test: /gm,"bash: "+t+": ")}:bmT}', '[ préfixe')
+motif(r'if\(pc\(s\)\)\{let o=bc\(r\),a=bc\(i\);return!o\.valid\|\|!a\.valid\?X\("","",2\):',
+      lambda m: 'if(pc(s)){let o=bc(r),a=bc(i);return!o.valid||!a.valid?K(`test: ${o.valid?i:r}: integer expression expected\\n`,2):', '[ entier')
+motif(r'if\(r==="\("&&i==="\)"\)return Nt\(s!==""\)\}if\(t\.length===4\)',
+      lambda m: 'if(r==="("&&i===")")return Nt(s!=="");return K(`test: ${s}: binary operator expected\\n`,2)}if(t.length===4)', '[ binaire')
+motif(r'r==="-nt"\|\|r==="-ot"\|\|r==="-ef"\?K\(`test: \$\{r\}: unary operator expected(\\n|\n)`,2\):X\("","",1\)\}',
+      lambda m: 'r==="-nt"||r==="-ot"||r==="-ef"?K(`test: ${r}: unary operator expected\\n`,2):K(`test: ${r}: unary operator expected\\n`,2)}', '[ unaire')
+
+# 54. sed 's/a/b' (dernier délimiteur oublié) : erreur, comme GNU sed (« -e expression #1, char 5: unterminated `s' command »)
+une('if(this.peek()!==r)return{type:ce.ERROR,value:"unterminated substitution pattern",line:t,column:n};',
+    'if(this.peek()!==r)return{type:ce.ERROR,value:"-e expression #1, char "+this.pos+": unterminated `s\' command",line:t,column:n};', 'sed s motif')
+une('this.peek()===r&&this.advance();let a="";for(;this.pos<this.input.length;){let l=this.peek();if(l==="g"',
+    'if(this.peek()!==r)return{type:ce.ERROR,value:"-e expression #1, char "+this.pos+": unterminated `s\' command",line:t,column:n};this.advance();let a="";for(;this.pos<this.input.length;){let l=this.peek();if(l==="g"', 'sed s fin')
+une('case ce.ERROR:return{command:null,error:`invalid command: ${r.value}`};',
+    'case ce.ERROR:return{command:null,error:String(r.value).startsWith("-e expression")?r.value:`invalid command: ${r.value}`};', 'sed message')
+
+# 55. $(( m + 1 )) avec m=08 : la valeur d'une variable est lue comme un nombre de bash (08 → erreur octale)
+une('let s=Number.parseInt(r,10);if(!Number.isNaN(s)&&/^-?\\d+$/.test(r.trim()))return s;',
+    'let s=Number.parseInt(r,10);if(!Number.isNaN(s)&&/^-?\\d+$/.test(r.trim())&&!/^-?0\\d/.test(r.trim()))return s;', 'octal variable')
+
+# 56. {1..20000} : pas tronqué en silence à 10 000 (limite par défaut des accolades portée à 100 000)
+une('var Ko=1e4,Ud={maxResults:Ko,', 'var Ko=1e5,Ud={maxResults:Ko,', 'accolades')
+
+# 57. erreur de syntaxe comme bash : les commandes d'avant tournent, puis
+#     « ./s.sh: line 4: syntax error near unexpected token `fi' » + « ./s.sh: line 4: `fi' », code 2
+#     (voir __bmErreurSyntaxe et __bmAvant dans injecter.js). Seules les erreurs de l'analyse du script lui-même
+#     sont traitées (__bmDeS), pas celles d'un source ou d'un eval lancés par lui.
+une('try{let c=new Se().parse(i),u;try{u=await s(c)}',
+    'try{let c,u;try{c=new Se().parse(i)}catch(bmPE){bmPE&&typeof bmPE=="object"&&(bmPE.__bmDeS=!0);throw bmPE}try{u=await s(c)}', 'syntaxe marque script')
+une('let bmReste=e.state.groupStdin;return a(),r||(e.state.groupStdin=bmReste),u}catch(l){if(a(),l instanceof we)',
+    'let bmReste=e.state.groupStdin;return a(),r||(e.state.groupStdin=bmReste),u}catch(l){'
+    'if(l&&l.__bmDeS&&(l.name==="ParseException"||/unexpected EOF while looking for matching/.test(l.message||""))){'
+    'let bmE=globalThis.__bmErreurSyntaxe(i,l,e.state.env.get("0")),bmP=globalThis.__bmAvant(i,bmE.ligne,x=>new Se().parse(x)),bmU={stdout:"",stderr:"",exitCode:0};'
+    'try{bmP&&(bmU=await s(new Se().parse(bmP)))}catch(bmX){if(a(),bmX instanceof we)return X(bmX.stdout,bmX.stderr,bmX.exitCode);throw bmX}'
+    'return a(),X(bmU.stdout||"",(bmU.stderr||"")+bmE.texte,2)}'
+    'if(a(),l instanceof we)', 'syntaxe script')
+une('try{let N=async()=>{let P=sr(S,{maxHeredocSize:this.limits.maxHeredocSize}),O;',
+    'try{let N=async()=>{globalThis.__bmAnalyser=x=>sr(x);let P;try{P=sr(S,{maxHeredocSize:this.limits.maxHeredocSize})}catch(bmPE){bmPE&&typeof bmPE=="object"&&(bmPE.__bmDeS=!0);throw bmPE}let O;', 'syntaxe marque')
+motif(r'if\(N\.name==="ParseException"\)return c\(\{stdout:"",stderr:`bash: syntax error: \$\{qe\(N\.message\)\}(\\n|\n)`,exitCode:2,env:Nn\(this\.state\.env,f\.env\)\}\);',
+      lambda m: 'if(N&&N.__bmDeS&&(N.name==="ParseException"||/unexpected EOF while looking for matching/.test(N.message||""))){'
+                'let bmE=globalThis.__bmErreurSyntaxe(S,N,E.env.get("0")),bmP=globalThis.__bmAvant(S,bmE.ligne,x=>sr(x)),bmU={stdout:"",stderr:"",exitCode:0};'
+                'bmP&&(bmU=await this.execInScope(bmP,n,r,s,i,o,!1,l));'
+                'return c({stdout:bmU.stdout||"",stderr:(bmU.stderr||"")+bmE.texte,exitCode:2,env:bmU.env||Nn(this.state.env,f.env)})}'
+                'if(N.name==="ParseException")return c({stdout:"",stderr:`bash: syntax error: ${qe(N.message)}\\n`,exitCode:2,env:Nn(this.state.env,f.env)});', 'syntaxe terminal')
+
+# 58. source f.sh avec une erreur de syntaxe : même traitement (les commandes d'avant tournent, message de bash)
+une('try{let c=sr(i),u=await e.executeScript(c);return l(),u}catch(c){',
+    'try{let c;try{c=sr(i)}catch(bmPE){bmPE&&typeof bmPE=="object"&&(bmPE.__bmDeS=!0);throw bmPE}let u=await e.executeScript(c);return l(),u}catch(c){'
+    'if(c&&c.__bmDeS&&(c.name==="ParseException"||/unexpected EOF while looking for matching/.test(c.message||""))){'
+    'let bmE=globalThis.__bmErreurSyntaxe(i,c,r),bmP=globalThis.__bmAvant(i,bmE.ligne,x=>sr(x)),bmU={stdout:"",stderr:"",exitCode:0};'
+    'try{bmP&&(bmU=await e.executeScript(sr(bmP)))}catch(bmX){throw l(),bmX}return l(),X(bmU.stdout||"",(bmU.stderr||"")+bmE.texte,2)}', 'syntaxe source')
+
+# 59. $((3.5+1)) : erreur à l'exécution de cette commande (le script continue), avec le message de bash
+une('if(t[s]==="."&&/[0-9]/.test(t[s+1]))throw new Ve(`${c}.${t[s+1]}...: syntax error: invalid arithmetic operator`)',
+    'if(t[s]==="."&&/[0-9]/.test(t[s+1])){let bmR=t.slice(s).trim();return{expr:{type:"ArithSyntaxError",errorToken:bmR,message:`${t.trim()}: syntax error: invalid arithmetic operator (error token is "${bmR}")`},pos:t.length}}', 'décimales')
+
+# 60. xargs -n1, -L1, -I{} : options collées à leur valeur (le xargs de just-bash ne les comprend que séparées)
+motif(r'(\{name:"xargs",async execute\(e,t\)\{if\([\w$]+\(e\)\)return [\w$]+\([\w$]+\);)', lambda m: m.group(1) + 'e=globalThis.__bmXargs(e);', 'xargs collées')
+
+# 61. horloge virtuelle : « maintenant » = l'heure réelle + le temps des sleep sautés (rejeux sans attente) ;
+#     les dates des fichiers, date, touch… restent dans l'ordre sans attendre pour de vrai
+s, k = re.subn(r'new Date(?!\()', 'globalThis.__bmMaintenant()', s)
+assert k >= 20, ('maintenant', k)
+
+# 62. shift 5 sans assez d'arguments : bash ne dit rien (code 1) sauf avec shopt -s shift_verbose
+motif(r'(if\(n>r\)\{let o=`bash: shift: shift count out of range(?:\\n|\n)`;if\(e\.state\.options\.posix\)throw new hn\(1,"",o\);)return K\(o\)',
+      lambda m: m.group(1) + 'return e.state.shoptOptions&&e.state.shoptOptions.shift_verbose?K(o):X("","",1)', 'shift muet')
+# 63. printf %d abc : « ./script.sh: line 4: printf: abc: invalid number » (préfixe et ligne, comme les autres)
+une('`printf: ${n}: invalid number', '`bash: printf: ${n}: invalid number', 'printf préfixe', n=4)
 
 open(p, 'w', encoding='utf-8').write(s)
 print('retouches : sort', k7, k8, '; uniq -c', k9, '; sed -i.suffixe', a1 + a2 + a3)

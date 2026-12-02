@@ -224,7 +224,8 @@
    "pc": "Un shell de connexion (`bash -l`) ou interactif (`bash -i`) lit `~/.profile` ou `~/.bashrc` : l'app ne lance pas ces fichiers de démarrage."
   },
   "44": {
-   "pc": "Un shell de connexion (`bash -l`) ou interactif (`bash -i`) lit `~/.profile` ou `~/.bashrc` : l'app ne lance pas ces fichiers de démarrage."
+   "note_app": "Dans l'app, PATH ne commence pas par `/home/maxime/.local/bin` : sur Ubuntu, c'est `~/.profile` qui l'ajoute à l'ouverture de session (si le dossier existe). Le reste de la liste est le même.",
+   "revu": "PATH sans ~/.local/bin (pas de ~/.profile lu au démarrage dans l'app)"
   },
   "31": {
    "pc": "Dans l'app, `ls` est une commande intégrée : un faux `ls` placé dans `PATH` ne prend pas sa place. Sur Ubuntu, si."
@@ -244,57 +245,6 @@
   }
  },
  "mix-4": {
-  "5": {
-   "pc": "`cron` et `crontab` planifient des tâches sur ta machine : l'app n'en a pas."
-  },
-  "11": {
-   "pc": "`cron` et `crontab` planifient des tâches sur ta machine : l'app n'en a pas."
-  },
-  "12": {
-   "pc": "`cron` et `crontab` planifient des tâches sur ta machine : l'app n'en a pas."
-  },
-  "13": {
-   "pc": "`cron` et `crontab` planifient des tâches sur ta machine : l'app n'en a pas."
-  },
-  "14": {
-   "pc": "`cron` et `crontab` planifient des tâches sur ta machine : l'app n'en a pas."
-  },
-  "15": {
-   "pc": "`cron` et `crontab` planifient des tâches sur ta machine : l'app n'en a pas."
-  },
-  "16": {
-   "pc": "`cron` et `crontab` planifient des tâches sur ta machine : l'app n'en a pas."
-  },
-  "17": {
-   "pc": "`cron` et `crontab` planifient des tâches sur ta machine : l'app n'en a pas."
-  },
-  "18": {
-   "pc": "`cron` et `crontab` planifient des tâches sur ta machine : l'app n'en a pas."
-  },
-  "19": {
-   "pc": "`cron` et `crontab` planifient des tâches sur ta machine : l'app n'en a pas."
-  },
-  "32": {
-   "pc": "`cron` et `crontab` planifient des tâches sur ta machine : l'app n'en a pas."
-  },
-  "33": {
-   "pc": "`cron` et `crontab` planifient des tâches sur ta machine : l'app n'en a pas."
-  },
-  "34": {
-   "pc": "`cron` et `crontab` planifient des tâches sur ta machine : l'app n'en a pas."
-  },
-  "35": {
-   "pc": "`cron` et `crontab` planifient des tâches sur ta machine : l'app n'en a pas."
-  },
-  "36": {
-   "pc": "`cron` et `crontab` planifient des tâches sur ta machine : l'app n'en a pas."
-  },
-  "37": {
-   "pc": "`cron` et `crontab` planifient des tâches sur ta machine : l'app n'en a pas."
-  },
-  "38": {
-   "pc": "`cron` et `crontab` planifient des tâches sur ta machine : l'app n'en a pas."
-  },
   "39": {
    "pc": "`cron` et `crontab` planifient des tâches sur ta machine : l'app n'en a pas."
   },
@@ -302,21 +252,6 @@
    "pc": "`cron` et `crontab` planifient des tâches sur ta machine : l'app n'en a pas."
   },
   "41": {
-   "pc": "`cron` et `crontab` planifient des tâches sur ta machine : l'app n'en a pas."
-  },
-  "42": {
-   "pc": "`cron` et `crontab` planifient des tâches sur ta machine : l'app n'en a pas."
-  },
-  "47": {
-   "pc": "`cron` et `crontab` planifient des tâches sur ta machine : l'app n'en a pas."
-  },
-  "57": {
-   "pc": "`cron` et `crontab` planifient des tâches sur ta machine : l'app n'en a pas."
-  },
-  "58": {
-   "pc": "`cron` et `crontab` planifient des tâches sur ta machine : l'app n'en a pas."
-  },
-  "60": {
    "pc": "`cron` et `crontab` planifient des tâches sur ta machine : l'app n'en a pas."
   },
   "8": {
@@ -334,35 +269,11 @@
   "54": {
    "pc": "`xz` et `zstd` ne sont pas dans l'app (seuls `gzip` et `bzip2` y marchent)."
   },
-  "21": {
-   "pc": "Le `tar` de l'app ne connaît pas cette option ou n'affiche pas les mêmes messages que GNU tar."
-  },
-  "22": {
-   "pc": "Le `tar` de l'app ne connaît pas cette option ou n'affiche pas les mêmes messages que GNU tar."
-  },
-  "23": {
-   "pc": "Le `tar` de l'app ne connaît pas cette option ou n'affiche pas les mêmes messages que GNU tar."
-  },
-  "24": {
-   "pc": "Le `tar` de l'app ne connaît pas cette option ou n'affiche pas les mêmes messages que GNU tar."
-  },
-  "25": {
-   "pc": "Le `tar` de l'app ne connaît pas cette option ou n'affiche pas les mêmes messages que GNU tar."
-  },
-  "26": {
-   "pc": "Le `tar` de l'app ne connaît pas cette option ou n'affiche pas les mêmes messages que GNU tar."
-  },
-  "46": {
-   "pc": "Le `tar` de l'app ne connaît pas cette option ou n'affiche pas les mêmes messages que GNU tar."
-  },
-  "50": {
-   "pc": "Le `tar` de l'app ne connaît pas cette option ou n'affiche pas les mêmes messages que GNU tar."
-  },
-  "48": {
-   "pc": "`diff -r` (comparer deux dossiers) n'est pas dans l'app."
-  },
   "27": {
    "revu": "la date du jour change"
+  },
+  "16": {
+   "revu": "la fiche ne montre que la ligne ajoutée ; crontab -l liste aussi les tâches des exercices précédents"
   }
  },
  "mix-5": {
@@ -412,7 +323,7 @@
  },
  "mix-6": {
   "31": {
-   "note_app": "Le bash de l'app calcule avec les nombres de JavaScript : il ne repasse pas en négatif après 9223372036854775807, et s'arrête au premier « value too great for base ». Fie-toi au résultat de la fiche.",
+   "note_app": "Le bash de l'app calcule avec les nombres de JavaScript : au-delà de 9223372036854775807, il ne repasse pas en négatif comme bash (2 ** 63 y donne 9223372036854776000). Pour cette ligne, fie-toi au résultat de la fiche ; le reste (division entière, 08 et 09 refusés, 10#) est identique.",
    "revu": "dépassement 64 bits non reproduit"
   },
   "33": {

@@ -34,7 +34,7 @@ function droits(st) {
 
 function dateLs(d) {
   const t = d.getTime();
-  const maintenant = Date.now();
+  const maintenant = globalThis.__bmMaintenant ? globalThis.__bmMaintenant().getTime() : Date.now();
   const recent = t <= maintenant + 60000 && maintenant - t < 15778476000; // six mois
   const j = String(d.getDate()).padStart(2, ' ');
   if (recent) return `${MOIS[d.getMonth()]} ${j} ${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
@@ -171,7 +171,8 @@ export function commandeLs() {
         for (const x of lignes) t += `${x.d} ${x.n.padStart(wn)} ${x.u.padEnd(wu)} ${x.g.padEnd(wg)} ${x.s.padStart(ws)} ${x.date} ${x.nom}\n`;
         return t;
       }
-      const affiches = entrees.map((e) => nomAffiche(e, quote));
+      // ls -1 : un nom par ligne, sans l'espace d'alignement (GNU ne l'ajoute qu'en colonnes et avec -l)
+      const affiches = entrees.map((e) => nomAffiche(e, quote && !o.un));
       if (term && !o.un) {
         const largeur = parseInt((ctx.env && ctx.env.get && ctx.env.get('COLUMNS')) || '80', 10) || 80;
         return t + colonnes(affiches, affiches.map((x) => [...x].length), largeur);
@@ -277,5 +278,126 @@ export function commandeUmask() {
     }
     globalThis.__bmUmask = nouveau & 0o777;
     return { stdout: '', stderr: '', exitCode: 0 };
+  };
+}
+
+/* crontab : la table des tâches planifiées de maxime, rangée comme sur Ubuntu dans /var/spool/cron/crontabs/maxime.
+   Il n'y a pas de démon cron dans l'app (rien ne se lance tout seul), mais installer, lister, supprimer et les
+   messages d'erreur sont ceux de crontab (Debian/Ubuntu) : « "f":7: bad hour », « no crontab for maxime »… */
+export const CRONTAB = '/var/spool/cron/crontabs/maxime';
+const MOIS_CRON = ['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec'];
+const JOURS_CRON = ['sun', 'mon', 'tue', 'wed', 'thu', 'fri', 'sat'];
+const CHAMPS_CRON = [
+  ['minute', 0, 59, null], ['hour', 0, 23, null], ['day-of-month', 1, 31, null],
+  ['month', 1, 12, MOIS_CRON], ['day-of-week', 0, 7, JOURS_CRON],
+];
+function nombreCron(t, [, bas, haut, noms]) {
+  if (/^\d+$/.test(t)) { const n = Number(t); return n >= bas && n <= haut ? n : null; }
+  if (noms) { const i = noms.indexOf(t.toLowerCase()); if (i >= 0) return i + (noms === MOIS_CRON ? 1 : 0); }
+  return null;
+}
+function champCron(champ, spec) {
+  if (champ === '') return false;
+  for (const morceau of champ.split(',')) {
+    const m = morceau.match(/^([^/]+)(?:\/(\d+))?$/);
+    if (!m) return false;
+    if (m[2] !== undefined && Number(m[2]) < 1) return false;
+    if (m[1] === '*') continue;
+    const r = m[1].split('-');
+    if (r.length > 2) return false;
+    const a = nombreCron(r[0], spec);
+    if (a === null) return false;
+    if (r.length === 2) { const b = nombreCron(r[1], spec); if (b === null || b < a) return false; }
+    else if (m[2] !== undefined) return false;
+  }
+  return true;
+}
+/* l'erreur d'une ligne de crontab (null si elle est valide) */
+export function erreurLigneCron(ligne) {
+  const t = ligne.replace(/^[ \t]+/, '');
+  if (t === '' || t.startsWith('#')) return null;
+  if (/^(["']?)[A-Za-z_][A-Za-z0-9_]*\1[ \t]*=/.test(t)) return null;   // NOM=valeur
+  if (t.startsWith('@')) {
+    const m = t.match(/^@(\S*)[ \t]*(.*)$/);
+    if (!['reboot', 'yearly', 'annually', 'monthly', 'weekly', 'daily', 'midnight', 'hourly'].includes(m[1])) return 'bad time specifier';
+    return m[2].trim() ? null : 'bad command';
+  }
+  const champs = t.split(/[ \t]+/);
+  for (let i = 0; i < 5; i++) if (champs[i] === undefined || !champCron(champs[i], CHAMPS_CRON[i])) return 'bad ' + CHAMPS_CRON[i][0];
+  return champs.slice(5).join(' ').trim() ? null : 'bad command';
+}
+export function commandeCrontab() {
+  const USAGE = "usage:\tcrontab [-u user] file\n\tcrontab [ -u user ] [ -i ] { -e | -l | -r }\n\t\t(default operation is replace, per 1003.2)\n\t-e\t(edit user's crontab)\n\t-l\t(list user's crontab)\n\t-r\t(delete user's crontab)\n\t-i\t(prompt before deleting user's crontab)\n";
+  const res = (stdout, stderr, exitCode) => ({ stdout: stdout || '', stderr: stderr || '', exitCode: exitCode || 0 });
+  // écrire hors de ton dossier : c'est crontab (installé setuid sur Ubuntu) qui le fait, pas toi
+  const enRoot = async (fs, f) => { const p = fs.__bmPret; fs.__bmPret = false; try { return await f(); } finally { fs.__bmPret = p; } };
+  return async (args, ctx) => {
+    let op = null, demander = false, utilisateur = null;
+    const reste = [];
+    for (let i = 0; i < args.length; i++) {
+      const a = args[i];
+      if (a === '-' || !a.startsWith('-')) { reste.push(a); continue; }
+      for (let j = 1; j < a.length; j++) {
+        const c = a[j];
+        if ('elr'.includes(c)) {
+          if (op && op !== c) return res('', 'crontab: usage error: only one operation permitted\n' + USAGE, 1);
+          op = c;
+        } else if (c === 'i') demander = true;
+        else if (c === 'u') {
+          utilisateur = a.slice(j + 1) || args[++i];
+          if (!utilisateur) return res('', "crontab: option requires an argument -- 'u'\ncrontab: usage error: unrecognized option\n" + USAGE, 1);
+          break;
+        } else return res('', `crontab: invalid option -- '${c}'\ncrontab: usage error: unrecognized option\n` + USAGE, 1);
+      }
+    }
+    if (utilisateur && utilisateur !== 'maxime') return res('', 'must be privileged to use -u\n', 1);
+    const fs = ctx.fs;
+    let actuelle = null;
+    try { actuelle = await enRoot(fs, () => fs.readFile(CRONTAB)); } catch (e) { actuelle = null; }
+    if (op === 'l') {
+      if (reste.length) return res('', 'crontab: usage error: no arguments permitted after this option\n' + USAGE, 1);
+      return actuelle === null ? res('', 'no crontab for maxime\n', 1) : res(actuelle, '', 0);
+    }
+    if (op === 'r') {
+      if (reste.length) return res('', 'crontab: usage error: no arguments permitted after this option\n' + USAGE, 1);
+      if (actuelle === null) return res('', 'no crontab for maxime\n', 1);
+      if (demander) {
+        const oui = globalThis.__bmOui ? globalThis.__bmOui(ctx) : false;
+        if (!oui) return res('', "crontab: really delete maxime's crontab? (y/n) ", 0);
+        await enRoot(fs, () => fs.rm(CRONTAB));
+        return res('', "crontab: really delete maxime's crontab? (y/n) ", 0);
+      }
+      await enRoot(fs, () => fs.rm(CRONTAB));
+      return res('', '', 0);
+    }
+    if (op === 'e') {
+      return res('', "crontab -e ouvre ta crontab dans un éditeur plein écran (nano, vi) : l'app n'en a pas.\n"
+        + "Dans l'app : écris tes lignes dans un fichier, puis installe-le avec : crontab fichier\n", 1);
+    }
+    // remplacer : depuis un fichier, ou l'entrée standard avec « - »
+    if (reste.length === 0) return res('', 'crontab: usage error: file name must be specified for replace\n' + USAGE, 1);
+    if (reste.length > 1) return res('', 'crontab: usage error: no arguments permitted after this option\n' + USAGE, 1);
+    const nom = reste[0];
+    let texte;
+    if (nom === '-') texte = String(ctx.stdin || '');
+    else {
+      try { texte = await fs.readFile(fs.resolvePath(ctx.cwd, nom)); }
+      catch (e) {
+        const m = String((e && (e.code || '')) + ' ' + ((e && e.message) || ''));
+        return res('', `${nom}: ${/EACCES|denied/i.test(m) ? 'Permission denied' : /EISDIR|directory/i.test(m) && !/ENOENT/.test(m) ? 'Is a directory' : 'No such file or directory'}\n`, 1);
+      }
+    }
+    const lignes = texte.split('\n');
+    if (texte !== '' && !texte.endsWith('\n')) return res('', "new crontab file is missing newline before EOF, can't install.\n", 1);
+    for (let i = 0; i < lignes.length - 1; i++) {
+      const err = erreurLigneCron(lignes[i]);
+      if (err) return res('', `"${nom}":${i}: ${err}\nerrors in crontab file, can't install.\n`, 1);
+    }
+    await enRoot(fs, async () => {
+      await fs.mkdir('/var/spool/cron/crontabs', { recursive: true });
+      await fs.writeFile(CRONTAB, texte);
+      try { await fs.chmod(CRONTAB, 0o600); } catch (e) { /* rien */ }
+    });
+    return res('', '', 0);
   };
 }

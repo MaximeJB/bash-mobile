@@ -356,7 +356,7 @@ div.comparaison ul { padding-left: 18px; margin: 0; }
 .item.pc .s { color: var(--ambre); }
 .onglets-note { margin: 6px 0 0; font-size: 14px; }
 .saisie-clavier textarea, .champ textarea, .champ input, .petit-code {
-  width: 100%; font-family: var(--mono); font-size: 15px; border: 1px solid var(--trait); border-radius: 8px;
+  width: 100%; font-family: var(--mono); font-size: 16px; border: 1px solid var(--trait); border-radius: 8px;
   background: var(--code-fond); color: var(--code-encre); padding: 8px 10px; min-height: 44px; }
 .champ { display: block; margin: 8px 0; }
 .champ > span { display: block; font-size: 14px; color: var(--doux); margin-bottom: 4px; }
@@ -392,3 +392,12 @@ ul.tests .details { grid-column: 2; font-family: var(--mono); font-size: 13px; w
 .modele select { width: 100%; min-height: 44px; border-radius: 8px; border: 1px solid var(--trait); background: var(--carte); padding: 0 8px; }
 .citation { border-left: 3px solid var(--trait); padding-left: 10px; color: var(--doux); }
 .vide { color: var(--doux); font-style: italic; }
+
+/* iPhone : Safari zoome sur tout champ écrit en moins de 16 px ; aucun champ en dessous */
+input, textarea, select { font-size: max(16px, 1em); }
+/* la trace de set -x : ni sortie, ni erreur */
+.flux.trace pre.sortie { background: #1d2430; color: #b9c7da; font-size: 13px; }
+.terminal .invite { white-space: nowrap; font-size: 13px; max-width: 48%; overflow: hidden; text-overflow: ellipsis; }
+.prepa-pc { margin-top: 10px; }
+.prepa-pc summary { font-weight: 600; min-height: 44px; display: flex; align-items: center; }
+.prepa-pc pre.code { max-height: 320px; overflow: auto; }
