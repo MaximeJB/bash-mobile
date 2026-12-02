@@ -4,10 +4,11 @@
       d'Ubuntu). Le bilan va dans docs/controle-fiches.json (et un résumé à l'écran).
    Usage : node tools/calculer.mjs [cours…]   (depuis la racine du dépôt) */
 import fs from 'node:fs';
+import crypto from 'node:crypto';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { executer } from '../js/moteur.mjs';
-import { etatDepart, absolu, normaliser, signature, oublier, lancer } from '../js/fiches.mjs';
+import { executer } from '../js/moteur.mjs?v=3';
+import { etatDepart, absolu, normaliser, signature, oublier, lancer } from '../js/fiches.mjs?v=3';
 
 const RACINE = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 const lireJSON = (p) => JSON.parse(fs.readFileSync(path.join(RACINE, p), 'utf8'));
@@ -110,3 +111,10 @@ for (const c of cours) {
   console.log(c.id.padEnd(10), JSON.stringify(compte), (Date.now() - t0) + ' ms');
 }
 fs.writeFileSync(bilanFichier, JSON.stringify(bilan, null, 1));
+
+// la version de chaque cours = l'empreinte de son fichier : le téléphone recharge un cours seulement s'il a changé
+for (const c of cours) {
+  const t = fs.readFileSync(path.join(RACINE, c.fichier));
+  c.version = crypto.createHash('sha1').update(t).digest('hex').slice(0, 10);
+}
+fs.writeFileSync(path.join(RACINE, 'data/cours.json'), JSON.stringify(cours));

@@ -1,6 +1,6 @@
 /* Les exercices des fiches (flux, mix) : le dossier au début de chaque exercice, et la comparaison avec la solution.
    Partagé par l'app (js/app.mjs) et par les contrôles (tools/calculer.mjs), pour que les deux fassent exactement pareil. */
-import { executer, MAISON } from './moteur.mjs';
+import { executer, MAISON } from './moteur.mjs?v=3';
 
 export function absolu(d) {
   if (!d || d === '~') return MAISON;

@@ -2,12 +2,12 @@
    Chaque exécution part d'un bac à sable neuf : les fichiers donnés, et rien d'autre.
    Ce module sert dans la page (import) et dans les outils de vérification (node). */
 
-const URL_MOTEUR = new URL('../vendor/just-bash.mjs', import.meta.url).href;
+const URL_MOTEUR = new URL('../vendor/just-bash.mjs?v=3', import.meta.url).href;
 let module_ = null;
 let ZEROS = null;
 let TAR = null;
 
-import { commandeLs, commandeUmask, proprietaire } from './commandes.mjs';
+import { commandeLs, commandeUmask, proprietaire } from './commandes.mjs?v=3';
 
 export const MAISON = '/home/maxime';
 /* le PATH d'un Ubuntu 24.04 */
@@ -149,7 +149,7 @@ function commandesEnPlus(defineCommand) {
     }),
     // tar : chargé seulement quand on s'en sert (vendor/tar.mjs, 300 Ko)
     defineCommand('tar', async (args, ctx) => {
-      if (!TAR) TAR = (await import(new URL('../vendor/tar.mjs', import.meta.url).href)).tarCommand;
+      if (!TAR) TAR = (await import(new URL('../vendor/tar.mjs?v=3', import.meta.url).href)).tarCommand;
       return TAR.execute(args, ctx);
     }),
     // trap 'commandes' EXIT : lancées à la fin du script (fin normale ou exit), comme dans bash.

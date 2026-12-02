@@ -1,7 +1,7 @@
 /* bash-mobile : interface (cours, exercices de scripts, exercices de commandes, script libre, mémo). */
-import { charger, executer, syntaxe, court, MAISON } from './moteur.mjs';
-import { expliquerTout, ABSENTES } from './erreurs.mjs';
-import { etatDepart, lancer as lancerFiche, normaliser, changements, signature, absolu } from './fiches.mjs';
+import { charger, executer, syntaxe, court, MAISON } from './moteur.mjs?v=3';
+import { expliquerTout, ABSENTES } from './erreurs.mjs?v=3';
+import { etatDepart, lancer as lancerFiche, normaliser, changements, signature, absolu } from './fiches.mjs?v=3';
 
 const { Editeur, BarreSymboles } = window;
 
@@ -1070,7 +1070,7 @@ async function demarrer() {
   appliquerPrefs();
   BarreSymboles.init();
   try {
-    const r = await fetch('data/cours.json?v=1', { cache: 'no-cache' });
+    const r = await fetch('data/cours.json', { cache: 'no-cache' });
     COURS = await r.json();
     await chargerCours(S.lire('cours', COURS[0].id));
   } catch (e) {

@@ -29,8 +29,7 @@ Rien n'est envoyé sur un serveur : tout tourne dans le téléphone, le code et 
 
 ```bash
 bash tools/moteur/construire.sh     # vendor/just-bash.mjs et vendor/tar.mjs (node 18+ et npm)
-python3 tools/construire_donnees.py  # data/*.json depuis sources/ (les fichiers d'entraînement d'origine)
-node tools/calculer.mjs              # prépare les exercices et compare chaque solution au résultat de la fiche
+bash tools/construire.sh             # data/*.json depuis sources/, puis prépare et contrôle chaque exercice
 python3 tools/tester_navigateur.py --complet   # l'app dans Chrome (ou --webkit), toutes les solutions
 ```
 
